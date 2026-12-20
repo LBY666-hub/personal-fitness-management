@@ -1259,6 +1259,73 @@ select:focus { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(255, 90, 3
 .energy-btn.active { background: var(--coral); border-color: var(--coral); color: #fffaf2; }
 .redflag { background: #fff0e5; color: #824a30; }
 
+/* personalised diet */
+.diet-profile { margin-bottom: 15px; padding: 17px 19px 18px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+.profile-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 10px; margin-bottom: 4px; }
+.profile-title h2 { margin: 0; font-family: "Noto Serif SC", "Songti SC", serif; font-size: 22px; }
+.profile-title small { color: #a18b7a; font-size: 10px; }
+.profile-grid { display: grid; grid-template-columns: 0.7fr 0.8fr 1fr 1fr 1.75fr 1fr; gap: 5px 10px; }
+.profile-grid .field { margin-top: 6px; }
+.profile-grid select, .profile-grid input { margin-top: 4px; height: 36px; padding-top: 6px; padding-bottom: 6px; font-size: 12px; }
+.calculation-card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 10px 0 16px; }
+.calc-row { padding: 12px 14px; border-radius: 15px; background: #fff1e3; }
+.calc-row span { display: block; color: #94735e; font-size: 10px; }
+.calc-row b { display: block; margin: 3px 0; color: #4b2a1a; font-family: "Bahnschrift", "Noto Sans SC", sans-serif; font-size: 24px; line-height: 1.2; font-weight: 600; }
+.calc-row small { display: block; color: #a28a78; font-size: 9.5px; line-height: 1.5; }
+.calc-row.accent { background: linear-gradient(135deg, #ff5b20, #ff9347); color: #fffaf2; }
+.calc-row.accent span, .calc-row.accent b, .calc-row.accent small { color: #fffaf2; }
+.calc-row.accent small { opacity: 0.78; }
+.diet-plan-card .macro-val { white-space: nowrap; }
+
+/* custom exercise form */
+.ex-form .field textarea { line-height: 1.7; }
+.check-row { display: flex; gap: 15px; margin-top: 7px; }
+.check-row label { display: inline-flex; flex-direction: row; align-items: center; gap: 5px; font-weight: 600; cursor: pointer; }
+.check-row input { accent-color: var(--coral); width: 16px; height: 16px; }
+.ex-upload-row { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 12px 0 10px; }
+.upload-btn { display: inline-flex; align-items: center; padding: 8px 13px; border: 1px dashed #f0a77b; border-radius: 11px; background: #fff0e2; color: #b74312; font-size: 11px; font-weight: 700; cursor: pointer; }
+.upload-btn:hover { background: #ffe3cd; }
+.upload-btn input { display: none; }
+.ex-upload-row small { color: #a18c7b; font-size: 10px; }
+.ex-img-preview { width: 100%; max-height: 185px; overflow: hidden; border-radius: 15px; background: #f0d7c3; }
+.ex-img-preview img { width: 100%; height: 185px; object-fit: cover; }
+.custom-actions { display: flex; gap: 5px; margin-top: 14px; }
+
+/* free training */
+.free-summary { padding: 9px 13px; border: 1px solid #f2d1bb; border-radius: 15px; background: #fffaf4; color: #8d6c58; font-size: 11px; line-height: 1.6; text-align: right; }
+.free-summary b { color: #d54814; font-family: "Bahnschrift", "Noto Sans SC", sans-serif; font-size: 18px; font-weight: 600; }
+.free-summary span { margin: 0 5px; color: #d2b69f; }
+.free-ex-card { margin-bottom: 12px; padding: 15px 17px 15px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+.free-ex-head { display: flex; align-items: center; gap: 11px; padding-bottom: 11px; border-bottom: 1px solid #f5e4d6; }
+.free-ex-head img { width: 73px; height: 56px; flex: 0 0 auto; border-radius: 11px; object-fit: cover; background: #f0d7c3; }
+.free-ex-head > div { flex: 1; min-width: 0; }
+.free-ex-head h3 { margin: 0; font-family: "Noto Serif SC", "Songti SC", serif; font-size: 20px; line-height: 1.4; }
+.free-ex-head span { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+.free-ex-head .text-link { flex: 0 0 auto; font-size: 10px; }
+.free-set-head { display: grid; grid-template-columns: 26px 1fr 13px 0.85fr 31px 21px; gap: 6px; margin-top: 10px; padding: 0 1px 3px; color: #ad9583; font-size: 9px; }
+.free-set-head span:nth-child(2) { grid-column: 2; }
+.free-set-head span:nth-child(3) { grid-column: 3; }
+.free-set-head span:nth-child(4) { grid-column: 4; }
+.free-sets { display: grid; gap: 6px; }
+.free-set-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 13px minmax(0, .85fr) 31px 21px; align-items: center; gap: 6px; }
+.free-set-row .set-no { color: #d25a28; font-family: "Bahnschrift", sans-serif; font-size: 12px; font-weight: 600; text-align: center; }
+.free-set-row input { width: 100%; min-width: 0; padding: 7px 8px; border: 1px solid #f0d8c6; border-radius: 9px; background: #fffdf8; font-family: "Bahnschrift", "Noto Sans SC", sans-serif; font-size: 12px; color: #3e2518; outline: none; }
+.free-set-row input:focus { border-color: var(--coral); box-shadow: 0 0 0 2px rgba(255, 90, 31, 0.08); }
+.free-set-row .times { color: #c7a78f; font-size: 11px; text-align: center; }
+.set-done { width: 28px; height: 28px; display: grid; place-items: center; border: 1.4px solid #e7c4a9; border-radius: 50%; background: #fffaf4; color: #d6ad8e; cursor: pointer; }
+.set-done svg { width: 13px; height: 13px; }
+.set-done.done { background: var(--coral); border-color: var(--coral); color: #fffaf2; }
+.set-remove { width: 22px; height: 24px; border: 0; border-radius: 6px; background: transparent; color: #c5a58e; font-size: 15px; line-height: 1; cursor: pointer; }
+.set-remove:hover { background: #ffe8dc; color: #bc4930; }
+.free-set-row.done input { background: #fff3e8; color: #b0704f; }
+.free-ex-card > .btn { margin-top: 10px; }
+.free-add-more { margin-top: 3px; }
+.free-empty { min-height: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px dashed #edc4a7; border-radius: 25px; background: linear-gradient(145deg, #fffdf8, #fff2e5); text-align: center; padding: 36px 20px; }
+.free-empty-icon { width: 59px; height: 59px; display: grid; place-items: center; border-radius: 20px; background: linear-gradient(135deg, #ff6a26, #ffa04c); color: #fff9ef; box-shadow: 0 10px 24px rgba(223, 93, 30, 0.2); }
+.free-empty-icon svg { width: 29px; height: 29px; }
+.free-empty h2 { margin: 15px 0 4px; font-family: "Noto Serif SC", "Songti SC", serif; font-size: 25px; }
+.free-empty p { margin: 0 0 15px; color: var(--muted); font-size: 11.5px; }
+
 @media (max-width: 1180px) {
   .library-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero-copy { min-height: 450px; }
@@ -1271,6 +1338,7 @@ select:focus { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(255, 90, 3
   .editor-ex-row { grid-template-columns: 60px minmax(120px, 1fr); }
   .editor-params { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
   .editor-params input { padding: 7px 4px; font-size: 12px; }
+  .profile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
   .hero-copy { min-height: 425px; padding: 22px 19px 19px; }
@@ -1310,7 +1378,7 @@ select:focus { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(255, 90, 3
   .editor-day-foot { padding: 10px 12px; }
   .editor-save-bar { position: static; bottom: auto; margin-top: 18px; padding: 9px 10px; justify-content: stretch; }
   .editor-save-bar .btn { flex: 1; min-width: 100px; padding-left: 8px; padding-right: 8px; font-size: 10.5px; }
-  .modal-card .editor-ex-row { display: none; }
+.modal-card .editor-ex-row { display: none; }
   .library-toolbar { padding: 12px 12px; border-radius: 17px; gap: 9px; }
   .library-toolbar .search-box { flex-basis: 100%; }
   .library-grid { gap: 9px; }
@@ -1332,6 +1400,24 @@ select:focus { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(255, 90, 3
   .page-head.split:has(.status-card) { display: block; }
   .filter-chip { padding: 5px 9px; font-size: 10px; }
   .editor-section-head { flex-direction: column; }
+  .diet-profile { padding: 14px 13px; border-radius: 19px; }
+  .profile-grid { grid-template-columns: 1fr 1fr; }
+  .profile-grid .field.wide { grid-column: 1 / -1; }
+  .calculation-card { grid-template-columns: 1fr; gap: 6px; }
+  .calc-row { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 9px 12px; }
+  .calc-row span { grid-column: 1; }
+  .calc-row b { grid-column: 2; grid-row: 1 / span 2; font-size: 21px; }
+  .calc-row small { grid-column: 1; }
+  .free-summary { text-align: left; order: 2; flex-basis: 100%; }
+  #view-free .day-top { display: block; }
+  #view-free .free-summary { display: inline-block; margin-top: 10px; }
+  #view-free .day-no { font-size: 39px; }
+  .free-ex-card { padding: 13px 12px; border-radius: 19px; }
+  .free-ex-head h3 { font-size: 19px; }
+  .free-ex-head img { width: 62px; height: 52px; }
+  .free-set-head { grid-template-columns: 22px 1fr 11px .8fr 31px 21px; gap: 5px; }
+  .free-set-row { grid-template-columns: 22px 1fr 11px .8fr 31px 21px; gap: 5px; }
+  .free-set-row input { padding: 7px 6px; }
 }
 @media (max-width: 390px) {
   .hero-copy h1 { font-size: 35px; }
@@ -1615,7 +1701,8 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
   function num(v, fb) { const n = Number(v); return Number.isFinite(n) ? n : (fb == null ? 0 : fb); }
   function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-  function img(id) { return (window.IMAGES && window.IMAGES[id]) || ''; }
+  const FALLBACK_IMG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff641f"/><stop offset="1" stop-color="#ffb04a"/></linearGradient></defs><rect width="640" height="460" fill="url(#g)"/><g fill="none" stroke="#fff8ed" stroke-width="18" stroke-linecap="round" opacity=".9"><path d="M210 180v100M430 180v100M175 205v50M465 205v50M210 230h220"/><circle cx="320" cy="325" r="15" fill="#fff8ed" stroke="none"/></g></svg>');
+  function img(id) { const ex = EX_MAP[id] || (state && state.customExercises || []).find(e => e.id === id); if (ex && ex.img) return ex.img; return (window.IMAGES && window.IMAGES[id]) || FALLBACK_IMG; }
   function fmtDur(ms) { const t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? String(h).padStart(2, '0') + ':' : '') + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); }
   function dateOffset(n) { const d = new Date(); d.setDate(d.getDate() + n); return isoDate(d); }
   function dose(item) { return item.sets + ' × ' + (item.repsMin === item.repsMax ? item.repsMin : item.repsMin + '–' + item.repsMax); }
@@ -1629,9 +1716,10 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
       { id: 'inj-wrist', name: '右腕 TFCC 旧伤', bodyPart: '右腕', kind: '旧伤 / 劳损', status: '稳定', startDate: '', note: '保持腕中立；旋转、撑地或握力动作痛就减量。', logs: [] }
     ];
   }
+  const DEFAULT_PROFILE = { sex: 'male', age: 24, height: 178, weight: 90, activity: 1.725, goal: '减脂' };
   function freshState() {
     const plan = clone(DEFAULT_PLAN);
-    return { version: 3, plans: [plan], activePlanId: plan.id, nextByPlan: { [plan.id]: 'back-a' }, drafts: {}, done: {}, history: [], checkins: {}, injuries: defaultInjuries(), dietType: '综合' };
+    return { version: 3, plans: [plan], activePlanId: plan.id, nextByPlan: { [plan.id]: 'back-a' }, drafts: {}, done: {}, history: [], checkins: {}, injuries: defaultInjuries(), dietType: '综合', profile: clone(DEFAULT_PROFILE), customExercises: [], free: null };
   }
   function normalize(raw) {
     const s = freshState();
@@ -1655,6 +1743,11 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     s.history = Array.isArray(raw.history) ? raw.history.filter(h => h && typeof h === 'object').slice(0, 200) : [];
     s.injuries = Array.isArray(raw.injuries) ? raw.injuries.filter(x => x && x.id).map(x => Object.assign({}, x, { logs: Array.isArray(x.logs) ? x.logs : [] })) : defaultInjuries();
     s.dietType = DIETS[raw.dietType] ? raw.dietType : (DIETS[(s.plans.find(p => p.id === s.activePlanId) || {}).type] ? s.plans.find(p => p.id === s.activePlanId).type : '综合');
+    s.profile = Object.assign({}, DEFAULT_PROFILE, raw.profile && typeof raw.profile === 'object' ? raw.profile : {});
+    s.profile.age = clamp(num(s.profile.age, 24), 12, 100); s.profile.height = clamp(num(s.profile.height, 178), 100, 250); s.profile.weight = clamp(num(s.profile.weight, 90), 30, 300); s.profile.activity = clamp(num(s.profile.activity, 1.725), 1.2, 1.9);
+    s.customExercises = Array.isArray(raw.customExercises) ? raw.customExercises.filter(e => e && e.id && e.name).map(e => ({ id: String(e.id), name: String(e.name), group: ['固定器械','自由重量','自重核心','心肺有氧'].includes(e.group) ? e.group : '自由重量', equip: String(e.equip || '其它'), muscle: String(e.muscle || '全身'), points: Array.isArray(e.points) ? e.points.map(String).filter(Boolean).slice(0, 5) : [], cautions: Array.isArray(e.cautions) ? e.cautions.filter(c => c === '肩' || c === '腕') : [], img: typeof e.img === 'string' && e.img.startsWith('data:image/') ? e.img : '', custom: true })) : [];
+    s.free = raw.free && typeof raw.free === 'object' ? raw.free : null;
+    if (s.free) { s.free.exercises = Array.isArray(s.free.exercises) ? s.free.exercises : []; s.free.exercises.forEach(it => { it.sets = Array.isArray(it.sets) ? it.sets : []; }); }
     return s;
   }
   function migrateV2(old) {
@@ -1672,6 +1765,12 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     return freshState();
   }
   let state = loadState();
+  function syncCustomExercises() {
+    Object.keys(EX_MAP).forEach(k => { if (EX_MAP[k] && EX_MAP[k].custom) delete EX_MAP[k]; });
+    (state.customExercises || []).forEach(e => { EX_MAP[e.id] = e; });
+  }
+  syncCustomExercises();
+  function allExercises() { return EXERCISES.concat(state.customExercises || []); }
   let route = { name: 'overview' };
   let editorDraft = null;
   let pickerState = null;
@@ -1680,6 +1779,7 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
   let pendingImport = null;
   let pendingCompleteKey = null;
   let currentDayKey = null;
+  let customImageDraft = '';
   let libraryFilter = { q: '', group: '全部', muscle: '全部' };
   let toastTimer = null;
 
@@ -1768,7 +1868,7 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     document.getElementById('bottomNav').innerHTML = TABS.map(t => '<button class="bottom-tab" type="button" data-nav="' + t.id + '" data-tab="' + t.id + '">' + ICONS[t.icon] + '<span>' + t.short + '</span></button>').join('');
   }
   function updateNav() {
-    const tab = route.name === 'day' || route.name === 'plan-editor' ? 'plans' : route.name;
+    const tab = route.name === 'day' || route.name === 'plan-editor' || route.name === 'free' ? 'plans' : route.name;
     document.querySelectorAll('[data-tab]').forEach(el => { const on = el.dataset.tab === tab; el.classList.toggle('active', on); if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
   }
   function parseHash() {
@@ -1776,6 +1876,7 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     const p = raw.split('/');
     if (p[0] === 'day' && p[1] && p[2]) route = { name: 'day', planId: p[1], dayId: p[2] };
     else if (p[0] === 'plan-editor' && p[1]) route = { name: 'plan-editor', planId: p[1] };
+    else if (p[0] === 'free') route = { name: 'free' };
     else if (p[0] === 'library' && p[1]) route = { name: 'library', exId: p[1] };
     else if (TABS.some(t => t.id === p[0])) route = { name: p[0] };
     else route = { name: 'overview' };
@@ -1790,10 +1891,11 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     else if (route.name === 'plans') html = renderPlans();
     else if (route.name === 'plan-editor') html = renderPlanEditor();
     else if (route.name === 'day') html = renderDay(route.planId, route.dayId);
+    else if (route.name === 'free') html = renderFree();
     else if (route.name === 'library') html = renderLibrary();
     else if (route.name === 'load') html = renderLoad();
     else if (route.name === 'injury') html = renderInjury();
-    else if (route.name === 'diet') html = renderDiet();
+    else if (route.name === 'diet') html = renderDietV2();
     else html = renderOverview();
     document.getElementById('appMain').innerHTML = html;
     updateNav(); updateTimerUI(); updateElapsedLabels();
@@ -1813,7 +1915,7 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     return '<section class="view" id="view-overview">' +
       '<div class="hero-grid"><div class="hero-panel"><div class="hero-photo"><img src="' + img('cover_source') + '" alt="训练背景"></div><div class="hero-copy"><div class="hero-topline"><span class="eyebrow light">' + fmtCN(todayISO()) + ' · ' + ['周日','周一','周二','周三','周四','周五','周六'][new Date().getDay()] + '</span><span class="hero-badge">178 cm · 90 kg</span></div><h1>练得明白，<br><em>才练得久。</em></h1><p class="hero-lead">计划、负荷、伤病，一张表记清楚。</p><div class="hero-actions"><button class="btn btn-dark btn-lg hero-next" type="button" data-nav="' + nextHash + '"><span>' + ICONS.play + ' 开始下一练</span><b>' + esc(next.name) + ' · ' + esc(next.subtitle || '') + '</b></button><button class="btn btn-outline-light btn-lg" type="button" data-checkin>' + ICONS.cross + ' 今日状态</button></div><div class="hero-meta"><span>当前：' + esc(plan.name) + '</span><span>本机自动保存</span></div></div></div>' +
       '<div class="hero-side">' + status + '<div class="insight-card load-mini ' + adv.level + '"><div class="card-kicker">近 7 天负荷 <span>时长 × RPE</span></div><div class="load-big"><strong>' + sum.acute + '</strong><small>sRPE</small></div><div class="load-track"><i style="width:' + (sum.priorAvg > 0 ? Math.min(100, Math.round(sum.acute / (sum.priorAvg * 1.6) * 100)) : sum.acute ? 18 : 0) + '%"></i></div><p>' + (sum.priorAvg > 0 ? '前 4 周周均 ' + sum.priorAvg + ' · ' + (sum.delta >= 0 ? '+' : '') + sum.delta + '%' : '再记几周就能看趋势') + '</p><button class="text-link" type="button" data-nav="load">查看负荷 ' + ICONS.arrow + '</button></div></div></div>' +
-      '<div class="section-head"><div><span class="eyebrow">Current plan</span><h2>' + esc(plan.name) + '</h2></div><button class="btn btn-line btn-sm" type="button" data-nav="plans">管理计划</button></div>' +
+      '<div class="section-head"><div><span class="eyebrow">Current plan</span><h2>' + esc(plan.name) + '</h2></div><div class="head-actions"><button class="btn btn-line btn-sm" type="button" data-nav="free">自由训练</button><button class="btn btn-line btn-sm" type="button" data-nav="plans">管理计划</button></div></div>' +
       '<div class="session-grid">' + cards + '</div>' +
       (activeInj.length ? '<button class="injury-strip" type="button" data-nav="injury"><span>正在管理 ' + activeInj.length + ' 项伤病</span><b>' + activeInj.map(x => esc(x.name)).join(' · ') + '</b><i>记录痛感 ' + ICONS.arrow + '</i></button>' : '') +
       '<div class="note-grid"><div class="note-card"><span class="note-badge">练得久</span><div><h3>六练是上限，不是任务</h3><p>有课、累了、关节不舒服，就休一天。下次从断点继续。</p></div></div><div class="note-card accent"><span class="note-badge">别硬扛</span><div><h3>酸不等于伤</h3><p>关节刺痛、肿胀、麻木无力，先停再评估。记录痛感，不靠猜。</p></div></div></div>' +
@@ -1830,7 +1932,7 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
       const names = d.exercises.slice(0, 4).map(x => EX_MAP[x.ex].name);
       return '<article class="plan-day-card"><div class="pdc-no">' + String(i + 1).padStart(2, '0') + '</div><div class="pdc-main"><h3>' + esc(d.name) + (d.subtitle ? '<span>' + esc(d.subtitle) + '</span>' : '') + (d.optional ? '<em>专项 · 不占轮换</em>' : d.id === (next && next.id) ? '<em class="orange">下一练</em>' : '') + '</h3><p>' + d.exercises.length + ' 个动作 · ' + sets + ' 组</p><div class="day-mini-list">' + names.map(n => '<span>' + esc(n) + '</span>').join('') + (d.exercises.length > 4 ? '<span>+' + (d.exercises.length - 4) + '</span>' : '') + '</div></div><button class="btn ' + (d.id === (next && next.id) ? 'btn-coral' : 'btn-line') + ' btn-sm" type="button" data-open-day="' + plan.id + '|' + d.id + '">' + (d.id === (next && next.id) ? '开始' : '查看') + ' ' + ICONS.arrow + '</button></article>';
     }).join('');
-    return '<section class="view" id="view-plans"><div class="page-head split"><div><span class="eyebrow">Training plans</span><h1>你的训练，<em>你来排。</em></h1><p>选一个计划开始练，或新建自己的训练日。动作、组次、休息都能改。</p></div><div class="head-actions"><button class="btn btn-line" type="button" data-import-top>导入备份</button><button class="btn btn-coral" type="button" data-new-plan>' + ICONS.plus + ' 新建计划</button></div></div>' + switcher +
+    return '<section class="view" id="view-plans"><div class="page-head split"><div><span class="eyebrow">Training plans</span><h1>你的训练，<em>你来排。</em></h1><p>选一个计划开始练，或新建自己的训练日。动作、组次、休息都能改。</p></div><div class="head-actions"><button class="btn btn-line" type="button" data-nav="free">自由训练</button><button class="btn btn-line" type="button" data-import-top>导入备份</button><button class="btn btn-coral" type="button" data-new-plan>' + ICONS.plus + ' 新建计划</button></div></div>' + switcher +
       '<div class="plan-head"><div><span class="plan-type">' + esc(plan.type) + '</span><h2>' + esc(plan.name) + '</h2><p>' + esc(plan.description || '按自己的节奏练。') + '</p></div><div class="head-actions"><button class="btn btn-line" type="button" data-edit-plan="' + plan.id + '">编辑计划</button></div></div>' +
       '<div class="plan-day-list">' + days + '</div>' +
       '<div class="plan-foot"><span>想换节奏？把训练日加减动作，或者从空计划开始。</span>' + (plan.id !== DEFAULT_PLAN_ID ? '<button class="text-link danger" type="button" data-delete-plan="' + plan.id + '">删除这个计划</button>' : '<button class="text-link" type="button" data-restore-default>恢复默认六练</button>') + '</div></section>';
@@ -1898,15 +2000,21 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
   let currentPickerDay = 0;
   function openPicker(di) {
     currentPickerDay = di;
-    pickerState = { day: di, q: '', group: '全部', muscle: '全部' };
+    pickerState = { mode: 'plan', day: di, q: '', group: '全部', muscle: '全部' };
     const body = '<div class="modal-head"><div><span class="eyebrow">Exercise library</span><h2>给「' + esc(editorDraft.days[di].name || '训练日') + '」加动作</h2></div><button class="icon-btn" type="button" data-close-picker aria-label="关闭">' + ICONS.close + '</button></div><div class="picker-search"><input id="pickerSearch" type="search" placeholder="搜动作、器械或肌群…" autocomplete="off"></div><div id="pickerFilters"></div><div class="picker-count" id="pickerCount"></div><div class="picker-results" id="pickerResults"></div>';
     openModal(body, { type: 'picker' });
     updatePickerUI();
     document.getElementById('pickerSearch').addEventListener('input', function (e) { pickerState.q = e.target.value; updatePickerUI(); });
   }
+  function openFreePicker() {
+    ensureFree(); pickerState = { mode: 'free', q: '', group: '全部', muscle: '全部' };
+    openModal('<div class="modal-head"><div><span class="eyebrow">Exercise library</span><h2>给自由训练加动作</h2></div><button class="icon-btn" type="button" data-close-picker aria-label="关闭">' + ICONS.close + '</button></div><div class="picker-search"><input id="pickerSearch" type="search" placeholder="搜动作、器械或肌群…" autocomplete="off"></div><div id="pickerFilters"></div><div class="picker-count" id="pickerCount"></div><div class="picker-results" id="pickerResults"></div>', { type: 'picker' });
+    updatePickerUI();
+    document.getElementById('pickerSearch').addEventListener('input', function (e) { pickerState.q = e.target.value; updatePickerUI(); });
+  }
   function filteredExercises(f) {
     const q = (f.q || '').trim().toLowerCase();
-    return EXERCISES.filter(e => {
+    return allExercises().filter(e => {
       if (f.group !== '全部' && e.group !== f.group) return false;
       if (f.muscle !== '全部' && e.muscle !== f.muscle) return false;
       if (q && !(e.name + ' ' + e.equip + ' ' + e.muscle + ' ' + e.group).toLowerCase().includes(q)) return false;
@@ -1918,7 +2026,7 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     return '<div class="filter-row">' + groups.map(g => '<button class="filter-chip' + (f.group === g ? ' active' : '') + '" type="button" data-pick-group="' + g + '">' + g + '</button>').join('') + '</div><div class="filter-row small">' + muscles.map(m => '<button class="filter-chip' + (f.muscle === m ? ' active' : '') + '" type="button" data-pick-muscle="' + m + '">' + m + '</button>').join('') + '</div>';
   }
   function pickerResultHtml(f) {
-    const list = filteredExercises(f), day = editorDraft.days[f.day], chosen = new Set(day.exercises.map(x => x.ex));
+    const list = filteredExercises(f), chosen = new Set(f.mode === 'free' ? (state.free ? state.free.exercises.map(x => x.ex) : []) : editorDraft.days[f.day].exercises.map(x => x.ex));
     return list.map(e => '<div class="picker-row"><img src="' + img(e.id) + '" alt="' + esc(e.name) + '"><div class="picker-row-copy"><b>' + esc(e.name) + '</b><span>' + e.group + ' · ' + e.equip + ' · ' + e.muscle + (e.cautions.length ? ' · 注意' + e.cautions.join('/') : '') + '</span></div><button class="btn btn-sm ' + (chosen.has(e.id) ? 'btn-line' : 'btn-coral') + '" type="button" data-pick-ex="' + e.id + '"' + (chosen.has(e.id) ? ' disabled' : '') + '>' + (chosen.has(e.id) ? '已添加' : '＋ 添加') + '</button></div>').join('') || '<div class="empty-state"><strong>没有匹配的动作</strong><p>换个关键词或筛选试试。</p></div>';
   }
   function updatePickerUI() {
@@ -1927,17 +2035,21 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     if (!filters || !res) return;
     filters.innerHTML = pickerFiltersHtml(pickerState);
     const n = filteredExercises(pickerState).length;
-    count.textContent = '共 ' + n + ' 个动作 · 点添加就放进当前训练日';
+    count.textContent = '共 ' + n + ' 个动作 · ' + (pickerState.mode === 'free' ? '点添加就放进自由训练' : '点添加就放进当前训练日');
     res.innerHTML = pickerResultHtml(pickerState);
   }
   function pickExercise(exId) {
-    if (!pickerState || !editorDraft) return;
-    const day = editorDraft.days[pickerState.day], ex = EX_MAP[exId];
-    if (!ex || day.exercises.some(x => x.ex === exId)) return;
+    if (!pickerState) return; const ex = EX_MAP[exId]; if (!ex) return;
+    if (pickerState.mode === 'free') {
+      const free = ensureFree(); if (free.exercises.some(x => x.ex === exId)) return;
+      free.exercises.push({ ex: exId, sets: [{ weight: '', reps: '', done: false }, { weight: '', reps: '', done: false }, { weight: '', reps: '', done: false }] });
+      saveState(); toast('已加入：' + ex.name); updatePickerUI(); return;
+    }
+    if (!editorDraft) return;
+    const day = editorDraft.days[pickerState.day]; if (day.exercises.some(x => x.ex === exId)) return;
     const cardio = ex.group === '心肺有氧';
     day.exercises.push({ ex: exId, sets: cardio ? 1 : 3, repsMin: cardio ? 20 : 10, repsMax: cardio ? 30 : 12, rest: cardio ? 60 : 90, role: '' });
-    toast('已加入：' + ex.name);
-    updatePickerUI();
+    toast('已加入：' + ex.name); updatePickerUI();
   }
 
   /* exercise detail */
@@ -1946,7 +2058,44 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     const done = tickKey ? isDone(tickKey, itemId) : false;
     const cautions = ex.cautions.length ? '<div class="detail-caution"><b>右肩 / 右腕注意</b><span>' + ex.cautions.join('、') + '不适时降重量、换角度或跳过这个动作。</span></div>' : '';
     const tick = tickKey ? '<button class="btn modal-tick ' + (done ? 'done' : '') + '" type="button" data-tick data-key="' + tickKey + '" data-item-id="' + itemId + '" data-item-tick="' + itemId + '">' + ICONS.check + '<span>' + (done ? '已完成' : '标记本项完成') + '</span></button>' : '';
-    openModal('<div class="item-modal"><div class="detail-photo"><img src="' + img(exId) + '" alt="' + esc(ex.name) + '"></div><div class="item-copy"><div class="modal-head"><div><span class="eyebrow">' + ex.group + ' · ' + ex.equip + '</span><h2>' + esc(ex.name) + '</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><div class="detail-dose">主练：' + ex.muscle + '</div><div class="detail-block"><h3>训练要点</h3><ul class="points">' + ex.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul></div>' + cautions + tick + '</div></div>', { type: 'item', exId, tickKey: tickKey || null, itemId: itemId || null });
+    const customActions = ex.custom ? '<div class="custom-actions"><button class="btn btn-line btn-sm" type="button" data-edit-custom="' + ex.id + '">编辑动作</button><button class="btn text-danger btn-sm" type="button" data-delete-custom="' + ex.id + '">删除</button></div>' : '';
+    openModal('<div class="item-modal"><div class="detail-photo"><img src="' + img(exId) + '" alt="' + esc(ex.name) + '"></div><div class="item-copy"><div class="modal-head"><div><span class="eyebrow">' + ex.group + ' · ' + ex.equip + '</span><h2>' + esc(ex.name) + '</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><div class="detail-dose">主练：' + ex.muscle + '</div><div class="detail-block"><h3>训练要点</h3><ul class="points">' + ex.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul></div>' + cautions + tick + customActions + '</div></div>', { type: 'item', exId, tickKey: tickKey || null, itemId: itemId || null });
+  }
+  function openExerciseForm(id) {
+    const existing = id ? EX_MAP[id] : null, ex = existing || { id: '', name: '', group: '自由重量', equip: '', muscle: '全身', points: [], cautions: [], img: '', custom: true };
+    customImageDraft = ex.img || '';
+    const groups = ['固定器械','自由重量','自重核心','心肺有氧'], muscles = ['胸','背','肩','手臂','腿臀','核心','全身','心肺'];
+    openModal('<div class="modal-head"><div><span class="eyebrow">Custom exercise</span><h2>' + (existing ? '编辑动作' : '添加新动作') + '</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">自己收藏的动作也能加入计划和自由训练。</p><div class="ex-form"><label class="field"><span>动作名称</span><input id="exName" type="text" maxlength="30" value="' + esc(ex.name) + '" placeholder="例如：绳索面拉（家庭版）"></label><div class="editor-basic-row"><label class="field"><span>分类</span><select id="exGroup">' + groups.map(g => '<option' + (ex.group === g ? ' selected' : '') + '>' + g + '</option>').join('') + '</select></label><label class="field"><span>器械</span><input id="exEquip" type="text" maxlength="20" value="' + esc(ex.equip || '') + '" placeholder="器械 / 哑铃 / 弹力带…"></label></div><div class="editor-basic-row"><label class="field"><span>目标肌群</span><select id="exMuscle">' + muscles.map(m => '<option' + (ex.muscle === m ? ' selected' : '') + '>' + m + '</option>').join('') + '</select></label><div class="field"><span class="field-title">肩腕注意</span><div class="check-row"><label><input id="exCautionShoulder" type="checkbox"' + (ex.cautions.includes('肩') ? ' checked' : '') + '> 肩</label><label><input id="exCautionWrist" type="checkbox"' + (ex.cautions.includes('腕') ? ' checked' : '') + '> 腕</label></div></div></div><label class="field"><span>训练要点 <em>每行一条，1–5 条</em></span><textarea id="exPoints" rows="4" placeholder="先沉肩，再发力\n动作慢控，不借力\n疼痛就减重量或换动作">' + esc((ex.points || []).join('\n')) + '</textarea></label><div class="ex-upload-row"><label class="upload-btn">添加图片（可选）<input id="exImgFile" type="file" accept="image/*"></label><small>建议竖图/横图都可以，自动压缩。不传就用橙色占位图。</small></div><div class="ex-img-preview" id="exImgPreview"><img src="' + esc(customImageDraft || img(ex.id || 'missing')) + '" alt="动作图片预览"></div></div><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-coral" type="button" data-save-exercise="' + esc(ex.id) + '" data-new="' + (existing ? '0' : '1') + '">' + (existing ? '保存修改' : '添加到动作库') + '</button></div>', { type: 'exercise-form', id: ex.id, new: !existing });
+  }
+  function updateExPreview() { const box = document.getElementById('exImgPreview'); if (box) box.innerHTML = '<img src="' + esc(customImageDraft || img('missing')) + '" alt="动作图片预览">'; }
+  function compressExImage(file, cb) {
+    if (!file) return; const reader = new FileReader();
+    reader.onload = function () {
+      const image = new Image();
+      image.onload = function () {
+        const scale = Math.min(1, 720 / Math.max(image.width, image.height)), w = Math.max(1, Math.round(image.width * scale)), h = Math.max(1, Math.round(image.height * scale));
+        const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h; const ctx = canvas.getContext('2d'); ctx.drawImage(image, 0, 0, w, h);
+        cb(canvas.toDataURL('image/jpeg', 0.72));
+      };
+      image.onerror = () => toast('图片读取失败。'); image.src = String(reader.result);
+    };
+    reader.onerror = () => toast('图片读取失败。'); reader.readAsDataURL(file);
+  }
+  function saveCustomExercise(id) {
+    const name = (document.getElementById('exName')?.value || '').trim(), equip = (document.getElementById('exEquip')?.value || '').trim() || '其它';
+    const points = (document.getElementById('exPoints')?.value || '').split(/\n+/).map(s => s.trim()).filter(Boolean).slice(0, 5);
+    if (!name) { toast('先写动作名称。'); return; }
+    if (!points.length) { toast('至少写一条训练要点。'); return; }
+    const ex = { id: id || 'custom-' + Date.now(), name, group: document.getElementById('exGroup').value, equip, muscle: document.getElementById('exMuscle').value, points, cautions: [document.getElementById('exCautionShoulder').checked ? '肩' : '', document.getElementById('exCautionWrist').checked ? '腕' : ''].filter(Boolean), img: customImageDraft || '', custom: true };
+    const idx = state.customExercises.findIndex(x => x.id === ex.id);
+    if (idx >= 0) state.customExercises[idx] = ex; else state.customExercises.push(ex);
+    syncCustomExercises(); saveState(); closeModal(); toast('已保存到动作库。'); if (route.name === 'library') renderActive(); else renderActive();
+  }
+  function deleteCustomExercise(id) {
+    const usedInPlan = state.plans.some(p => p.days.some(d => d.exercises.some(it => it.ex === id)));
+    const usedInFree = state.free && state.free.exercises.some(it => it.ex === id);
+    if (usedInPlan || usedInFree) { toast('这个动作正在计划或自由训练里，先移除再删。'); return; }
+    openModal('<div class="modal-head"><div><span class="eyebrow">Delete exercise</span><h2>删除这个自定义动作？</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">只删除动作库里的条目，历史记录不受影响。</p><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>保留</button><button class="btn btn-coral" type="button" data-confirm-delete-ex="' + esc(id) + '">删除动作</button></div>', { type: 'delete-ex' });
   }
   function toggleItem(key, itemId) {
     if (!state.done[key]) state.done[key] = {};
@@ -1999,6 +2148,58 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
       '<div class="field"><label for="draftNotes">备注</label><textarea id="draftNotes" rows="2" data-draft="notes" placeholder="今天哪里不舒服？下次加多少？">' + esc(draft.notes || '') + '</textarea></div><button class="btn btn-coral btn-full" type="button" data-complete="' + key + '">完成本练，记下负荷 ' + ICONS.arrow + '</button><p class="aside-foot">完成后清空本练勾选与草稿，记录进账本。</p><button class="text-link danger" type="button" data-reset-day="' + key + '">清空本练</button></div></aside></div></section>';
   }
 
+  /* free training */
+  function ensureFree() {
+    if (!state.free || typeof state.free !== 'object') state.free = { id: 'free-' + Date.now(), date: todayISO(), startedAt: null, durationMin: 45, sessionRpe: 7, shoulderPain: 0, wristPain: 0, notes: '', exercises: [] };
+    if (!Array.isArray(state.free.exercises)) state.free.exercises = [];
+    return state.free;
+  }
+  function freeVolume(f) {
+    let total = 0;
+    (f.exercises || []).forEach(it => (it.sets || []).forEach(s => { const w = num(s.weight, 0), r = num(s.reps, 0); if (w > 0 && r > 0) total += w * r; }));
+    return Math.round(total);
+  }
+  function freeCounts(f) {
+    let done = 0, total = 0;
+    (f.exercises || []).forEach(it => (it.sets || []).forEach(s => { total++; if (s.done) done++; }));
+    return { done, total };
+  }
+  function renderFree() {
+    const f = ensureFree();
+    const started = !!f.startedAt, elapsed = started ? Math.max(0, Date.now() - new Date(f.startedAt).getTime()) : 0;
+    const dur = clamp(num(f.durationMin, 45), 0, 600), rpe = clamp(num(f.sessionRpe, 7), 1, 10), tc = todayCheckin(), r = tc ? computeReadiness(tc) : null;
+    const snap = tc ? '<button class="snap-status ' + r.level + '" type="button" data-checkin><i class="signal"></i><span><b>' + r.shortLabel + '</b><small>今日已打卡 · 点击编辑</small></span></button>' : '<button class="snap-status neutral" type="button" data-checkin><i class="signal"></i><span><b>今日还没打卡</b><small>先花 30 秒看状态</small></span></button>';
+    const cards = f.exercises.map((it, ei) => {
+      const ex = EX_MAP[it.ex]; if (!ex) return '';
+      const rows = (it.sets || []).map((s, si) => '<div class="free-set-row' + (s.done ? ' done' : '') + '"><span class="set-no">' + (si + 1) + '</span><input type="number" min="0" step="0.5" inputmode="decimal" data-free-weight="' + ei + '|' + si + '" value="' + esc(s.weight == null ? '' : s.weight) + '" placeholder="重量 kg" aria-label="第 ' + (si + 1) + ' 组重量"><span class="times">×</span><input type="number" min="0" step="1" inputmode="numeric" data-free-reps="' + ei + '|' + si + '" value="' + esc(s.reps == null ? '' : s.reps) + '" placeholder="次数" aria-label="第 ' + (si + 1) + ' 组次数"><button class="set-done' + (s.done ? ' done' : '') + '" type="button" data-free-set-done="' + ei + '|' + si + '" aria-label="标记这组完成">' + ICONS.check + '</button><button class="set-remove" type="button" data-remove-free-set="' + ei + '|' + si + '" aria-label="删除这组">×</button></div>').join('');
+      return '<article class="free-ex-card"><div class="free-ex-head"><img src="' + img(it.ex) + '" alt="' + esc(ex.name) + '"><div><h3>' + esc(ex.name) + '</h3><span>' + ex.group + ' · ' + ex.muscle + '</span></div><button class="text-link danger" type="button" data-remove-free-ex="' + ei + '">移除</button></div><div class="free-set-head"><span>组</span><span>重量</span><span></span><span>次数</span><span></span></div><div class="free-sets">' + rows + '</div><button class="btn btn-line btn-sm" type="button" data-add-free-set="' + ei + '">' + ICONS.plus + ' 加一组</button></article>';
+    }).join('');
+    const counts = freeCounts(f), vol = freeVolume(f);
+    return '<section class="view" id="view-free"><div class="day-top"><div class="day-title-wrap"><button class="back-link" type="button" data-nav="plans">← 计划</button><div class="day-title-row"><span class="day-no">FREE</span><div><div class="eyebrow">不按计划 · 想练什么练什么</div><h1>自由训练</h1></div></div></div><div class="free-summary"><b>' + f.exercises.length + '</b> 个动作<span>·</span><b id="freeDoneSets">' + counts.done + '</b>/' + counts.total + ' 组<span>·</span>容量 <b id="freeVol">' + (vol ? vol.toLocaleString('zh-CN') : '—') + '</b>' + (vol ? ' kg' : '') + '</div></div>' +
+      '<div class="day-layout"><div class="day-main">' + (f.exercises.length ? cards : '<div class="free-empty"><div class="free-empty-icon">' + ICONS.plan + '</div><h2>今天想练什么？</h2><p>从动作库挑几个动作，重量和次数边练边记。</p><button class="btn btn-coral" type="button" data-add-free-ex>' + ICONS.plus + ' 添加动作</button></div>') + (f.exercises.length ? '<button class="btn btn-line btn-full free-add-more" type="button" data-add-free-ex>' + ICONS.plus + ' 继续添加动作</button>' : '') + '</div>' +
+      '<aside class="day-aside"><div class="load-panel"><div class="panel-head"><div><span class="eyebrow">Session load</span><h3>本次负荷</h3></div><span class="load-badge">sRPE</span></div><div class="timer-box' + (started ? ' running' : '') + '"><div><small>' + (started ? '本次已进行' : '还没开始计时') + '</small><strong data-elapsed="' + (f.startedAt || '') + '">' + (started ? fmtDur(elapsed) : '--:--') + '</strong></div><button class="btn ' + (started ? 'btn-outline' : 'btn-lime') + ' btn-sm" type="button" data-start-free>' + ICONS.play + (started ? '重新计时' : '开始训练') + '</button></div>' + snap +
+      '<div class="field"><label for="freeDur">训练时长 <em>分钟</em></label><div class="input-action"><input id="freeDur" type="number" min="0" max="600" inputmode="numeric" data-free-field="durationMin" value="' + dur + '"><button type="button" data-use-free-elapsed>填入已用时</button></div></div><div class="field"><label for="freeRpe">整次 RPE <em>1–10</em></label><input id="freeRpe" class="range" type="range" min="1" max="10" value="' + rpe + '" data-free-field="sessionRpe"><div class="range-scale"><span>很轻</span><b id="freeRpeVal">' + rpe + '</b><span>力竭</span></div></div><div class="srpe-box"><span>sRPE</span><strong id="freeLoadVal">' + Math.round(dur * rpe) + '</strong><small>时长 × RPE</small></div><div class="pain-grid"><div class="field"><label for="freeShoulder">右肩痛感 <b id="freeShVal">' + num(f.shoulderPain, 0) + '</b>/10</label><input id="freeShoulder" class="range pain-range" type="range" min="0" max="10" value="' + num(f.shoulderPain, 0) + '" data-free-field="shoulderPain"></div><div class="field"><label for="freeWrist">右腕痛感 <b id="freeWrVal">' + num(f.wristPain, 0) + '</b>/10</label><input id="freeWrist" class="range pain-range" type="range" min="0" max="10" value="' + num(f.wristPain, 0) + '" data-free-field="wristPain"></div></div><div class="field"><label for="freeNotes">备注</label><textarea id="freeNotes" rows="2" data-free-field="notes" placeholder="今天状态、动作感受…">' + esc(f.notes || '') + '</textarea></div><button class="btn btn-coral btn-full" type="button" data-complete-free>完成这次自由训练 ' + ICONS.arrow + '</button><p class="aside-foot">保存进训练账本，不改变当前计划的下一练。</p><button class="text-link danger" type="button" data-clear-free>清空这次自由训练</button></div></aside></div></section>';
+  }
+  function updateFreeUI(el) {
+    if (!state.free) return; const f = state.free, dur = clamp(num(f.durationMin, 45), 0, 600), rpe = clamp(num(f.sessionRpe, 7), 1, 10);
+    const setTxt = (id, v) => { const o = document.getElementById(id); if (o) o.textContent = v; };
+    if (el && el.id === 'freeRpe') setTxt('freeRpeVal', el.value); if (el && el.id === 'freeShoulder') setTxt('freeShVal', el.value); if (el && el.id === 'freeWrist') setTxt('freeWrVal', el.value);
+    setTxt('freeLoadVal', Math.round(dur * rpe)); const vol = freeVolume(f); setTxt('freeVol', vol ? vol.toLocaleString('zh-CN') : '—'); const c = freeCounts(f); setTxt('freeDoneSets', c.done);
+  }
+  function openFreeCompleteModal() {
+    const f = ensureFree(); if (!f.exercises.length) { toast('先添加至少一个动作。'); return; }
+    const dur = num(f.durationMin, 0), rpe = clamp(num(f.sessionRpe, 7), 1, 10), vol = freeVolume(f), counts = freeCounts(f);
+    openModal('<div class="modal-head"><div><span class="eyebrow">Finish free session</span><h2>记下这次自由训练？</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">' + f.exercises.length + ' 个动作 · 完成 ' + counts.done + '/' + counts.total + ' 组。</p><div class="confirm-summary"><div><span>时长</span><b>' + dur + ' min</b></div><div><span>整次 RPE</span><b>' + rpe + '/10</b></div><div class="highlight"><span>sRPE</span><b>' + Math.round(dur * rpe) + '</b></div></div><div class="confirm-line">总容量约 ' + (vol ? vol.toLocaleString('zh-CN') + ' kg' : '未填') + ' · 右肩 ' + num(f.shoulderPain, 0) + ' · 右腕 ' + num(f.wristPain, 0) + '</div><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>再检查一下</button><button class="btn btn-coral" type="button" data-confirm-free>确认完成</button></div>', { type: 'complete-free' });
+  }
+  function finalizeFree() {
+    const f = ensureFree(); const dur = clamp(Math.round(num(f.durationMin, 0)), 0, 600), rpe = clamp(Math.round(num(f.sessionRpe, 7)), 1, 10);
+    if (dur < 5) { closeModal(); toast('时长至少填 5 分钟。'); const el = document.getElementById('freeDur'); if (el) { el.focus(); el.select(); } return; }
+    if (!f.exercises.length) { closeModal(); toast('先添加动作。'); return; }
+    const vol = freeVolume(f), names = f.exercises.map(it => { const ex = EX_MAP[it.ex]; return ex ? ex.name : it.ex; }), tc = todayCheckin();
+    state.history.unshift({ id: 'free-s-' + Date.now(), date: todayISO(), planId: 'free', dayId: f.id, title: '自由训练 · ' + names.slice(0, 2).join('、') + (names.length > 2 ? ' 等' + names.length + '项' : ''), planType: '自由', durationMin: dur, sessionRpe: rpe, sRpe: Math.round(dur * rpe), main: vol ? '总容量 ' + vol + ' kg' : '', mainVolume: vol || null, shoulderPain: clamp(num(f.shoulderPain, 0), 0, 10), wristPain: clamp(num(f.wristPain, 0), 0, 10), pain: Math.max(num(f.shoulderPain, 0), num(f.wristPain, 0)), notes: String(f.notes || '').trim(), readiness: tc ? computeReadiness(tc).level : null, free: true, exercises: f.exercises.map(it => ({ ex: it.ex, name: EX_MAP[it.ex] ? EX_MAP[it.ex].name : it.ex, sets: it.sets.map(s => ({ weight: s.weight, reps: s.reps, done: !!s.done })) })) });
+    state.history = state.history.slice(0, 200); state.free = null; saveState(); closeModal(); toast('自由训练已记入账本。'); setTimeout(() => navigate('overview'), 360);
+  }
+
   /* load page */
   function historyRow(h) {
     const l = Math.round(sessionLoad(h)), dt = parseISO(h.date || todayISO());
@@ -2032,7 +2233,7 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
   }
   function renderLibrary() {
     const groups = ['全部','固定器械','自由重量','自重核心','心肺有氧'], muscles = ['全部','胸','背','肩','手臂','腿臀','核心','全身','心肺'];
-    return '<section class="view" id="view-library"><div class="page-head split"><div><span class="eyebrow">Exercise library · ' + EXERCISES.length + ' moves</span><h1>动作库，<em>想练哪类都有。</em></h1><p>固定器械、自由重量、核心功能、心肺有氧。点卡片看完整要点。</p></div><div class="lib-count"><b>' + EXERCISES.filter(e => e.group === '固定器械').length + '</b> 固定器械<span>·</span><b>' + EXERCISES.filter(e => e.group === '自由重量').length + '</b> 自由重量</div></div><div class="library-toolbar"><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><input id="libSearch" type="search" placeholder="搜动作、器械或肌群" value="' + esc(libraryFilter.q) + '" aria-label="搜索动作"></div><div class="filter-row">' + groups.map(g => '<button class="filter-chip' + (libraryFilter.group === g ? ' active' : '') + '" type="button" data-lib-group="' + g + '">' + g + '</button>').join('') + '</div><div class="filter-row small">' + muscles.map(m => '<button class="filter-chip' + (libraryFilter.muscle === m ? ' active' : '') + '" type="button" data-lib-muscle="' + m + '">' + m + '</button>').join('') + '</div></div><div class="library-summary" id="librarySummary">共 ' + filteredExercises({ q: libraryFilter.q, group: libraryFilter.group, muscle: libraryFilter.muscle }).length + ' 个动作</div><div class="library-grid" id="libraryGrid">' + libraryResultsHtml() + '</div><p class="credit">动作照片：Free Exercise DB（yuhonas/free-exercise-db），经暖色处理。图片版权归原作者，公开发布前请确认许可。</p></section>';
+    return '<section class="view" id="view-library"><div class="page-head split"><div><span class="eyebrow">Exercise library · ' + allExercises().length + ' moves</span><h1>动作库，<em>想练哪类都有。</em></h1><p>固定器械、自由重量、核心功能、心肺有氧。点卡片看完整要点。</p></div><div class="head-actions"><div class="lib-count"><b>' + allExercises().filter(e => e.group === '固定器械').length + '</b> 固定器械<span>·</span><b>' + allExercises().filter(e => e.group === '自由重量').length + '</b> 自由重量</div><button class="btn btn-coral btn-sm" type="button" data-add-exercise>' + ICONS.plus + ' 添加动作</button></div></div><div class="library-toolbar"><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><input id="libSearch" type="search" placeholder="搜动作、器械或肌群" value="' + esc(libraryFilter.q) + '" aria-label="搜索动作"></div><div class="filter-row">' + groups.map(g => '<button class="filter-chip' + (libraryFilter.group === g ? ' active' : '') + '" type="button" data-lib-group="' + g + '">' + g + '</button>').join('') + '</div><div class="filter-row small">' + muscles.map(m => '<button class="filter-chip' + (libraryFilter.muscle === m ? ' active' : '') + '" type="button" data-lib-muscle="' + m + '">' + m + '</button>').join('') + '</div></div><div class="library-summary" id="librarySummary">共 ' + filteredExercises({ q: libraryFilter.q, group: libraryFilter.group, muscle: libraryFilter.muscle }).length + ' 个动作</div><div class="library-grid" id="libraryGrid">' + libraryResultsHtml() + '</div><p class="credit">动作照片：Free Exercise DB（yuhonas/free-exercise-db），经暖色处理；自定义动作图片来自本机。公开发布前请确认图片许可。</p></section>';
   }
   function updateLibraryGrid() {
     const grid = document.getElementById('libraryGrid'), sum = document.getElementById('librarySummary');
@@ -2077,6 +2278,38 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     const type = DIETS[state.dietType] ? state.dietType : '综合', d = DIETS[type], plan = activePlan();
     const tabs = Object.keys(DIETS).map(k => '<button class="diet-tab' + (k === type ? ' active' : '') + '" type="button" data-diet-type="' + k + '">' + DIETS[k].short + '</button>').join('');
     return '<section class="view" id="view-diet"><div class="page-head"><span class="eyebrow">Food plan</span><h1>练什么，<em>就怎么吃。</em></h1><p>按训练类型选饮食。当前计划「' + esc(plan.name) + '」匹配：' + DIETS[plan.type].label + '。</p></div><div class="diet-tabs">' + tabs + '</div><div class="diet-plan-card"><div class="diet-for"><span>适合</span><b>' + d.for + '</b></div><h2>' + d.label + '</h2><div class="macro-grid"><div class="macro-card"><span class="macro-val">' + d.trainKcal + '<small>kcal</small></span><strong>训练日</strong><p>休息日 ' + d.restKcal + ' kcal</p></div><div class="macro-card"><span class="macro-val">' + esc(d.protein) + '</span><strong>蛋白质</strong><p>分 3–4 餐，每餐约 25–35 g</p></div><div class="macro-card"><span class="macro-val">' + d.carbs.replace('训练日 ', '') + '</span><strong>碳水</strong><p>休息日 ' + d.restCarbs + '</p></div><div class="macro-card dark"><span class="macro-val">' + esc(d.fat) + '</span><strong>脂肪</strong><p>优先蛋黄、奶、鱼和坚果</p></div></div><div class="diet-meals"><h3>一份简单样板</h3>' + d.meals.map((m, i) => '<div class="diet-meal-row"><span>' + String(i + 1).padStart(2, '0') + '</span><p>' + esc(m) + '</p></div>').join('') + '</div><div class="diet-tips-list">' + d.tips.map(t => '<p>· ' + esc(t) + '</p>').join('') + '</div></div><p class="credit">估算按一般食堂份量，不要求每克精确。训练与饮食信息是一般参考，不替代医生或营养师建议。</p></section>';
+  }
+
+  function calcDiet(profile, type) {
+    const p = Object.assign({}, DEFAULT_PROFILE, profile || {});
+    const sex = p.sex === 'female' ? 'female' : 'male', age = clamp(num(p.age, 24), 12, 100), h = clamp(num(p.height, 178), 100, 250), w = clamp(num(p.weight, 90), 30, 300), act = clamp(num(p.activity, 1.725), 1.2, 1.9), goal = ['减脂','维持','增肌'].includes(p.goal) ? p.goal : '减脂';
+    const bmrRaw = 10 * w + 6.25 * h - 5 * age + (sex === 'female' ? -161 : 5);
+    const bmr = Math.round(bmrRaw), tdee = Math.round(bmrRaw * act);
+    const factor = goal === '减脂' ? 0.85 : goal === '增肌' ? 1.10 : 1.0;
+    let target = Math.round(tdee * factor / 10) * 10;
+    const floor = Math.round(bmr / 10) * 10;
+    if (target < floor) target = floor;
+    const pRange = type === '耐力' ? [1.4, 1.8] : goal === '减脂' ? [1.8, 2.2] : goal === '增肌' ? [1.6, 2.2] : [1.6, 2.0];
+    const fRange = goal === '减脂' ? [0.7, 0.9] : [0.8, 1.0];
+    const proteinLow = Math.round(w * pRange[0]), proteinHigh = Math.round(w * pRange[1]);
+    const fatLow = Math.round(w * fRange[0]), fatHigh = Math.round(w * fRange[1]);
+    const carbMid = Math.max(80, Math.round((target - ((proteinLow + proteinHigh) / 2) * 4 - ((fatLow + fatHigh) / 2) * 9) / 4 / 5) * 5);
+    const restKcal = target - (goal === '减脂' ? 150 : 0);
+    return { sex, age, height: h, weight: w, act, goal, bmr, tdee, factor, target, restKcal, proteinLow, proteinHigh, fatLow, fatHigh, carb: carbMid, formula: '10×' + w + ' + 6.25×' + h + ' − 5×' + age + (sex === 'female' ? ' − 161' : ' + 5') };
+  }
+  function dietResultHtml(type, d, profile) {
+    const calc = calcDiet(profile, type), factorText = calc.goal === '减脂' ? '0.85（约15%缺口）' : calc.goal === '增肌' ? '1.10（约10%盈余）' : '1.00（维持）';
+    return '<div class="calculation-card"><div class="calc-row"><span>基础代谢 BMR</span><b>' + calc.bmr + ' kcal</b><small>Mifflin–St Jeor：' + calc.formula + '</small></div><div class="calc-row"><span>每日总消耗 TDEE</span><b>' + calc.tdee + ' kcal</b><small>BMR × 活动系数 ' + calc.act.toFixed(3) + '</small></div><div class="calc-row accent"><span>建议摄入 · ' + calc.goal + '</span><b>' + calc.target + ' kcal/日</b><small>TDEE × ' + factorText + '</small></div></div>' +
+      '<div class="macro-grid"><div class="macro-card"><span class="macro-val">' + calc.target + '<small>kcal</small></span><strong>训练日目标</strong><p>休息日约 ' + calc.restKcal + ' kcal' + (calc.goal === '减脂' ? '（少一点主食）' : '') + '</p></div><div class="macro-card"><span class="macro-val">' + calc.proteinLow + '–' + calc.proteinHigh + '<small>g</small></span><strong>蛋白质</strong><p>约 ' + (calc.weight ? (calc.proteinLow / calc.weight).toFixed(1) + '–' + (calc.proteinHigh / calc.weight).toFixed(1) : '') + ' g/kg · 分 3–4 餐</p></div><div class="macro-card"><span class="macro-val">' + calc.carb + '<small>g</small></span><strong>碳水</strong><p>优先放在训练前后</p></div><div class="macro-card dark"><span class="macro-val">' + calc.fatLow + '–' + calc.fatHigh + '<small>g</small></span><strong>脂肪</strong><p>约 ' + (calc.fatLow / calc.weight).toFixed(1) + '–' + (calc.fatHigh / calc.weight).toFixed(1) + ' g/kg</p></div></div>' +
+      '<div class="diet-meals"><h3>' + d.short + ' · 吃法参考</h3>' + d.meals.map((m, i) => '<div class="diet-meal-row"><span>' + String(i + 1).padStart(2, '0') + '</span><p>' + esc(m) + '</p></div>').join('') + '</div><div class="diet-tips-list">' + d.tips.map(t => '<p>· ' + esc(t) + '</p>').join('') + '<p>· 体重、腰围或训练表现两周没按预期变化，再把热量加减 100–200 kcal。</p></div>';
+  }
+  function renderDietV2() {
+    const type = DIETS[state.dietType] ? state.dietType : '综合', d = DIETS[type], plan = activePlan(), p = Object.assign({}, DEFAULT_PROFILE, state.profile || {});
+    const tabs = Object.keys(DIETS).map(k => '<button class="diet-tab' + (k === type ? ' active' : '') + '" type="button" data-diet-type="' + k + '">' + DIETS[k].short + '</button>').join('');
+    const activityOptions = [[1.2,'久坐：几乎不运动'],[1.375,'轻度：每周运动 1–3 次'],[1.55,'中度：每周 3–5 次'],[1.725,'较高：每周 6–7 次'],[1.9,'很高：体力工作＋每天训练']];
+    return '<section class="view" id="view-diet"><div class="page-head"><span class="eyebrow">Personal nutrition</span><h1>按你的身体，<em>算着吃。</em></h1><p>先用 Mifflin–St Jeor 公式估基础代谢，再按活动量和目标算热量与三大营养素。当前计划：' + esc(plan.name) + ' · ' + esc(plan.type) + '。</p></div>' +
+      '<div class="diet-profile"><div class="profile-title"><span class="eyebrow">Your profile</span><h2>身体资料</h2><small>改数字后自动重算</small></div><div class="profile-grid"><label class="field"><span>性别</span><select data-profile="sex"><option value="male"' + (p.sex === 'female' ? '' : ' selected') + '>男</option><option value="female"' + (p.sex === 'female' ? ' selected' : '') + '>女</option></select></label><label class="field"><span>年龄</span><input type="number" min="12" max="100" inputmode="numeric" data-profile="age" value="' + num(p.age, 24) + '"></label><label class="field"><span>身高 cm</span><input type="number" min="100" max="250" inputmode="decimal" data-profile="height" value="' + num(p.height, 178) + '"></label><label class="field"><span>体重 kg</span><input type="number" min="30" max="300" step="0.1" inputmode="decimal" data-profile="weight" value="' + num(p.weight, 90) + '"></label><label class="field wide"><span>日常活动量</span><select data-profile="activity">' + activityOptions.map(o => '<option value="' + o[0] + '"' + (Math.abs(num(p.activity, 1.725) - o[0]) < 0.001 ? ' selected' : '') + '>' + o[1] + ' · ' + o[0] + '</option>').join('') + '</select></label><label class="field"><span>饮食目标</span><select data-profile="goal">' + ['减脂','维持','增肌'].map(g => '<option' + (p.goal === g ? ' selected' : '') + '>' + g + '</option>').join('') + '</select></label></div></div>' +
+      '<div class="diet-tabs">' + tabs + '</div><div class="diet-plan-card"><div class="diet-for"><span>训练类型</span><b>' + d.label + ' · ' + d.for + '</b></div><div id="dietResult">' + dietResultHtml(type, d, p) + '</div></div><p class="credit">估算基于 Mifflin–St Jeor 公式，个体误差约 10% 左右。不是医疗或营养处方；用两周体重、腰围、饥饿感和训练表现校准。年龄、身高、体重请填真实数据。</p></section>';
   }
 
   /* checkin */
@@ -2138,7 +2371,7 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
   function closeModal() {
     const wasPicker = modalContext && modalContext.type === 'picker';
     document.getElementById('modalBackdrop').classList.remove('open'); document.body.classList.remove('modal-open'); modalContext = null; ciDraft = null; pendingCompleteKey = null; pendingImport = null;
-    if (wasPicker && route.name === 'plan-editor') { pickerState = null; renderActive(); }
+    if (wasPicker && (route.name === 'plan-editor' || route.name === 'free')) { pickerState = null; renderActive(); }
   }
 
   /* timer */
@@ -2170,6 +2403,22 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     const pg = e.target.closest('[data-pick-group]'); if (pg && pickerState) { pickerState.group = pg.dataset.pickGroup; updatePickerUI(); return; }
     const pm = e.target.closest('[data-pick-muscle]'); if (pm && pickerState) { pickerState.muscle = pm.dataset.pickMuscle; updatePickerUI(); return; }
     if (e.target.closest('[data-close-picker]')) { closeModal(); return; }
+    if (e.target.closest('[data-add-exercise]')) { openExerciseForm(null); return; }
+    const editCustom = e.target.closest('[data-edit-custom]'); if (editCustom) { openExerciseForm(editCustom.dataset.editCustom); return; }
+    if (e.target.closest('[data-save-exercise]')) { const b = e.target.closest('[data-save-exercise]'); saveCustomExercise(b.dataset.saveExercise || null); return; }
+    const delCustom = e.target.closest('[data-delete-custom]'); if (delCustom) { deleteCustomExercise(delCustom.dataset.deleteCustom); return; }
+    if (e.target.closest('[data-confirm-delete-ex]')) { const id = e.target.closest('[data-confirm-delete-ex]').dataset.confirmDeleteEx; state.customExercises = state.customExercises.filter(x => x.id !== id); syncCustomExercises(); saveState(); closeModal(); toast('自定义动作已删除。'); renderActive(); return; }
+    if (e.target.closest('[data-add-free-ex]')) { openFreePicker(); return; }
+    if (e.target.closest('[data-start-free]')) { const f = ensureFree(); f.startedAt = new Date().toISOString(); f.date = todayISO(); saveState(); toast('开始计时。'); renderActive(); return; }
+    if (e.target.closest('[data-use-free-elapsed]')) { const f = ensureFree(); if (!f.startedAt) { toast('先点“开始训练”。'); return; } const mins = Math.max(1, Math.round((Date.now() - new Date(f.startedAt).getTime()) / 60000)); f.durationMin = mins; saveState(); const inp = document.getElementById('freeDur'); if (inp) inp.value = mins; updateFreeUI(inp); toast('已填入 ' + mins + ' 分钟。'); return; }
+    const addFreeSet = e.target.closest('[data-add-free-set]'); if (addFreeSet) { const f = ensureFree(), i = Number(addFreeSet.dataset.addFreeSet); if (f.exercises[i]) { f.exercises[i].sets.push({ weight: '', reps: '', done: false }); saveState(); renderActive(); } return; }
+    const rmFreeSet = e.target.closest('[data-remove-free-set]'); if (rmFreeSet) { const f = ensureFree(), p = rmFreeSet.dataset.removeFreeSet.split('|').map(Number); if (f.exercises[p[0]]) { f.exercises[p[0]].sets.splice(p[1], 1); saveState(); renderActive(); } return; }
+    const doneFreeSet = e.target.closest('[data-free-set-done]'); if (doneFreeSet) { const f = ensureFree(), p = doneFreeSet.dataset.freeSetDone.split('|').map(Number), s = f.exercises[p[0]] && f.exercises[p[0]].sets[p[1]]; if (s) { s.done = !s.done; saveState(); renderActive(); } return; }
+    const rmFreeEx = e.target.closest('[data-remove-free-ex]'); if (rmFreeEx) { const f = ensureFree(); f.exercises.splice(Number(rmFreeEx.dataset.removeFreeEx), 1); saveState(); renderActive(); return; }
+    if (e.target.closest('[data-clear-free]')) { openModal('<div class="modal-head"><div><span class="eyebrow">Reset free session</span><h2>清空这次自由训练？</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">动作、组数和本次计时都会清空。</p><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>保留</button><button class="btn btn-coral" type="button" data-confirm-clear-free>清空</button></div>', { type: 'clear-free' }); return; }
+    if (e.target.closest('[data-confirm-clear-free]')) { state.free = null; saveState(); closeModal(); toast('已清空自由训练。'); renderActive(); return; }
+    if (e.target.closest('[data-complete-free]')) { openFreeCompleteModal(); return; }
+    if (e.target.closest('[data-confirm-free]')) { finalizeFree(); return; }
     const tick = e.target.closest('[data-tick]'); if (tick) { e.preventDefault(); e.stopPropagation(); toggleItem(tick.dataset.key, tick.dataset.itemId); return; }
     const openEx = e.target.closest('[data-open-ex]'); if (openEx) { e.preventDefault(); openItemModal(openEx.dataset.openEx, openEx.dataset.key || null, openEx.dataset.itemId || null); return; }
     const nav = e.target.closest('[data-nav]'); if (nav) { e.preventDefault(); closeModal(); navigate(nav.dataset.nav); return; }
@@ -2211,10 +2460,10 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     if (e.target.closest('[data-import-top]')) { document.getElementById('importFile').click(); return; }
     if (e.target.closest('[data-export]')) { exportData(); return; }
     if (e.target.closest('[data-import-trigger]')) { document.getElementById('importFile').click(); return; }
-    if (e.target.closest('[data-confirm-import]')) { if (!pendingImport) return; state = pendingImport; saveState(); closeModal(); toast('备份已导入。'); navigate('overview'); return; }
+    if (e.target.closest('[data-confirm-import]')) { if (!pendingImport) return; state = pendingImport; syncCustomExercises(); saveState(); closeModal(); toast('备份已导入。'); navigate('overview'); return; }
     if (e.target.closest('[data-print]')) { closeModal(); setTimeout(() => window.print(), 80); return; }
     if (e.target.closest('[data-ask-reset]')) { openModal('<div class="modal-head"><div><span class="eyebrow">Danger zone</span><h2>清空全部数据？</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">计划、记录、伤病和打卡都会消失，不能撤销。建议先导出备份。</p><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>先不删</button><button class="btn btn-coral" type="button" data-confirm-reset-all>全部清空</button></div>', { type: 'reset-all' }); return; }
-    if (e.target.closest('[data-confirm-reset-all]')) { state = freshState(); editorDraft = null; saveState(); closeModal(); toast('已清空全部数据。'); navigate('overview'); return; }
+    if (e.target.closest('[data-confirm-reset-all]')) { state = freshState(); syncCustomExercises(); editorDraft = null; saveState(); closeModal(); toast('已清空全部数据。'); navigate('overview'); return; }
     if (e.target.closest('[data-open-timer]') || e.target.closest('#timerFab')) { document.getElementById('timerBackdrop').classList.add('open'); return; }
     if (e.target.closest('[data-close-timer]')) { document.getElementById('timerBackdrop').classList.remove('open'); return; }
     const preset = e.target.closest('.preset'); if (preset) { clearTimerInterval(); timer.running = false; timer.total = Number(preset.dataset.preset); timer.remaining = timer.total; updateTimerUI(); return; }
@@ -2226,6 +2475,12 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
 
   document.addEventListener('input', function (e) {
     if (e.target.id === 'libSearch') { libraryFilter.q = e.target.value; updateLibraryGrid(); return; }
+    if (e.target.dataset.profile && state.profile) { state.profile[e.target.dataset.profile] = e.target.dataset.profile === 'sex' || e.target.dataset.profile === 'goal' ? e.target.value : num(e.target.value, 0); saveState(); const box = document.getElementById('dietResult'); if (box) box.innerHTML = dietResultHtml(state.dietType, DIETS[state.dietType], state.profile); return; }
+    if (e.target.dataset.freeWeight || e.target.dataset.freeReps) {
+      const f = ensureFree(), isW = !!e.target.dataset.freeWeight, idx = (isW ? e.target.dataset.freeWeight : e.target.dataset.freeReps).split('|').map(Number), set = f.exercises[idx[0]] && f.exercises[idx[0]].sets[idx[1]];
+      if (set) { set[isW ? 'weight' : 'reps'] = e.target.value; saveState(); updateFreeUI(); } return;
+    }
+    if (e.target.dataset.freeField) { const f = ensureFree(); f[e.target.dataset.freeField] = e.target.value; f.date = todayISO(); saveState(); updateFreeUI(e.target); return; }
     if (e.target.id === 'injPain') { const o = document.getElementById('injPainVal'); if (o) o.textContent = e.target.value; return; }
     if (e.target.id === 'ciSleep' && ciDraft) { ciDraft.sleep = num(e.target.value, 0); updateCiPreview(); return; }
     if (e.target.id === 'ciSore' && ciDraft) { ciDraft.soreness = Number(e.target.value); document.getElementById('ciSoreVal').textContent = e.target.value; updateCiPreview(); return; }
@@ -2244,6 +2499,8 @@ window.IMAGES = {"Ab_Crunch_Machine":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQA
     if (e.target.id === 'planType' && editorDraft) { editorDraft.type = e.target.value; return; }
     if (e.target.dataset.dayOptional != null && editorDraft) { editorDraft.days[Number(e.target.dataset.dayOptional)].optional = e.target.checked; return; }
     if (e.target.id === 'ciRedFlag' && ciDraft) { ciDraft.redFlag = e.target.checked; updateCiPreview(); }
+    if (e.target.dataset.profile && state.profile) { const field = e.target.dataset.profile; state.profile[field] = field === 'sex' || field === 'goal' ? e.target.value : num(e.target.value, 0); saveState(); const box = document.getElementById('dietResult'); if (box) box.innerHTML = dietResultHtml(state.dietType, DIETS[state.dietType], state.profile); return; }
+    if (e.target.id === 'exImgFile') { const file = e.target.files && e.target.files[0]; if (file) compressExImage(file, dataUrl => { customImageDraft = dataUrl; updateExPreview(); toast('图片已压缩，保存后生效。'); }); return; }
     if (e.target.id === 'importFile') { const f = e.target.files && e.target.files[0]; e.target.value = ''; importFile(f); }
   });
   document.addEventListener('keydown', function (e) {
