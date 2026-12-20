@@ -1,4 +1,4 @@
-# 墨鸢 · 训练台｜GitHub Pages 静态版
+# 墨鸢 · 训练台｜个人健身管理系统（GitHub Pages 静态版）
 
 这个目录可以直接作为 GitHub Pages 的站点根目录。`index.html` 是离线单文件：CSS、JavaScript、36 张动作图全部内嵌，不依赖外部文件或服务器。
 
@@ -9,20 +9,20 @@
 
 ## 发布到 GitHub Pages
 
-1. 在 GitHub 新建一个公开仓库，例如 `moyuan-training-hub`。
+1. 在 GitHub 新建一个公开仓库，命名为 `个人健身管理系统`。
 2. 把本目录里的 `index.html`、`.nojekyll`（以及可选的 `README.md`）上传到仓库根目录。
 3. 打开仓库 **Settings → Pages → Build and deployment**。
 4. Source 选 **Deploy from a branch**，Branch 选 `main`，目录选 `/(root)`，点击 **Save**。
-5. 等一分钟左右，访问 `https://<你的用户名>.github.io/moyuan-training-hub/`。
+5. 等一分钟左右，访问 `https://LBY666-hub.github.io/个人健身管理系统/`（浏览器地址栏可能会把中文显示为百分号编码）。
 
 如果用 Git 命令行，在本目录执行：
 
 ```powershell
-git remote add origin https://github.com/LBY666-hub/moyuan-training-hub.git
+git remote add origin https://github.com/LBY666-hub/个人健身管理系统.git
 git push -u origin main
 ```
 
-远程仓库还没有创建时，这条命令会失败；先在 GitHub 网页上新建仓库即可。
+远程仓库还没有创建时，这条命令会失败；先在 GitHub 网页上新建公开仓库即可。
 
 ## 数据放在哪
 
