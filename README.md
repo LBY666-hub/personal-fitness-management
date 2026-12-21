@@ -38,7 +38,7 @@
 
 ## 下载安装
 
-1. 打开 [Releases](https://github.com/LBY666-hub/personal-fitness-management/releases)，下载最新 Android 版 APK（`可练-v1.1.0-release.apk`）。
+1. 打开 [Releases](https://github.com/LBY666-hub/personal-fitness-management/releases)，下载最新 Android 版 APK（`keli-v1.1.0-release.apk`）。
 2. 在手机上允许「安装未知来源应用」后安装。要求 Android 8.0+。
 3. 如果之前装过旧的 **debug** 测试包：debug 与 release 签名不同，不能直接覆盖。请先在旧版「数据与备份 → 导出全部数据」，卸载旧版，再安装新版本并「导入备份」。
 4. 已经装过 release v1.0.0 的，可以直接覆盖升级到 v1.1.0，原有数据保留。
