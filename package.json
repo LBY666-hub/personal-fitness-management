@@ -1,0 +1,17 @@
+{
+  "name": "keli",
+  "version": "1.0.0",
+  "description": "可练：本地优先的安卓训练记录应用（Capacitor + WebView）",
+  "private": true,
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}

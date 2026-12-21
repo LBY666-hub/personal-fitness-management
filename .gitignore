@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# IDE / local Android config
+.idea/
+*.iml
+android/local.properties
+
+# Gradle and Android build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/
+
+# Capacitor generated copies (regenerate with `npx cap sync android`)
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+
+# Signing secrets — never commit
+*.jks
+*.keystore
+keystore.properties
+android/keystore.properties
+
+# Local working notes, device screenshots and dev-only scripts
+preview/
+backups/
+tools/smoke-test.cjs
+tools/test-v11.cjs
+tools/preview-boot.cjs
+tools/device-inspect.cjs
+tools/cdp-eval.cjs
+
+# OS noise
+.DS_Store
+Thumbs.db
+*.log
