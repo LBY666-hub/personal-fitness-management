@@ -1,6 +1,6 @@
 {
   "name": "keli",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "可练：本地优先的安卓训练记录应用（Capacitor + WebView）",
   "private": true,
   "scripts": {
