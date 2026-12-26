@@ -635,6 +635,9 @@ td:first-child { color: var(--ink); font-weight: 750; white-space: nowrap; }
 .confirm-summary > div, .data-stats > div { padding: 13px 12px; border-radius: 15px; background: var(--paper); text-align: center; }
 .confirm-summary span, .data-stats span { display: block; color: var(--muted); font-size: 10px; }
 .confirm-summary b, .data-stats b { display: block; margin-top: 4px; color: var(--ink); font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-size: 26px; line-height: 1.15; font-weight: 600; }
+.data-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.data-stats > div { min-width: 0; }
+.data-stats span { white-space: nowrap; }
 .confirm-summary .highlight { background: var(--forest); }
 .confirm-summary .highlight span { color: rgba(255, 248, 233, 0.65); }
 .confirm-summary .highlight b { color: var(--lime); }
@@ -1848,6 +1851,105 @@ html.booting, html.booting body { overflow: hidden; }
 .gi-note { margin: 10px 0 0; color: #8d7969; font-size: 10px; line-height: 1.65; }
 .gi-empty { margin: 4px 0; color: #8a725e; font-size: 11px; line-height: 1.6; }
 </style>
+<style id="v122-style">
+.recent-training { margin-top: 18px; }
+.recent-training .section-head { margin-bottom: 10px; }
+.plan-hub-subnav { margin-top: 10px; }
+.plan-versions-inline .history-group { margin-top: 12px; }
+</style>
+<style id="v123-body-style">
+.body-insights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 15px; }
+.body-insight { min-width: 0; padding: 14px 15px 12px; border: 1px solid #efdcc9; border-radius: 18px; background: #fffaf4; }
+.body-insight > span { display: block; color: #8b6954; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+.body-insight > b { display: block; margin: 6px 0 3px; color: var(--ink); font-size: 26px; font-weight: 750; line-height: 1.12; font-variant-numeric: tabular-nums; }
+.body-insight > b small { margin-left: 3px; color: #8b6954; font-size: 10px; font-weight: 650; }
+.body-insight > p { margin: 0; color: #967b68; font-size: 10px; line-height: 1.55; }
+.body-insight.is-muted > b { color: #b6a495; }
+.body-range-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 7px; }
+.body-range { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.body-range-label { margin-right: 2px; color: #8b6954; font-size: 10px; font-weight: 700; }
+.body-range-btn { padding: 5px 10px; border: 1px solid #eadfd2; border-radius: 99px; background: #fffaf4; color: #756355; font: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+.body-range-btn.active { border-color: #3b2518; background: #3b2518; color: #fff7ed; }
+.body-chart-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 2px 0 10px; }
+.body-stat { padding: 9px 9px; border: 1px solid #f1e2d3; border-radius: 12px; background: #fff7ef; text-align: center; }
+.body-stat span { display: block; color: #9b7f6d; font-size: 9.5px; font-weight: 700; }
+.body-stat b { display: block; margin-top: 2px; color: #3f2b20; font-size: 17px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.body-stat small { margin-left: 2px; color: #8b6954; font-size: 9px; font-weight: 600; }
+@media (max-width: 980px) { .body-insights { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } }
+@media (max-width: 720px) { .body-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .body-insight { padding: 12px 12px 10px; border-radius: 16px; } .body-insight > b { font-size: 23px; } .body-chart-stats { gap: 5px; } .body-stat { padding: 7px 5px; } .body-stat b { font-size: 15px; } }
+</style>
+<style id="v124-home-style">
+.home-week, .home-body, .home-pr { margin-top: 18px; }
+.home-week-card, .home-body-card { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; padding: 16px 18px; border: 1px solid #f1d9c6; border-radius: 22px; background: linear-gradient(135deg, #fffdf8, #fff3e6); box-shadow: 0 8px 24px rgba(117, 52, 19, 0.05); }
+.home-week-stats { display: flex; gap: 26px; flex: none; }
+.home-week-stats > div > span { display: block; color: #8b6954; font-size: 10px; font-weight: 750; letter-spacing: .04em; }
+.home-week-stats b { display: block; margin-top: 4px; color: var(--ink); font-size: 24px; font-weight: 750; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.home-week-stats b small { margin-left: 3px; color: #8b6954; font-size: 10px; font-weight: 650; }
+.home-week-bars { display: flex; align-items: flex-end; gap: 7px; flex: 1; min-width: 180px; height: 68px; }
+.home-week-day { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; flex: 1; min-width: 0; height: 100%; }
+.home-week-day i { display: block; width: 100%; max-width: 18px; min-height: 4px; border-radius: 99px 99px 3px 3px; background: #f3dccb; }
+.home-week-day.active i { background: linear-gradient(180deg, #ffa05e, #ff6832); }
+.home-week-day span { color: #9b7f6d; font-size: 9px; line-height: 1; }
+.home-week-day.today span { color: #c24f1d; font-weight: 800; }
+.home-body-stats { display: flex; gap: 26px; flex: none; }
+.home-body-stat > span { display: block; color: #8b6954; font-size: 10px; font-weight: 750; letter-spacing: .04em; }
+.home-body-stat > b { display: block; margin: 4px 0 3px; color: var(--ink); font-size: 27px; font-weight: 750; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.home-body-stat > b small { margin-left: 3px; color: #8b6954; font-size: 10px; font-weight: 650; }
+.home-body-stat > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: #9b7f6d; font-size: 9.5px; }
+.home-body-spark { position: relative; flex: 1; min-width: 130px; padding-top: 14px; }
+.home-body-spark-label { position: absolute; top: 0; right: 0; color: #a18876; font-size: 9.5px; }
+.home-body-spark svg { display: block; width: 100%; height: 76px; }
+.home-body-empty { justify-content: space-between; }
+.home-body-empty-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; color: #8f7565; font-size: 10.5px; line-height: 1.5; }
+.home-body-empty-copy b { color: #4a3022; font-size: 15px; }
+.home-body-empty-copy .btn { margin-top: 5px; }
+.home-body-ghost { width: 220px; max-width: 45%; height: 76px; opacity: .75; }
+.home-body-ghost svg { display: block; width: 100%; height: 100%; }
+.home-pr-card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.home-pr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; width: 100%; padding: 12px 13px; border: 1px solid #efdcc9; border-radius: 16px; background: #fffaf4; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.home-pr-name { flex: 1 0 100%; color: #4a3022; font-size: 11px; font-weight: 750; overflow-wrap: anywhere; }
+.home-pr-value b { color: var(--ink); font-size: 23px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.home-pr-value small { margin-left: 2px; color: #8b6954; font-size: 10px; }
+.home-pr-kind { margin-left: auto; color: #a08573; font-size: 9.5px; }
+@media (max-width: 720px) {
+  .home-week-card, .home-body-card { padding: 14px; gap: 12px; }
+  .home-week-stats, .home-body-stats { width: 100%; justify-content: space-between; gap: 12px; }
+  .home-week-bars { width: 100%; height: 62px; flex: none; }
+  .home-body-spark { width: 100%; flex: none; }
+  .home-body-ghost { max-width: 100%; width: 100%; }
+  .home-pr-card { grid-template-columns: 1fr; }
+}
+</style>
+<style id="v125-stats-style">
+.home-stats { margin-top: 18px; }
+.home-stats-card { padding: 16px 18px; border: 1px solid #f1d9c6; border-radius: 22px; background: linear-gradient(135deg, #fffdf8, #fff3e6); box-shadow: 0 8px 24px rgba(117, 52, 19, 0.05); }
+.home-stats-control { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.home-stats-modes { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid #edd9c6; border-radius: 99px; background: #fff4e8; }
+.home-stats-mode { padding: 5px 13px; border: 0; border-radius: 99px; background: transparent; color: #8b6954; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+.home-stats-mode.active { background: #3b2518; color: #fff7ed; }
+.home-stats-nav { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
+.home-stats-nav-btn { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid #ead9c8; border-radius: 50%; background: #fffaf4; color: #6d4b37; font: inherit; font-size: 19px; line-height: 1; cursor: pointer; }
+.home-stats-nav-btn:disabled { opacity: .35; cursor: default; }
+.home-stats-period { color: #513526; font-size: 11px; font-weight: 750; white-space: nowrap; }
+.home-stats-today { padding: 5px 0; border: 0; background: transparent; color: #bd4a19; font: inherit; font-size: 10.5px; font-weight: 750; cursor: pointer; }
+.home-stats-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.home-stats-stat { padding: 9px 10px; border: 1px solid #f0e0d0; border-radius: 13px; background: #fff8f0; min-width: 0; }
+.home-stats-stat span { display: block; color: #9b7f6d; font-size: 9.5px; font-weight: 700; }
+.home-stats-stat b { display: block; margin-top: 3px; color: var(--ink); font-size: 21px; font-weight: 750; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.home-stats-stat b small { margin-left: 3px; color: #8b6954; font-size: 9.5px; font-weight: 650; }
+.home-stats-bars { display: flex; align-items: flex-end; gap: 7px; height: 68px; }
+.home-stats-bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; flex: 1; min-width: 0; height: 100%; }
+.home-stats-bar i { display: block; width: 100%; max-width: 18px; min-height: 4px; border-radius: 99px 99px 3px 3px; background: #f3dccb; }
+.home-stats-bar.active i { background: linear-gradient(180deg, #ffa05e, #ff6832); }
+.home-stats-bar span { color: #9b7f6d; font-size: 9px; line-height: 1; }
+.home-stats-bar.today span { color: #c24f1d; font-weight: 800; }
+@media (max-width: 720px) {
+  .home-stats-card { padding: 14px; }
+  .home-stats-nav { margin-left: 0; }
+  .home-stats-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-stats-bars { height: 62px; }
+}
+</style>
 </head>
 <body>
   <div class="boot-screen" id="bootScreen" hidden aria-hidden="true">
@@ -1871,7 +1973,7 @@ html.booting, html.booting body { overflow: hidden; }
         </div>
         <div>
           <div class="brand-title">可练</div>
-          <div class="brand-sub">v1.2.1</div>
+          <div class="brand-sub">v1.2.2</div>
         </div>
       </div>
       <nav class="top-nav" id="topNav" aria-label="主导航"></nav>
@@ -3004,7 +3106,6 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const meta = v12RecPart === '全部' ? null : V12_REC_PARTS.find(function (x) { return x.key === v12RecPart; });
     const list = V12_REC_PLANS.filter(function (p) { return v12RecPart === '全部' || p.part === v12RecPart; });
     return '<section class="rec-section" id="rec-section">' +
-      '<div class="section-head"><div><span class="eyebrow">Recommended · 1-day plans</span><h2>推荐计划</h2></div><span>按部位 · 每个计划 1 天</span></div>' +
       '<div class="rec-filter" role="tablist" aria-label="推荐计划部位">' + [{ key: '全部', label: '全部' }].concat(V12_REC_PARTS).map(function (x) { return '<button class="rec-chip' + (v12RecPart === x.key ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (v12RecPart === x.key) + '" data-rec-part="' + x.key + '">' + x.label + '</button>'; }).join('') + '</div>' +
       (meta ? '<p class="rec-part-note"><b>' + meta.label + ' · ' + meta.en + '</b> ' + esc(meta.note) + '</p>' : '') +
       '<div class="rec-grid">' + list.map(v12RecCardHtml).join('') + '</div>' +
@@ -3016,7 +3117,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   const APP_ID = 'moyuan-fitness-system';
   const TABS = [
     { id: 'overview', label: '总览', short: '总览', icon: 'home' },
-    { id: 'train', label: '训练', short: '训练', icon: 'plan' },
+    { id: 'train', label: '计划', short: '计划', icon: 'plan' },
     { id: 'library', label: '动作', short: '动作', icon: 'book' },
     { id: 'records', label: '记录', short: '记录', icon: 'records' }
   ];
@@ -3272,6 +3373,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   let currentDayKey = null;
   let customImageDraft = '';
   let libraryFilter = { q: '', group: '全部', region: '全部' };
+  let planHubTab = 'recommended';
   let toastTimer = null;
 
   function toast(msg, ms) { const el = document.getElementById('toast'); if (!el) return; const text = String(msg == null ? '' : msg).replace(/[。；;]+$/, ''); el.textContent = text; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), ms || 2600); }
@@ -3448,13 +3550,13 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const days = (snapshot.days || []).map(d => '<div class="version-day"><b>' + esc(d.name) + (d.optional ? ' · 专项' : '') + '</b><ul>' + (d.exercises || []).map(it => '<li>' + esc((EX_MAP[it.ex] && EX_MAP[it.ex].name) || it.ex) + ' · ' + it.sets + ' 组 × ' + it.repsMin + '–' + it.repsMax + ' 次 · 休息 ' + it.rest + 's</li>').join('') + '</ul></div>').join('');
     return '<div class="version-plan"><p>' + esc(snapshot.name) + ' · ' + esc(snapshot.type || '综合') + ' · ' + (snapshot.days || []).length + ' 个训练日</p>' + days + '</div>';
   }
-  function openPlanHistory(planId) {
+  function planHistoryCore(planId) {
     const groups = {};
     (state.planVersions || []).forEach(v => { (groups[v.planId] = groups[v.planId] || []).push(v); });
     Object.keys(groups).forEach(pid => groups[pid].sort((a, b) => b.versionNo - a.versionNo));
     const ids = Object.keys(groups).filter(pid => !planId || planId === 'all' || pid === planId);
     ids.sort((a, b) => ((state.plans.some(p => p.id === a) ? 0 : 1) - (state.plans.some(p => p.id === b) ? 0 : 1)) || String(a).localeCompare(String(b)));
-    let html = '<div class="modal-head"><div><span class="eyebrow">Plan history</span><h2>计划版本与归档</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">每次明确保存后的计划都留一版；归档不会删掉历史。切换当前计划不算归档。</p>';
+    let html = '';
     if (!ids.length) html += '<div class="empty-state"><strong>还没有版本记录</strong><p>编辑并保存计划后，这里会出现第一个版本。</p></div>';
     ids.forEach(pid => {
       const versions = groups[pid], snap = versions[0].snapshot || {}, inUse = state.plans.some(p => p.id === pid), arch = (state.planArchive || {})[pid];
@@ -3466,7 +3568,10 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
       });
       html += '</section>';
     });
-    html += '<div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>关闭</button></div>';
+    return html;
+  }
+  function openPlanHistory(planId) {
+    const html = '<div class="modal-head"><div><span class="eyebrow">Plan history</span><h2>计划版本与归档</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">每次明确保存后的计划都留一版；归档不会删掉历史。切换当前计划不算归档。</p>' + planHistoryCore(planId) + '<div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>关闭</button></div>';
     openModal(html, { type: 'plan-history' });
   }
   function askRestorePlan(versionId, asNew) {
@@ -3526,13 +3631,20 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
 
   /* ---------- training hub (R1: free training first, no rule engine yet) ---------- */
   function renderTrain() {
-    const f = state.free, freeCount = f && f.exercises ? f.exercises.length : 0, sum = loadSummary();
-    const own = state.plans.length ? '<div class="own-plan-list">' + state.plans.map(function (p) { return '<article class="train-plan-card"><div><h3>' + esc(p.name) + '</h3><p>' + esc(p.type) + ' · ' + p.days.length + ' 天 · ' + p.days.map(function (d) { return esc(d.name); }).slice(0, 5).join(' / ') + '</p></div><div class="head-actions"><button class="btn btn-line btn-sm" type="button" data-nav="plans">管理</button></div></article>'; }).join('') + '</div>' : '<p class="preview-note">还没有自己保存的计划。推荐计划已经是现成模板；需要自定义排期时，点右上角「新建计划」。</p>';
+    const tab = planHubTab || 'recommended';
+    const tabs = [['recommended', '推荐计划'], ['mine', '我的计划'], ['versions', '版本与归档']];
+    let body = '';
+    if (tab === 'mine') {
+      body = state.plans.length ? '<div class="own-plan-list">' + state.plans.map(function (p) { return '<article class="train-plan-card"><div><h3>' + esc(p.name) + '</h3><p>' + esc(p.type) + ' · ' + p.days.length + ' 天 · ' + p.days.map(function (d) { return esc(d.name); }).slice(0, 5).join(' / ') + '</p></div><div class="head-actions"><button class="btn btn-line btn-sm" type="button" data-nav="plans">管理</button></div></article>'; }).join('') + '</div>' : '<div class="empty-state"><strong>还没有自己保存的计划</strong></div>';
+    } else if (tab === 'versions') {
+      body = '<div class="plan-versions-inline">' + planHistoryCore('all') + '</div>';
+    } else {
+      body = renderRecommendedLibrary();
+    }
     return '<section class="view" id="view-train">' +
-      '<div class="train-hero"><span class="eyebrow">Train / Free first</span><h1>今天想练什么</h1><div class="train-actions"><button class="btn btn-dark btn-lg" type="button" data-nav="free">' + ICONS.play + ' ' + (freeCount ? '继续自由训练' : '开始自由训练') + '</button><span class="train-free-note">' + (freeCount ? '已选 ' + freeCount + ' 个动作' : '选动作 · 记重量和次数 · 完成即入记录') + '</span></div><div class="train-meta"><span>近 7 天 ' + sum.acute + ' sRPE</span><span>近 7 天 ' + sum.sessions7 + ' 次训练</span><span>本机保存 · 离线可用</span></div></div>' +
-      renderRecommendedLibrary() +
-      '<div class="section-head"><div><span class="eyebrow">My saved plans</span><h2>我保存的计划</h2></div><div class="head-actions"><button class="btn btn-line btn-sm" type="button" data-plan-history="all">版本与归档</button><button class="btn btn-line btn-sm" type="button" data-nav="plans">管理计划</button><button class="btn btn-coral btn-sm" type="button" data-new-plan>' + ICONS.plus + ' 新建计划</button></div></div>' + own +
-      '</section>';
+      '<div class="page-head split"><div><span class="eyebrow">Plan</span><h1>计划</h1></div><div class="head-actions"><button class="btn btn-coral btn-sm" type="button" data-new-plan>' + ICONS.plus + ' 新建计划</button></div></div>' +
+      '<nav class="record-subnav plan-hub-subnav" aria-label="计划分类">' + tabs.map(function (x) { return '<button class="subnav-btn' + (tab === x[0] ? ' active' : '') + '" type="button" data-plan-hub-tab="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</nav>' +
+      body + '</section>';
   }
   function v12UsesPctForEx(ex) { return !!(ex && ex.group !== '自重核心' && ex.group !== '心肺有氧' && ex.group !== 'HIIT' && ex.muscle !== '核心'); }
   function v12RoundLoad(kg) { return Math.max(0, Math.round(num(kg, 0) / 2.5) * 2.5); }
@@ -3686,6 +3798,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     else route = { name: 'overview' };
   }
   function navigate(hash, opts) {
+    if (hash === 'train') planHubTab = 'recommended';
     if (location.hash === '#' + hash) { parseHash(); if (route.name === 'plan-editor' && route.planId === 'new') editorDraft = null; renderActive(); if (!opts || opts.scroll !== false) window.scrollTo(0, 0); }
     else location.hash = hash;
   }
@@ -3705,10 +3818,6 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     else if (route.name === 'body') html = renderBody();
     else html = renderOverview();
     document.getElementById('appMain').innerHTML = html;
-    if (route.name === 'overview') {
-      const heroGrid = document.querySelector('#view-overview .hero-grid');
-      if (heroGrid) heroGrid.insertAdjacentHTML('afterend', renderBodyStrip());
-    }
     updateNav(); updateTimerUI(); updateElapsedLabels();
     if (route.name === 'library' && route.exId && EX_MAP[route.exId]) setTimeout(() => openItemModal(route.exId), 30);
   }
@@ -3723,6 +3832,10 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     { key: 'thigh', label: '大腿围', unit: 'cm', min: 10, max: 200, step: '0.5', color: '#9c6a3f', tint: '#f5ece3' }
   ];
   let bodyMetric = 'weight';
+  let bodyRange = '30';
+  let homeStatsMode = 'week';
+  let homeStatsAnchor = '';
+  const BODY_RANGES = [['30', '30 天'], ['90', '90 天'], ['all', '全部']];
 
   function cleanBodyValue(v, min, max) {
     if (v === '' || v == null) return null;
@@ -3742,6 +3855,32 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     if (!first || first.date === last.date) return null;
     return Math.round((last.value - first.value) * 10) / 10;
   }
+  function bodyChartPoints(key) {
+    const a = bodyValues(key); if (!a.length) return [];
+    let pts = a;
+    if (bodyRange !== 'all') {
+      const days = Number(bodyRange) || 30; const cutoff = addDays(a[a.length - 1].date, -days);
+      pts = a.filter(p => p.date >= cutoff); if (!pts.length) pts = [a[a.length - 1]];
+    }
+    return pts.slice(-48);
+  }
+  function bodyPace(key, days) {
+    const a = bodyValues(key); if (a.length < 2) return null;
+    const last = a[a.length - 1], cutoff = addDays(last.date, -days), inRange = a.filter(p => p.date >= cutoff);
+    const first = inRange[0]; if (!first || first.date === last.date) return null;
+    const span = Math.round((parseISO(last.date) - parseISO(first.date)) / 86400000);
+    if (!(span > 0)) return null;
+    const delta = Math.round((last.value - first.value) * 10) / 10;
+    return { weekly: Math.round(delta / span * 7 * 100) / 100, delta: delta, span: span, count: inRange.length };
+  }
+  function bodyInsightCard(label, value, unit, foot) {
+    const muted = value === '—';
+    return '<article class="body-insight' + (muted ? ' is-muted' : '') + '"><span>' + label + '</span><b>' + value + (unit ? '<small>' + unit + '</small>' : '') + '</b><p>' + foot + '</p></article>';
+  }
+  function bodyStatHtml(label, value, unit) {
+    return '<div class="body-stat"><span>' + label + '</span><b>' + fmtBodyNumber(value) + '<small>' + unit + '</small></b></div>';
+  }
+  function bodySigned(v) { return (v > 0 ? '+' : '') + fmtBodyNumber(v); }
   function bodyDeltaHtml(delta, unit) {
     if (delta == null) return '<span class="body-delta flat">记录中</span>';
     const dir = delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat';
@@ -3750,7 +3889,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   }
 
   function bodyChartSvg(key) {
-    const meta = bodyMeta(key), pts = bodyValues(key).slice(-16);
+    const meta = bodyMeta(key), pts = bodyChartPoints(key);
     if (!pts.length) return '<div class="body-chart-empty"><span class="body-chart-mark">＋</span><b>还没有' + meta.label + '曲线</b><span>记一笔 就会在这里看到变化</span></div>';
     const W = 640, H = 236, L = 46, R = 18, T = 24, B = 34;
     const vals = pts.map(p => p.value);
@@ -3782,6 +3921,100 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     return '<button type="button" class="body-row" data-edit-body="' + esc(e.id) + '"><span class="body-row-top"><span class="body-row-date">' + fmtCN(e.date, true) + '</span><span class="body-row-edit">编辑</span></span><span class="body-row-values">' + chips + '</span>' + (e.note ? '<span class="body-row-note">' + esc(e.note) + '</span>' : '') + '</button>';
   }
 
+  function renderRecentTrainingCard() {
+    if (!state.history || !state.history.length) return '';
+    return '<section class="recent-training"><div class="section-head"><div><span class="eyebrow">Last session</span><h2>最近一次训练</h2></div><button class="text-link" type="button" data-nav="load">全部记录 ' + ICONS.arrow + '</button></div><div class="history-card">' + historyRow(state.history[0]) + '</div></section>';
+  }
+
+  function weekStartISO(date) {
+    const d = parseISO(date || todayISO()); const off = (d.getDay() + 6) % 7; return addDays(date || todayISO(), -off);
+  }
+  function homeSparkSvg(pts, key) {
+    if (!pts.length) return '';
+    const meta = bodyMeta(key), W = 300, H = 88, L = 6, R = 6, T = 8, B = 8;
+    const vals = pts.map(p => p.value); let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (hi === lo) { const pad = meta.unit === 'kg' ? 1 : 2; lo -= pad; hi += pad; }
+    else { const pad = (hi - lo) * 0.25; lo -= pad; hi += pad; }
+    const xAt = i => L + (W - L - R) * (pts.length === 1 ? 0.5 : i / (pts.length - 1));
+    const yAt = v => T + (hi - v) / (hi - lo) * (H - T - B);
+    const line = pts.map((p, i) => (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yAt(p.value).toFixed(1)).join(' ');
+    const area = pts.length > 1 ? line + ' L' + xAt(pts.length - 1).toFixed(1) + ' ' + (H - B) + ' L' + xAt(0).toFixed(1) + ' ' + (H - B) + ' Z' : '';
+    const dots = pts.map((p, i) => '<circle cx="' + xAt(i).toFixed(1) + '" cy="' + yAt(p.value).toFixed(1) + '" r="' + (i === pts.length - 1 ? 4.5 : 3) + '" fill="' + (i === pts.length - 1 ? meta.color : '#fffaf3') + '" stroke="' + meta.color + '" stroke-width="2"><title>' + esc(fmtCN(p.date, true) + ' ' + fmtBodyNumber(p.value) + ' ' + meta.unit) + '</title></circle>').join('');
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(meta.label) + '近 30 天趋势"><defs><linearGradient id="homeSparkArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + meta.color + '" stop-opacity=".18"/><stop offset="1" stop-color="' + meta.color + '" stop-opacity="0"/></linearGradient></defs>' + (area ? '<path d="' + area + '" fill="url(#homeSparkArea)"/>' : '') + (pts.length > 1 ? '<path d="' + line + '" fill="none" stroke="' + meta.color + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' : '') + dots + '</svg>';
+  }
+  function renderHomeBodyTrend() {
+    const entries = bodyEntries(), w = latestBodyValue('weight'), waist = latestBodyValue('waist');
+    const wD = bodyWindowDelta('weight', 30), wD2 = bodyWindowDelta('waist', 30);
+    const head = '<div class="section-head"><div><span class="eyebrow">Body trend</span><h2>身体趋势</h2></div><button class="text-link" type="button" data-nav="body">查看趋势 ' + ICONS.arrow + '</button></div>';
+    const sparkKey = bodyValues('weight').length ? 'weight' : (bodyValues('waist').length ? 'waist' : null);
+    let sparkPts = [];
+    if (sparkKey) { const a = bodyValues(sparkKey), last = a[a.length - 1]; sparkPts = a.filter(p => p.date >= addDays(last.date, -30)).slice(-16); }
+    if (!entries.length) {
+      return '<section class="home-body">' + head + '<div class="home-body-card home-body-empty"><div class="home-body-empty-copy"><b>还没有身体记录</b><span>记录体重或围度，开始看趋势</span><button class="btn btn-coral btn-sm" type="button" data-add-body>' + ICONS.plus + ' 记录第一笔</button></div><div class="home-body-ghost" aria-hidden="true"><svg viewBox="0 0 300 88"><path d="M4 68 C 40 58, 56 76, 88 54 S 140 62, 168 42 S 220 54, 252 26 S 280 30, 296 16" fill="none" stroke="#ffb98d" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="296" cy="16" r="4" fill="#ff7a33"/></svg></div></div></section>';
+    }
+    return '<section class="home-body">' + head + '<div class="home-body-card"><div class="home-body-stats">' +
+      '<div class="home-body-stat"><span>最新体重</span><b>' + (w ? fmtBodyNumber(w.value) : '—') + '<small>kg</small></b><div>' + (w ? bodyDeltaHtml(wD, 'kg') + '<span>近 30 天</span>' : '<span>还没有体重</span>') + '</div></div>' +
+      '<div class="home-body-stat"><span>最新腰围</span><b>' + (waist ? fmtBodyNumber(waist.value) : '—') + '<small>cm</small></b><div>' + (waist ? bodyDeltaHtml(wD2, 'cm') + '<span>近 30 天</span>' : '<span>还没有腰围</span>') + '</div></div>' +
+      '</div><div class="home-body-spark"><span class="home-body-spark-label">' + (sparkKey ? bodyMeta(sparkKey).label + ' · 近 30 天' : '') + '</span>' + homeSparkSvg(sparkPts, sparkKey) + '</div></div></section>';
+  }
+  function homeStatsPeriod() {
+    const today = todayISO();
+    let anchor = homeStatsAnchor;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(anchor || ''))) anchor = today;
+    if (homeStatsMode === 'month') {
+      const d = parseISO(anchor);
+      return { mode: 'month', start: isoDate(new Date(d.getFullYear(), d.getMonth(), 1)), end: isoDate(new Date(d.getFullYear(), d.getMonth() + 1, 0)) };
+    }
+    const start = weekStartISO(anchor);
+    return { mode: 'week', start: start, end: addDays(start, 6) };
+  }
+  function homeStatsLabel(p) {
+    if (p.mode === 'month') return fmtCN(p.start, true).replace(/\d+日$/, '');
+    const sameMonth = p.start.slice(0, 7) === p.end.slice(0, 7);
+    const sameYear = p.start.slice(0, 4) === p.end.slice(0, 4);
+    return fmtCN(p.start, true) + ' – ' + (sameMonth ? Number(p.end.slice(8, 10)) + '日' : fmtCN(p.end, !sameYear));
+  }
+  function homeStatsShift(dir) {
+    const p = homeStatsPeriod();
+    if (dir > 0 && p.end >= todayISO()) return;
+    if (p.mode === 'month') { const d = parseISO(p.start); homeStatsAnchor = isoDate(new Date(d.getFullYear(), d.getMonth() + dir, 1)); }
+    else homeStatsAnchor = addDays(p.start, dir * 7);
+  }
+  function renderTrainingStatsCard() {
+    const p = homeStatsPeriod(), today = todayISO(), isCurrent = today >= p.start && today <= p.end;
+    const map = {}, days = [];
+    for (let d = p.start; d <= p.end; d = addDays(d, 1)) { map[d] = { sessions: 0, srpe: 0, volume: 0, dur: 0 }; days.push(d); }
+    (state.history || []).forEach(h => { const d = String(h.date || ''); if (map[d] && d <= today) { map[d].sessions++; map[d].srpe += sessionLoad(h); map[d].dur += num(h.durationMin, 0); map[d].volume += (h.volumeKg != null ? num(h.volumeKg, 0) : num(h.mainVolume, 0)); } });
+    const sessions = days.reduce((a, d) => a + map[d].sessions, 0), dur = days.reduce((a, d) => a + map[d].dur, 0), vol = days.reduce((a, d) => a + map[d].volume, 0), srpe = days.reduce((a, d) => a + map[d].srpe, 0);
+    const buckets = [];
+    if (p.mode === 'week') {
+      for (let i = 0; i < 7; i++) { const d = addDays(p.start, i); buckets.push({ label: ['一', '二', '三', '四', '五', '六', '日'][i], v: map[d].srpe, today: d === today, title: fmtCN(d, true) }); }
+    } else {
+      let cur = p.start;
+      while (cur <= p.end) {
+        let end = addDays(cur, 6); if (end > p.end) end = p.end;
+        let v = 0, tod = false;
+        for (let d = cur; d <= end; d = addDays(d, 1)) { v += map[d].srpe; if (d === today) tod = true; }
+        buckets.push({ label: String(Number(cur.slice(8, 10))), v: v, today: tod, title: fmtCN(cur) + '–' + fmtCN(end) });
+        cur = addDays(end, 1);
+      }
+    }
+    const maxSrpe = Math.max(1, ...buckets.map(b => b.v));
+    const bars = buckets.map(b => { const pct = b.v > 0 ? Math.max(12, Math.round(b.v / maxSrpe * 100)) : 4; return '<div class="home-stats-bar' + (b.today ? ' today' : '') + (b.v > 0 ? ' active' : '') + '" title="' + esc(b.title + ' · ' + Math.round(b.v) + ' sRPE') + '"><i style="height:' + pct + '%"></i><span>' + esc(b.label) + '</span></div>'; }).join('');
+    const modeBtns = [['week', '周'], ['month', '月']].map(x => '<button type="button" class="home-stats-mode' + (homeStatsMode === x[0] ? ' active' : '') + '" data-home-stats-mode="' + x[0] + '">' + x[1] + '</button>').join('');
+    const todayBtn = isCurrent ? '' : '<button class="home-stats-today" type="button" data-home-stats-today>回' + (p.mode === 'week' ? '本周' : '本月') + '</button>';
+    return '<section class="home-stats"><div class="section-head"><div><span class="eyebrow">Training stats</span><h2>训练统计</h2></div><button class="text-link" type="button" data-nav="load">训练记录 ' + ICONS.arrow + '</button></div><div class="home-stats-card">' +
+      '<div class="home-stats-control"><div class="home-stats-modes" role="group" aria-label="统计周期">' + modeBtns + '</div><div class="home-stats-nav"><button class="home-stats-nav-btn" type="button" data-home-stats-nav="-1" aria-label="上一周期">‹</button><span class="home-stats-period" aria-live="polite">' + homeStatsLabel(p) + '</span><button class="home-stats-nav-btn" type="button" data-home-stats-nav="1" aria-label="下一周期"' + (p.end >= today ? ' disabled' : '') + '>›</button></div>' + todayBtn + '</div>' +
+      '<div class="home-stats-summary"><div class="home-stats-stat"><span>训练</span><b>' + sessions + '<small>次</small></b></div><div class="home-stats-stat"><span>总时长</span><b>' + Math.round(dur) + '<small>分钟</small></b></div><div class="home-stats-stat"><span>总容量</span><b>' + (vol ? vol.toLocaleString('zh-CN') : '—') + '<small>' + (vol ? ' kg' : '') + '</small></b></div><div class="home-stats-stat"><span>sRPE</span><b>' + Math.round(srpe) + '</b></div></div>' +
+      '<div class="home-stats-bars" aria-label="' + (p.mode === 'week' ? '每周每日' : '每月每周') + ' sRPE">' + bars + '</div>' +
+      '</div></section>';
+  }
+  function renderPrHomeCard() {
+    const rows = Object.keys(state.oneRm || {}).map(id => ({ id: id, rec: state.oneRm[id], ex: EX_MAP[id] })).filter(x => x.ex && num(x.rec.weight, 0) > 0).sort((a, b) => num(b.rec.updatedAt, 0) - num(a.rec.updatedAt, 0)).slice(0, 3);
+    if (!rows.length) return '';
+    return '<section class="home-pr"><div class="section-head"><div><span class="eyebrow">Strength</span><h2>最近 PR</h2></div></div><div class="home-pr-card">' + rows.map(r => '<button type="button" class="home-pr-row" data-open-ex="' + esc(r.id) + '"><span class="home-pr-name">' + esc(r.ex.name) + '</span><span class="home-pr-value"><b>' + fmtBodyNumber(r.rec.weight) + '</b><small>kg</small></span><span class="home-pr-kind">' + (r.rec.source === 'estimated' ? '估算' : '1RM') + (r.rec.date ? ' · ' + esc(fmtCN(r.rec.date)) : '') + '</span></button>').join('') + '</div></section>';
+  }
+
   function renderBodyStrip() {
     const w = latestBodyValue('weight'), waist = latestBodyValue('waist');
     let metrics = '';
@@ -3800,21 +4033,36 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const summary = card('最新体重', latestWeight ? fmtBodyNumber(latestWeight.value) : '—', 'kg', bodyDeltaHtml(weightDelta, 'kg') + '<span>近 30 天</span>')
       + card('最新腰围', latestWaist ? fmtBodyNumber(latestWaist.value) : '—', 'cm', bodyDeltaHtml(waistDelta, 'cm') + '<span>近 30 天</span>')
       + card('记录次数', String(entries.length), '次', '<span class="body-foot-note">' + (entries.length ? '最近 ' + fmtCN(entries[entries.length - 1].date) : '从第一笔开始') + '</span>');
+    const height = num(state.profile.height, 0);
+    const bmi = latestWeight && height >= 100 ? latestWeight.value / Math.pow(height / 100, 2) : null;
+    const waistHeight = latestWaist && height >= 100 ? latestWaist.value / height : null;
+    const whEntry = entries.slice().reverse().find(e => e.waist != null && e.hip != null);
+    const whr = whEntry ? Number(whEntry.waist) / Number(whEntry.hip) : null;
+    const pace = bodyPace('weight', 30);
+    const insights = entries.length ? '<div class="body-insights">' +
+      bodyInsightCard('周均变化', pace ? bodySigned(pace.weekly) : '—', 'kg/周', pace ? '近 30 天 ' + bodySigned(pace.delta) + ' kg · ' + pace.span + ' 天' : '至少记录 2 次体重') +
+      bodyInsightCard('BMI', bmi != null ? fmtBodyNumber(bmi) : '—', 'kg/m²', bmi != null ? '体重 ÷ 身高²' : '需要身高 + 体重') +
+      bodyInsightCard('腰高比', waistHeight != null ? waistHeight.toFixed(2) : '—', '', waistHeight != null ? '腰围 ÷ 身高' : '需要身高 + 腰围') +
+      bodyInsightCard('腰臀比', whr != null ? whr.toFixed(2) : '—', '', whr != null ? '腰围 ÷ 臀围' : '同日记录腰围与臀围') +
+      '</div>' : '';
+    const pts = bodyChartPoints(metric.key);
+    const stats = pts.length ? '<div class="body-chart-stats">' + bodyStatHtml('区间最低', Math.min(...pts.map(p => p.value)), metric.unit) + bodyStatHtml('区间最高', Math.max(...pts.map(p => p.value)), metric.unit) + bodyStatHtml('区间平均', pts.reduce((a, p) => a + p.value, 0) / pts.length, metric.unit) + '</div>' : '';
+    const rangeBtns = BODY_RANGES.map(r => '<button type="button" class="body-range-btn' + (bodyRange === r[0] ? ' active' : '') + '" data-body-range="' + r[0] + '">' + r[1] + '</button>').join('');
     return '<section class="view" id="view-body">' + renderRecordsNav('body') +
-      '<div class="page-head split body-head"><div><span class="eyebrow">Body records</span><h1>身体记录</h1><p>体重和围度用底纹区分指标 用曲线看变化</p></div><div class="head-actions"><button class="btn btn-line btn-sm" type="button" data-nav="overview">返回总览</button><button class="btn btn-coral btn-sm" type="button" data-add-body>' + ICONS.plus + ' 记录今天</button></div></div>' +
-      '<div class="body-summary">' + summary + '</div>' +
+      '<div class="page-head split body-head"><div><span class="eyebrow">Body records</span><h1>身体记录</h1><p>体重、围度与趋势指标</p></div><div class="head-actions"><button class="btn btn-line btn-sm" type="button" data-nav="overview">返回总览</button><button class="btn btn-coral btn-sm" type="button" data-add-body>' + ICONS.plus + ' 记录今天</button></div></div>' +
+      '<div class="body-summary">' + summary + '</div>' + insights +
       '<div class="body-layout">' +
         '<div class="body-card body-chart-card"><div class="body-card-head"><div><span class="body-card-kicker">' + metric.label + '趋势</span><div class="body-chart-meta"><b>' + (latestMetric ? fmtBodyNumber(latestMetric.value) : '—') + '</b><small>' + metric.unit + '</small>' + (latestMetric ? '' : '<span class="body-chart-hint">还没有记录</span>') + '</div></div><span class="body-card-sub">' + bodyValues(metric.key).length + ' 次记录</span></div>' +
         '<div class="body-tabs">' + BODY_FIELDS.map(m => '<button type="button" class="body-tab' + (m.key === metric.key ? ' active' : '') + '" data-body-metric="' + m.key + '">' + m.label + '</button>').join('') + '</div>' +
-        '<div class="body-chart">' + bodyChartSvg(metric.key) + '</div>' +
-        '<div class="body-chart-foot"><span>最多显示最近 16 次记录</span>' + (latestMetric ? '<span>最近 ' + fmtCN(latestMetric.date) + '</span>' : '') + '</div></div>' +
+        '<div class="body-range-row"><div class="body-range"><span class="body-range-label">时间范围</span>' + rangeBtns + '</div></div>' +
+        '<div class="body-chart">' + bodyChartSvg(metric.key) + '</div>' + stats +
+        '<div class="body-chart-foot"><span>' + (bodyRange === 'all' ? '全部记录' : '近 ' + bodyRange + ' 天') + '</span>' + (latestMetric ? '<span>最近 ' + fmtCN(latestMetric.date) + '</span>' : '') + '</div></div>' +
         '<div class="body-card body-history-card"><div class="body-card-head"><div><span class="body-card-kicker">历史记录</span><h2>每一次变化</h2></div><span class="body-card-sub">' + entries.length + ' 条</span></div>' +
         (entries.length ? '<div class="body-history">' + entries.slice().reverse().map(bodyRowHtml).join('') + '</div>' : '<div class="body-empty"><b>还没有身体记录</b><span>记录体重或围度 开始看趋势</span><button class="btn btn-coral btn-sm" type="button" data-add-body>' + ICONS.plus + ' 记录第一笔</button></div>') +
         '</div>' +
       '</div>' +
     '</section>';
   }
-
   function openBodyModal(id) {
     const existing = id ? (state.bodyMetrics || []).find(x => x.id === id) : null;
     const b = existing || { date: todayISO(), weight: null, waist: null, hip: null, chest: null, arm: null, thigh: null, note: '' };
@@ -3868,15 +4116,15 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const sum = loadSummary(), today = todayCheckin(), latest = latestCheckin(), adv = loadAdvice(sum);
     const status = today ? statusHtml(today, true) : '<div class="status-card empty"><div class="card-kicker">今日状态 <span>未记录</span></div><strong class="status-title">先打个卡</strong><p>睡眠、精神、肩腕痛感，记完再决定今天练多重。</p><button class="btn btn-dark btn-sm" type="button" data-checkin>' + ICONS.cross + ' 记录今日状态</button></div>';
     const loadMini = '<div class="insight-card load-mini ' + adv.level + '"><div class="card-kicker">近 7 天负荷 <span>时长 × RPE</span></div><div class="load-big"><strong>' + sum.acute + '</strong><small>sRPE</small></div><div class="load-track"><i style="width:' + (sum.priorAvg > 0 ? Math.min(100, Math.round(sum.acute / (sum.priorAvg * 1.6) * 100)) : sum.acute ? 18 : 0) + '%"></i></div><p>' + (sum.priorAvg > 0 ? '前 4 周周均 ' + sum.priorAvg + ' · ' + (sum.delta >= 0 ? '+' : '') + sum.delta + '%' : '再记几周就能看趋势') + '</p><button class="text-link" type="button" data-nav="load">查看负荷 ' + ICONS.arrow + '</button></div>';
-    const own = state.plans.length ? '<div class="section-head"><div><span class="eyebrow">My saved plans</span><h2>我保存的计划</h2></div><div class="head-actions"><button class="btn btn-line btn-sm" type="button" data-plan-history="all">版本与归档</button><button class="btn btn-line btn-sm" type="button" data-nav="plans">管理计划</button></div></div><div class="own-plan-list">' + state.plans.map(function (p) { return '<article class="train-plan-card"><div><h3>' + esc(p.name) + '</h3><p>' + esc(p.type) + ' · ' + p.days.length + ' 天 · ' + p.days.map(function (d) { return esc(d.name); }).slice(0, 4).join(' / ') + '</p></div><button class="btn btn-line btn-sm" type="button" data-nav="plans">查看</button></article>'; }).join('') + '</div>' : '<p class="preview-note">还没有自己保存的计划。先用推荐的单日计划即可；需要自定义排期时，再到「训练 → 我的计划」新建或导入旧计划。</p>';
     return '<section class="view" id="view-overview">' +
-      '<div class="hero-grid"><div class="train-hero"><span class="eyebrow">Overview / Today</span><h1>今天想练什么</h1><div class="train-actions"><button class="btn btn-dark btn-lg" type="button" data-nav="free">' + ICONS.play + ' ' + (state.free && state.free.exercises && state.free.exercises.length ? '继续自由训练' : '开始自由训练') + '</button><button class="btn btn-outline-light btn-lg" type="button" data-nav="train">看推荐计划 ' + ICONS.arrow + '</button></div><div class="train-meta"><span>近 7 天 ' + sum.acute + ' sRPE</span><span>近 7 天 ' + sum.sessions7 + ' 次训练</span><span>本机保存 · 离线可用</span></div></div>' +
+      '<div class="hero-grid"><div class="train-hero"><span class="eyebrow">Overview / Today</span><h1>今天想练什么</h1><div class="train-actions"><button class="btn btn-dark btn-lg" type="button" data-nav="free">' + ICONS.play + ' ' + (state.free && state.free.exercises && state.free.exercises.length ? '继续自由训练' : '开始自由训练') + '</button><button class="btn btn-outline-light btn-lg" type="button" data-nav="train">去计划挑一个 ' + ICONS.arrow + '</button></div><div class="train-meta"><span>近 7 天 ' + sum.acute + ' sRPE</span><span>近 7 天 ' + sum.sessions7 + ' 次训练</span><span>本机保存 · 离线可用</span></div></div>' +
       '<div class="hero-side">' + status + loadMini + '</div></div>' +
-      renderRecommendedLibrary() +
-      own +
+      renderTrainingStatsCard() +
+      renderRecentTrainingCard() +
+      renderPrHomeCard() +
+      renderHomeBodyTrend() +
       '</section>';
   }
-
   function renderOverviewV4() {
     const plan = activePlan(), next = nextDayId(plan), sum = loadSummary(), tc = todayCheckin(), r = tc ? computeReadiness(tc) : null;
     if (!next) return '<section class="view"><div class="empty-page"><h1>没有可用计划</h1><p>新建计划或恢复默认计划。</p><button class="btn btn-coral" type="button" data-new-plan>新建计划</button></div></section>';
@@ -4167,7 +4415,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
       return '<article class="free-ex-card"><div class="free-ex-head"><img src="' + img(it.ex) + '" alt="' + esc(ex.name) + '"><div><h3>' + esc(ex.name) + '</h3><span>' + ex.group + ' · ' + ex.muscle + '</span></div><button class="text-link danger" type="button" data-remove-free-ex="' + ei + '">移除</button></div>' + targetBlock + '<div class="free-set-head"><span>组</span><span>重量</span><span></span><span>次数</span><span></span><span></span><span></span></div><div class="free-sets">' + rows + '</div><button class="btn btn-line btn-sm" type="button" data-add-free-set="' + ei + '">' + ICONS.plus + ' 加一组</button></article>';
     }).join('');
     const counts = freeCounts(f), vol = freeVolume(f);
-    return '<section class="view" id="view-free"><div class="day-top"><div class="day-title-wrap"><button class="back-link" type="button" data-nav="train">← ' + (recSource ? '推荐计划' : '训练') + '</button><div class="day-title-row"><span class="day-no">' + (recSource ? 'REC' : 'FREE') + '</span><div><div class="eyebrow">' + (recSource ? esc('推荐计划 · ' + recSource.planName) : '独立训练记录') + '</div><h1>' + (recSource ? '推荐训练' : '自由训练') + '</h1></div></div></div><div class="free-summary"><b>' + f.exercises.length + '</b> 个动作<span>·</span><b id="freeDoneSets">' + counts.done + '</b>/' + counts.total + ' 组<span>·</span>容量 <b id="freeVol">' + (vol ? vol.toLocaleString('zh-CN') : '—') + '</b>' + (vol ? ' kg' : '') + '</div></div>' +
+    return '<section class="view" id="view-free"><div class="day-top"><div class="day-title-wrap"><button class="back-link" type="button" data-nav="' + (recSource ? 'train' : 'overview') + '">← ' + (recSource ? '推荐计划' : '总览') + '</button><div class="day-title-row"><span class="day-no">' + (recSource ? 'REC' : 'FREE') + '</span><div><div class="eyebrow">' + (recSource ? esc('推荐计划 · ' + recSource.planName) : '独立训练记录') + '</div><h1>' + (recSource ? '推荐训练' : '自由训练') + '</h1></div></div></div><div class="free-summary"><b>' + f.exercises.length + '</b> 个动作<span>·</span><b id="freeDoneSets">' + counts.done + '</b>/' + counts.total + ' 组<span>·</span>容量 <b id="freeVol">' + (vol ? vol.toLocaleString('zh-CN') : '—') + '</b>' + (vol ? ' kg' : '') + '</div></div>' +
       '<div class="day-layout"><div class="day-main">' + (f.exercises.length ? cards : '<div class="free-empty"><div class="free-empty-icon">' + ICONS.plan + '</div><h2>添加动作开始记录</h2><p>每组分别填写重量与次数。记录不进入当前计划，也不改变下一练。</p><button class="btn btn-coral" type="button" data-add-free-ex>' + ICONS.plus + ' 添加动作</button></div>') + (f.exercises.length ? '<button class="btn btn-line btn-full free-add-more" type="button" data-add-free-ex>' + ICONS.plus + ' 继续添加动作</button>' : '') + '</div>' +
       '<aside class="day-aside"><div class="load-panel"><div class="panel-head"><div><span class="eyebrow">Session load</span><h3>本次负荷</h3></div><span class="load-badge">sRPE</span></div>' + snap +
       '<div class="field"><label for="freeDur">训练时长 <em>分钟</em></label><div class="input-action"><input id="freeDur" type="number" min="0" max="600" inputmode="numeric" data-free-field="durationMin" value="' + dur + '"></div></div><div class="field"><label for="freeRpe">整次 RPE <em>1–10</em></label><input id="freeRpe" class="range" type="range" min="1" max="10" value="' + rpe + '" data-free-field="sessionRpe"><div class="range-scale"><span>很轻</span><b id="freeRpeVal">' + rpe + '</b><span>力竭</span></div></div><div class="srpe-box"><span>sRPE</span><strong id="freeLoadVal">' + Math.round(dur * rpe) + '</strong><small>时长 × RPE</small></div><div class="pain-grid"><div class="field"><label for="freeShoulder">右肩痛感 <b id="freeShVal">' + num(f.shoulderPain, 0) + '</b>/10</label><input id="freeShoulder" class="range pain-range" type="range" min="0" max="10" value="' + num(f.shoulderPain, 0) + '" data-free-field="shoulderPain"></div><div class="field"><label for="freeWrist">右腕痛感 <b id="freeWrVal">' + num(f.wristPain, 0) + '</b>/10</label><input id="freeWrist" class="range pain-range" type="range" min="0" max="10" value="' + num(f.wristPain, 0) + '" data-free-field="wristPain"></div></div><div class="field"><label for="freeNotes">备注</label><textarea id="freeNotes" rows="2" data-free-field="notes" placeholder="今天状态、动作感受…">' + esc(f.notes || '') + '</textarea></div><button class="btn btn-coral btn-full" type="button" data-complete-free>完成这次自由训练 ' + ICONS.arrow + '</button><button class="text-link danger" type="button" data-clear-free>清空这次自由训练</button></div></aside></div></section>';
@@ -4383,7 +4631,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   /* backup */
   function hasNativeExport() { return !!(window.KeliNative && typeof window.KeliNative.saveJson === 'function'); }
   function openDataModal() {
-    openModal('<div class="modal-head"><div><span class="eyebrow">Backup</span><h2>数据与备份</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">数据只存在这台手机上，不上传。换手机前先导出 JSON。</p><div class="data-stats"><div><b>' + state.history.length + '</b><span>条训练</span></div><div><b>' + state.plans.length + '</b><span>个计划</span></div><div><b>' + state.injuries.length + '</b><span>条伤病</span></div></div><div class="storage-note" id="storageNote">正在检查本机存储…</div><div class="data-actions"><button class="btn btn-coral btn-full" type="button" data-export>' + ICONS.data + ' 导出全部数据</button><button class="btn btn-line btn-full" type="button" data-import-trigger>导入备份</button>' + (hasNativeExport() ? '' : '<button class="btn btn-line btn-full" type="button" data-print>打印当前页</button>') + '</div><div class="danger-zone"><p>导入或清空会覆盖当前数据。清空不能撤销。</p><button class="text-link danger" type="button" data-ask-reset>' + ICONS.trash + ' 清空全部数据</button></div>', { type: 'data' });
+    openModal('<div class="modal-head"><div><span class="eyebrow">Backup</span><h2>数据与备份</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">数据只存在这台手机上，不上传。换手机前先导出 JSON；备份包含训练、身体记录、计划、打卡与 1RM。</p><div class="data-stats"><div><b>' + state.history.length + '</b><span>条训练</span></div><div><b>' + state.bodyMetrics.length + '</b><span>条身体记录</span></div><div><b>' + state.plans.length + '</b><span>个计划</span></div><div><b>' + state.injuries.length + '</b><span>条伤病</span></div></div><div class="storage-note" id="storageNote">正在检查本机存储…</div><div class="data-actions"><button class="btn btn-coral btn-full" type="button" data-export>' + ICONS.data + ' 导出全部数据</button><button class="btn btn-line btn-full" type="button" data-import-trigger>导入备份</button>' + (hasNativeExport() ? '' : '<button class="btn btn-line btn-full" type="button" data-print>打印当前页</button>') + '</div><div class="danger-zone"><p>导入或清空会覆盖当前数据。清空不能撤销。</p><button class="text-link danger" type="button" data-ask-reset>' + ICONS.trash + ' 清空全部数据</button></div>', { type: 'data' });
     refreshStorageNote();
   }
   function exportData() {
@@ -4410,7 +4658,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
       let payload; try { payload = JSON.parse(String(reader.result)); } catch (e) { toast('这不是有效的 JSON 文件。'); return; }
       if (!payload || payload.app !== APP_ID || !payload.data) { toast('这不是本应用导出的备份。'); return; }
       pendingImport = normalize(payload.data);
-      openModal('<div class="modal-head"><div><span class="eyebrow">Import preview</span><h2>导入备份</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">会覆盖当前浏览器里的全部数据。识别到：</p><div class="data-stats"><div><b>' + pendingImport.history.length + '</b><span>条训练</span></div><div><b>' + pendingImport.plans.length + '</b><span>个计划</span></div><div><b>' + pendingImport.injuries.length + '</b><span>条伤病</span></div></div><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-coral" type="button" data-confirm-import>覆盖导入</button></div>', { type: 'import' });
+      openModal('<div class="modal-head"><div><span class="eyebrow">Import preview</span><h2>导入备份</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">会覆盖当前浏览器里的全部数据。识别到：</p><div class="data-stats"><div><b>' + pendingImport.history.length + '</b><span>条训练</span></div><div><b>' + pendingImport.bodyMetrics.length + '</b><span>条身体记录</span></div><div><b>' + pendingImport.plans.length + '</b><span>个计划</span></div><div><b>' + pendingImport.injuries.length + '</b><span>条伤病</span></div></div><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-coral" type="button" data-confirm-import>覆盖导入</button></div>', { type: 'import' });
     };
     reader.readAsText(file, 'utf-8');
   }
@@ -4499,6 +4747,10 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     if (e.target.closest('[data-add-body]')) { openBodyModal(null); return; }
     const editBody = e.target.closest('[data-edit-body]'); if (editBody) { openBodyModal(editBody.dataset.editBody); return; }
     const bodyTab = e.target.closest('[data-body-metric]'); if (bodyTab) { bodyMetric = bodyTab.dataset.bodyMetric; renderActive(); return; }
+    const bodyRangeBtn = e.target.closest('[data-body-range]'); if (bodyRangeBtn) { bodyRange = bodyRangeBtn.dataset.bodyRange; renderActive(); return; }
+    const hsMode = e.target.closest('[data-home-stats-mode]'); if (hsMode) { homeStatsMode = hsMode.dataset.homeStatsMode; homeStatsAnchor = todayISO(); renderActive(); return; }
+    const hsNav = e.target.closest('[data-home-stats-nav]'); if (hsNav) { homeStatsShift(Number(hsNav.dataset.homeStatsNav)); renderActive(); return; }
+    if (e.target.closest('[data-home-stats-today]')) { homeStatsAnchor = todayISO(); renderActive(); return; }
     const saveBodyBtn = e.target.closest('[data-save-body]'); if (saveBodyBtn) { saveBodyRecord(saveBodyBtn.dataset.saveBody || null); return; }
     const delBody = e.target.closest('[data-delete-body]'); if (delBody) { const id = delBody.dataset.deleteBody; state.bodyMetrics = (state.bodyMetrics || []).filter(x => x.id !== id); saveState(true); closeModal(); toast('已删除身体记录'); if (route.name === 'body') renderActive(); return; }
     if (e.target.closest('[data-checkin]')) { openCheckinModal(); return; }
@@ -4526,6 +4778,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const lg = e.target.closest('[data-lib-group]'); if (lg) { libraryFilter.group = lg.dataset.libGroup; renderActive(); return; }
     const lm = e.target.closest('[data-lib-muscle]'); if (lm) { libraryFilter.muscle = lm.dataset.libMuscle; renderActive(); return; }
     const lr = e.target.closest('[data-lib-region]'); if (lr) { libraryFilter.region = lr.dataset.libRegion; renderActive(); return; }
+    const pht = e.target.closest('[data-plan-hub-tab]'); if (pht) { planHubTab = pht.dataset.planHubTab; renderActive(); window.scrollTo(0, 0); return; }
     if (e.target.closest('[data-add-injury]')) { openInjuryModal(null); return; }
     const editInj = e.target.closest('[data-edit-injury]'); if (editInj) { openInjuryModal(editInj.dataset.editInjury); return; }
     if (e.target.closest('[data-save-injury]')) { const b = e.target.closest('[data-save-injury]'); saveInjury(b.dataset.saveInjury, b.dataset.new === '1'); return; }
@@ -4539,7 +4792,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     if (e.target.closest('[data-import-trigger]')) { document.getElementById('importFile').click(); return; }
     if (e.target.closest('[data-confirm-import]')) { if (!pendingImport) return; state = pendingImport; syncCustomExercises(); saveState(); closeModal(); toast('备份已导入。'); navigate('overview'); return; }
     if (e.target.closest('[data-print]')) { closeModal(); setTimeout(() => window.print(), 80); return; }
-    if (e.target.closest('[data-ask-reset]')) { openModal('<div class="modal-head"><div><span class="eyebrow">Danger zone</span><h2>清空全部数据？</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">计划、记录、伤病和打卡都会消失，不能撤销。建议先导出备份。</p><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>先不删</button><button class="btn btn-coral" type="button" data-confirm-reset-all>全部清空</button></div>', { type: 'reset-all' }); return; }
+    if (e.target.closest('[data-ask-reset]')) { openModal('<div class="modal-head"><div><span class="eyebrow">Danger zone</span><h2>清空全部数据？</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">计划、训练、身体记录、伤病和打卡都会消失，不能撤销。建议先导出备份。</p><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>先不删</button><button class="btn btn-coral" type="button" data-confirm-reset-all>全部清空</button></div>', { type: 'reset-all' }); return; }
     if (e.target.closest('[data-confirm-reset-all]')) { state = freshState(); syncCustomExercises(); editorDraft = null; saveState(); closeModal(); toast('已清空全部数据。'); navigate('overview'); return; }
     if (e.target.closest('[data-open-timer]') || e.target.closest('#timerFab')) { document.getElementById('timerBackdrop').classList.add('open'); return; }
     if (e.target.closest('[data-close-timer]')) { document.getElementById('timerBackdrop').classList.remove('open'); return; }

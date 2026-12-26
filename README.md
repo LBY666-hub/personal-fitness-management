@@ -1,18 +1,31 @@
 # 可练（Keli）· 个人健身管理系统
 
-**当前版本：v1.2.1（Android 版 / 网页版同步更新）**
+**当前版本：v1.2.2（Android 版 / 网页版同步更新）**
 
 可练是一个本地优先、离线可用的训练记录应用：自定义计划、单日推荐训练、逐组记录、1RM / PR、sRPE 负荷、伤病记录、饮食参考、体重围度趋势与解剖指南。数据只保存在设备本地，不上传服务器。
 
-[在线网页版](https://lby666-hub.github.io/personal-fitness-management/) · [下载 Android 版](https://github.com/LBY666-hub/personal-fitness-management/releases/latest) · [版本总览](https://github.com/LBY666-hub/personal-fitness-management/releases) · [v1.2.1 版本说明](docs/release-notes-v1.2.1.md)
+[在线网页版](https://lby666-hub.github.io/personal-fitness-management/) · [下载 Android 版](https://github.com/LBY666-hub/personal-fitness-management/releases/latest) · [版本总览](https://github.com/LBY666-hub/personal-fitness-management/releases) · [v1.2.2 版本说明](docs/release-notes-v1.2.2.md)
 
-| 首页 | 推荐计划 | 推荐训练 |
+| 总览 | 训练统计 | 计划 |
 |:---:|:---:|:---:|
-| ![首页](docs/screenshots/home.png) | ![推荐计划](docs/screenshots/recommended.png) | ![推荐训练](docs/screenshots/recommended-session.png) |
+| ![总览](docs/screenshots/home.png) | ![训练统计](docs/screenshots/stats-month.png) | ![计划](docs/screenshots/plan.png) |
 
-| 动作库 | 解剖与部位索引 | 1RM / PR 指南 |
+| 推荐训练 | 身体记录 | 动作库 |
 |:---:|:---:|:---:|
-| ![动作库](docs/screenshots/library.png) | ![指南](docs/screenshots/guide-glutes.png) | ![PR](docs/screenshots/guide-intensity.png) |
+| ![推荐训练](docs/screenshots/recommended-session.png) | ![身体记录](docs/screenshots/body.png) | ![动作库](docs/screenshots/library.png) |
+
+| 解剖与部位索引 | HIIT 指南 | 1RM / PR 指南 |
+|:---:|:---:|:---:|
+| ![指南](docs/screenshots/guide-glutes.png) | ![HIIT 指南](docs/screenshots/guide-hiit.png) | ![PR](docs/screenshots/guide-intensity.png) |
+
+## v1.2.2 更新内容
+
+- **总览与计划分工**：底部「训练」改名为「计划」；总览改为今日状态看板，计划页分为 `推荐计划 / 我的计划 / 版本与归档` 三个二级标签，不再重复展示推荐计划库和我的计划列表。
+- **训练统计**：原「本周训练」升级为训练统计，支持周/月切换、上一周期/下一周期、回本周/回本月；统计训练次数、总时长、总容量、sRPE。周视图按天显示 sRPE 柱，月视图按周分段显示。
+- **首页内容增强**：新增训练统计、最近 PR（有 1RM 数据时最多 3 条）、最近一次训练、身体趋势迷你曲线卡；空状态也有明确记录入口。
+- **身体趋势内容扩充**：有记录时新增周均变化、BMI、腰高比、腰臀比 4 张指标卡；趋势图支持 30 天 / 90 天 / 全部范围和区间最低 / 最高 / 平均；所有衍生指标只用已录入数据计算。
+- **备份展示**：数据与备份弹窗和导入预览新增身体记录条数；导出 JSON 包含完整 `bodyMetrics`（体重、腰围、臀围、胸围、臂围、大腿围、备注）与 1RM/PR。仍是手动全量 JSON 备份，日常数据本地 IndexedDB 自动保存，没有云同步。
+- 数据模型、state 版本 5 与迁移逻辑不变；数据库仍为 `moyuan-fitness`，可直接覆盖升级（versionCode 8 / versionName 1.2.2）。
 
 ## v1.2.1 更新内容
 
@@ -23,7 +36,7 @@
 
 ## v1.2.0 已有内容
 
-- **首页与导航重做**：底部导航改为 `总览 / 训练 / 动作 / 记录`。总览围绕“今天想练什么”展开：自由训练、单日推荐计划、今日状态、近 7 天负荷、身体趋势；记录中心用二级标签分为训练、身体、饮食、伤病。旧路由 `#body`、`#guide`、`#load` 等仍可重定向。
+- **首页与导航重做（v1.2.0 历史记录）**：底部导航改为 `总览 / 训练 / 动作 / 记录`（v1.2.2 起把「训练」改名为「计划」并拆分总览/计划职责）。总览围绕“今天想练什么”展开：自由训练、单日推荐计划、今日状态、近 7 天负荷、身体趋势；记录中心用二级标签分为训练、身体、饮食、伤病。旧路由 `#body`、`#guide`、`#load` 等仍可重定向。
 - **推荐计划库（15 个单日计划）**：胸 / 肩 / 背 / 腿 / 核心各 3 个，标 `1 天`；新用户不再默认生成“六练滚动”计划。每个推荐动作带组数、次数范围、休息秒数与 **%1RM 强度范围**。
 - **打开推荐计划 = 可编辑的推荐训练**：
   - 进入与自由训练相同的逐组记录界面，预装推荐动作、组数、次数和 `%1RM` 起始重量；
@@ -52,24 +65,24 @@
 - **训练计划**：新建/编辑/删除计划，增删训练日与动作，组数/次数/休息；实时下一练轮换；推荐计划库覆盖 5 个部位。新用户不会自动带“六练”默认计划。
 - **自由/推荐训练**：逐组重量、次数、完成记录；复制组；手填时长与整次 RPE，计算 sRPE 与完成组容量；推荐计划带 %1RM 预填。
 - **1RM / PR**：手动 1RM 与训练后估算 1RM，带日期、来源与 PR 提示；随备份保存。
-- **训练记录**：sRPE 趋势、周负荷、每次训练概要；自由/推荐训练可展开「看每组明细」。
+- **训练记录与首页统计**：sRPE 趋势、周负荷、每次训练概要；首页训练统计支持周/月及历史周期；自由/推荐训练可展开「看每组明细」。
 - **动作库**：216 个内置动作 + 自定义动作与图片；按器械类别（含 HIIT）、解剖部位筛选；搜索动作/器械/肌群/解剖分区；GUIDE INDEX 双向索引。
 - **解剖与指南**：16 个指南标签，覆盖解剖分区、HIIT、训练强度/PR、呼吸、供能与蛋白质；肌束分区对应动作可点开详情。
-- **身体记录**：体重与五项围度的趋势、历史、前后变化。
+- **身体记录**：体重与五项围度的趋势、历史、前后变化；周均变化、BMI、腰高比、腰臀比指标卡；30/90 天/全部范围与区间统计。
 - **伤病与饮食**：个人伤病记录（默认空）、饮食目标链与参考示例。
 - **组间休息**：30 / 60 / 90 / 120 / 180 秒，暂停、重置、提示音与震动；Android 端支持后台本地通知。
-- **数据**：IndexedDB 本地数据库（`moyuan-fitness`，容量远大于 localStorage）；旧 localStorage 数据首次启动自动迁移；JSON 备份导出/导入与预览条数。
+- **数据**：IndexedDB 本地数据库（`moyuan-fitness`，容量远大于 localStorage）；旧 localStorage 数据首次启动自动迁移；JSON 备份导出/导入与预览条数（含身体记录、1RM/PR、打卡、自定义动作等）。
 - **界面**：橙色主题、无衬线字体；适配 Android 16 edge-to-edge 状态栏、刘海与底部手势区。
 
 ## 下载安装
 
-1. 打开 [Releases](https://github.com/LBY666-hub/personal-fitness-management/releases)，下载最新 Android 版 APK（`keli-v1.2.1-release.apk`）。
+1. 打开 [Releases](https://github.com/LBY666-hub/personal-fitness-management/releases)，下载最新 Android 版 APK（`keli-v1.2.2-release.apk`）。
 2. 在手机上允许「安装未知来源应用」后安装。要求 Android 8.0+。
 3. 如果之前装过旧的 **debug** 测试包：debug 与 release 签名不同，不能直接覆盖。请先在旧版「数据与备份 → 导出全部数据」，卸载旧版，再安装新版本并「导入备份」。
-4. 已经装过 release v1.1.0 或 v1.2.0 的，可以直接覆盖升级到 v1.2.1，原有自定义计划、训练历史、身体记录保留；未改动的旧示例资料/默认伤病会按迁移规则清理。
+4. 已经装过 release v1.1.0、v1.2.0 或 v1.2.1 的，可以直接覆盖升级到 v1.2.2，原有自定义计划、训练历史、身体记录、1RM/PR、草稿保留；未改动的旧示例资料/默认伤病会按迁移规则清理。
 5. 升级前仍建议先导出一份 JSON 备份。
 
-APK 的 SHA-256 与版本说明分别见 [docs/SHA256SUMS.txt](docs/SHA256SUMS.txt) 和 [docs/release-notes-v1.2.1.md](docs/release-notes-v1.2.1.md)。
+APK 的 SHA-256 与版本说明分别见 [docs/SHA256SUMS.txt](docs/SHA256SUMS.txt) 和 [docs/release-notes-v1.2.2.md](docs/release-notes-v1.2.2.md)。
 
 **在线网页版**：<https://lby666-hub.github.io/personal-fitness-management/>  
 网页版与 Android 版的数据彼此独立（浏览器存储与手机 App 存储不互通）；跨端／换手机请使用 JSON 备份。网页版使用 `moyuan-fitness` 本地数据库，同样会把未改动的旧示例资料迁移为空。
@@ -77,11 +90,11 @@ APK 的 SHA-256 与版本说明分别见 [docs/SHA256SUMS.txt](docs/SHA256SUMS.t
 ## 数据与备份
 
 - 训练数据保存在 App 私有目录的 IndexedDB（数据库 `moyuan-fitness`，store `kv`，key `state`）；旧版 localStorage 数据首次启动自动迁移。
-- **导出**：右上角下载图标 →「导出全部数据」。原生 App 会保存到手机的 `下载/可练/可练_备份_日期_时间.json`；网页版走浏览器下载。
-- **导入**：同一个弹窗点「导入备份」，从系统文件选择器选择以前导出的 JSON；会先显示条数预览，确认后覆盖当前数据。
+- **导出**：右上角下载图标 →「导出全部数据」。原生 App 会保存到手机的 `下载/可练/可练_备份_日期_时间.json`；网页版走浏览器下载。导出为完整 state 的 JSON，包含训练、身体记录、1RM/PR、计划、打卡、自定义动作与计划版本。
+- **导入**：同一个弹窗点「导入备份」，从系统文件选择器选择以前导出的 JSON；会先显示训练 / 身体记录 / 计划 / 伤病条数预览，确认后覆盖当前数据。
 - 卸载 App 或系统设置里「清除数据」会删除本机数据；**换手机或重装前一定先导出备份**。
 - 没有后端、分析 SDK 或广告 SDK；核心资源全部内嵌，离线可用。Manifest 中声明了网络访问（Capacitor 模板自带）、通知、振动、精确闹钟权限；不申请存储或相机权限。导出备份使用 MediaStore，不需要存储权限。
-- 备份 JSON 含个人资料、训练、1RM/PR 和伤病记录，请按个人隐私数据保管。
+- 备份 JSON 含个人资料、训练、身体记录、1RM/PR 和伤病记录，请按个人隐私数据保管。
 
 ## 本地构建
 
@@ -165,7 +178,8 @@ android/keystore.properties.example
 
 | 版本 | 平台 | 主要变化 |
 |---|---|---|
-| **v1.2.1** | Android / 网页 | 删除工程/提示词式说明文案；新增 HIIT 类别、16 个 HIIT 动作、HIIT 指南页；动作库 216 个 |
+| **v1.2.2** | Android / 网页 | 总览/计划分工；训练统计支持周/月和历史周期；首页训练统计、最近 PR、身体趋势迷你曲线；身体趋势衍生指标与范围统计；备份弹窗显示身体记录数 |
+| v1.2.1 | Android / 网页 | 删除工程/提示词式说明文案；新增 HIIT 类别、16 个 HIIT 动作、HIIT 指南页；动作库 216 个 |
 | **v1.2.0** | Android / 网页 | 导航与首页重构；15 个带 %1RM 的推荐计划；推荐训练 = 逐组可编辑记录与真实容量；1RM/PR 卡片与指南；动作库 200 个；指南按臀/腿、肱二头/肱三头/小臂拆分并扩充；9 部位解剖索引；默认资料 0/空与安全迁移 |
 | v1.1.0 | Android / 网页 | Android：后台休息本地通知、体重／围度趋势、无衬线字体与底纹标签视觉整理；网页版同步更新体重／围度趋势与视觉 |
 | v1.0.0 | Android | 首个 release 签名版：更名「可练」、橙色哑铃图标、开机动画、安全区修复、IndexedDB、原生备份导出 |
