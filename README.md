@@ -1,10 +1,10 @@
 # 可练（Keli）· 个人健身管理系统
 
-**当前版本：v1.2.2（Android 版 / 网页版同步更新）**
+**当前版本：v2.1.1（Android 版 / 网页版同步更新）**
 
 可练是一个本地优先、离线可用的训练记录应用：自定义计划、单日推荐训练、逐组记录、1RM / PR、sRPE 负荷、伤病记录、饮食参考、体重围度趋势与解剖指南。数据只保存在设备本地，不上传服务器。
 
-[在线网页版](https://lby666-hub.github.io/personal-fitness-management/) · [下载 Android 版](https://github.com/LBY666-hub/personal-fitness-management/releases/latest) · [版本总览](https://github.com/LBY666-hub/personal-fitness-management/releases) · [v1.2.2 版本说明](docs/release-notes-v1.2.2.md)
+[在线网页版](https://lby666-hub.github.io/personal-fitness-management/) · [下载 Android 版](https://github.com/LBY666-hub/personal-fitness-management/releases/latest) · [版本总览](https://github.com/LBY666-hub/personal-fitness-management/releases) · [v2.1.1 版本说明](docs/release-notes-v2.1.1.md)
 
 | 总览 | 训练统计 | 计划 |
 |:---:|:---:|:---:|
@@ -17,6 +17,21 @@
 | 解剖与部位索引 | HIIT 指南 | 1RM / PR 指南 |
 |:---:|:---:|:---:|
 | ![指南](docs/screenshots/guide-glutes.png) | ![HIIT 指南](docs/screenshots/guide-hiit.png) | ![PR](docs/screenshots/guide-intensity.png) |
+
+| 设置 · 主题 | 曜石黑 | 奶油多巴胺 |
+|:---:|:---:|:---:|
+| ![设置](docs/screenshots/settings.png) | ![曜石黑](docs/screenshots/theme-obsidian.png) | ![奶油多巴胺](docs/screenshots/theme-cream.png) |
+
+## v2.1.1 更新内容
+
+- **设置页与备份入口**：顶栏保留组间休息按钮，原备份下载图标改为齿轮「设置」；设置页包含「外观主题 / 数据与备份 / 关于」，备份导出、导入、清空、数据条数与上次导出时间都在设置页。
+- **8 套主题（CSS 语义 token）**：活力橙（默认）、曜石黑、藏青、雾蓝、豆沙、鼠尾草、奶油多巴胺、极光霓虹。选择立即生效并同时写入 state.settings.theme 与 localStorage 镜像；刷新/强杀/重启后保持上次主题；旧备份无 settings 时保留当前设备主题。
+- **固定白金色 App 图标**：应用内 Logo、favicon 与 Android launcher 图标统一为高饱和白金色渐变 + 白色哑铃；不跟随主题变化（没有 activity-alias 换图标）。启动 Splash 仍保留品牌橙色。
+- **返回逻辑**：tab 使用 replace、子页面使用 push；子页面返回上一页，弹层打开时优先关弹层，深链打开子页面有父级兜底，tab 根页第一次返回提示「再按一次返回桌面」、第二次才移到后台。Android 13+ 注册 OnBackInvokedCallback，旧版走 onBackPressed，统一调用网页返回处理器。
+- **我的计划永久删除**：计划卡片新增删除；清理版本/归档/草稿/勾选/下一练指针；保留训练历史；允许删除最后一个计划。
+- **记录编辑/删除**：新增打卡删除、单日痛感删除、1RM 清除；训练历史可编辑/删除，重算 sRPE、容量、完成组数与排序；自动估算 PR 记录 historyId，并在编辑/删除后按剩余历史重算；手动 1RM 不受自动重算影响；身体记录编辑到已有日期会拒绝，防止同日重复。
+- **数据模型**：state 版本 6；新增 settings.theme、oneRm.historyId；旧 v5 状态与备份可迁移/导入；数据库仍为 `moyuan-fitness`。
+- 本轮未加入：撤销 Toast、补记月历、自动本地快照、主题跟随系统。
 
 ## v1.2.2 更新内容
 
@@ -62,27 +77,27 @@
 
 ## 功能总览
 
-- **训练计划**：新建/编辑/删除计划，增删训练日与动作，组数/次数/休息；实时下一练轮换；推荐计划库覆盖 5 个部位。新用户不会自动带“六练”默认计划。
+- **训练计划**：新建/编辑/删除/归档计划，增删训练日与动作，组数/次数/休息；实时下一练轮换；推荐计划库覆盖 5 个部位。新用户不会自动带“六练”默认计划；v2.1.1 起支持真正删除计划并清理关联草稿/版本而保留历史。
 - **自由/推荐训练**：逐组重量、次数、完成记录；复制组；手填时长与整次 RPE，计算 sRPE 与完成组容量；推荐计划带 %1RM 预填。
-- **1RM / PR**：手动 1RM 与训练后估算 1RM，带日期、来源与 PR 提示；随备份保存。
-- **训练记录与首页统计**：sRPE 趋势、周负荷、每次训练概要；首页训练统计支持周/月及历史周期；自由/推荐训练可展开「看每组明细」。
+- **1RM / PR**：手动 1RM 与训练后估算 1RM，带日期、来源与 PR 提示；随备份保存；自动估算 PR 带历史来源引用，编辑/删除训练后可重算；手动 1RM 可清除但不随历史自动变化。
+- **训练记录与首页统计**：sRPE 趋势、周负荷、每次训练概要；首页训练统计支持周/月及历史周期；自由/推荐训练可展开「看每组明细」；v2.1.1 起训练历史可编辑日期/时长/RPE/痛感/备注/逐组数据并删除，自动重算统计。
 - **动作库**：216 个内置动作 + 自定义动作与图片；按器械类别（含 HIIT）、解剖部位筛选；搜索动作/器械/肌群/解剖分区；GUIDE INDEX 双向索引。
 - **解剖与指南**：16 个指南标签，覆盖解剖分区、HIIT、训练强度/PR、呼吸、供能与蛋白质；肌束分区对应动作可点开详情。
 - **身体记录**：体重与五项围度的趋势、历史、前后变化；周均变化、BMI、腰高比、腰臀比指标卡；30/90 天/全部范围与区间统计。
 - **伤病与饮食**：个人伤病记录（默认空）、饮食目标链与参考示例。
 - **组间休息**：30 / 60 / 90 / 120 / 180 秒，暂停、重置、提示音与震动；Android 端支持后台本地通知。
 - **数据**：IndexedDB 本地数据库（`moyuan-fitness`，容量远大于 localStorage）；旧 localStorage 数据首次启动自动迁移；JSON 备份导出/导入与预览条数（含身体记录、1RM/PR、打卡、自定义动作等）。
-- **界面**：橙色主题、无衬线字体；适配 Android 16 edge-to-edge 状态栏、刘海与底部手势区。
+- **界面**：v2.1.1 起 8 套主题（默认活力橙），固定白金色 App 图标，无衬线字体；适配 Android 16 edge-to-edge 状态栏、刘海与底部手势区；硬件返回与预测性返回统一接入。
 
 ## 下载安装
 
-1. 打开 [Releases](https://github.com/LBY666-hub/personal-fitness-management/releases)，下载最新 Android 版 APK（`keli-v1.2.2-release.apk`）。
+1. 打开 [Releases](https://github.com/LBY666-hub/personal-fitness-management/releases)，下载最新 Android 版 APK（`keli-v2.1.1-release.apk`）。
 2. 在手机上允许「安装未知来源应用」后安装。要求 Android 8.0+。
 3. 如果之前装过旧的 **debug** 测试包：debug 与 release 签名不同，不能直接覆盖。请先在旧版「数据与备份 → 导出全部数据」，卸载旧版，再安装新版本并「导入备份」。
-4. 已经装过 release v1.1.0、v1.2.0 或 v1.2.1 的，可以直接覆盖升级到 v1.2.2，原有自定义计划、训练历史、身体记录、1RM/PR、草稿保留；未改动的旧示例资料/默认伤病会按迁移规则清理。
+4. 已经装过 release v1.1.0、v1.2.0、v1.2.1 或 v1.2.2 的，可以直接覆盖升级到 v2.1.1，原有自定义计划、训练历史、身体记录、1RM/PR、草稿和主题设置保留；未改动的旧示例资料/默认伤病会按迁移规则清理。
 5. 升级前仍建议先导出一份 JSON 备份。
 
-APK 的 SHA-256 与版本说明分别见 [docs/SHA256SUMS.txt](docs/SHA256SUMS.txt) 和 [docs/release-notes-v1.2.2.md](docs/release-notes-v1.2.2.md)。
+APK 的 SHA-256 与版本说明分别见 [docs/SHA256SUMS.txt](docs/SHA256SUMS.txt) 和 [docs/release-notes-v2.1.1.md](docs/release-notes-v2.1.1.md)。
 
 **在线网页版**：<https://lby666-hub.github.io/personal-fitness-management/>  
 网页版与 Android 版的数据彼此独立（浏览器存储与手机 App 存储不互通）；跨端／换手机请使用 JSON 备份。网页版使用 `moyuan-fitness` 本地数据库，同样会把未改动的旧示例资料迁移为空。
@@ -178,7 +193,8 @@ android/keystore.properties.example
 
 | 版本 | 平台 | 主要变化 |
 |---|---|---|
-| **v1.2.2** | Android / 网页 | 总览/计划分工；训练统计支持周/月和历史周期；首页训练统计、最近 PR、身体趋势迷你曲线；身体趋势衍生指标与范围统计；备份弹窗显示身体记录数 |
+| **v2.1.1** | Android / 网页 | 设置页与 8 套主题；固定白金色 App 图标与原生 launcher 图标；原生/预测性返回统一；计划永久删除；训练历史编辑/删除与自动 PR 重算；打卡/痛感删除、1RM清除；state v6 |
+| v1.2.2 | Android / 网页 | 总览/计划分工；训练统计支持周/月和历史周期；首页训练统计、最近 PR、身体趋势迷你曲线；身体趋势衍生指标与范围统计；备份弹窗显示身体记录数 |
 | v1.2.1 | Android / 网页 | 删除工程/提示词式说明文案；新增 HIIT 类别、16 个 HIIT 动作、HIIT 指南页；动作库 216 个 |
 | **v1.2.0** | Android / 网页 | 导航与首页重构；15 个带 %1RM 的推荐计划；推荐训练 = 逐组可编辑记录与真实容量；1RM/PR 卡片与指南；动作库 200 个；指南按臀/腿、肱二头/肱三头/小臂拆分并扩充；9 部位解剖索引；默认资料 0/空与安全迁移 |
 | v1.1.0 | Android / 网页 | Android：后台休息本地通知、体重／围度趋势、无衬线字体与底纹标签视觉整理；网页版同步更新体重／围度趋势与视觉 |

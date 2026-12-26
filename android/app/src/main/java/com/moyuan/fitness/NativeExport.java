@@ -88,6 +88,21 @@ public class NativeExport {
         }
     }
 
+    /**
+     * Used only after the in-page back handler reaches a tab root and the user
+     * presses back a second time. It moves the app to the background instead of
+     * calling finish(), so task state is preserved.
+     */
+    @JavascriptInterface
+    public void exitApp() {
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                activity.moveTaskToBack(true);
+            }
+        });
+    }
+
     @JavascriptInterface
     public void scheduleRestTimer(long endAtMillis, int totalSeconds) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU

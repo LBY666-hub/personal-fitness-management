@@ -40,6 +40,27 @@ def orange_gradient(w, h):
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
 
 
+def gold_gradient(w, h):
+    """Fixed high-saturation white-gold launcher background (does not follow app themes)."""
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    t = (x / max(w - 1, 1)) * 0.38 + (y / max(h - 1, 1)) * 0.62
+    stops = [
+        (0.0, np.array([255, 249, 220], dtype=np.float32)),
+        (0.42, np.array([255, 216, 58], dtype=np.float32)),
+        (0.72, np.array([255, 201, 0], dtype=np.float32)),
+        (1.0, np.array([255, 176, 0], dtype=np.float32)),
+    ]
+    out = np.zeros((h, w, 3), dtype=np.float32)
+    out[:] = stops[0][1]
+    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
+        m = (t >= t0) & (t <= t1)
+        a = ((t - t0) / (t1 - t0))[..., None]
+        part = c0[None, None, :] * (1 - a) + c1[None, None, :] * a
+        out = np.where(m[..., None], part, out)
+    glow = np.exp(-(((x / max(w - 1, 1) - 0.28) ** 2 + (y / max(h - 1, 1) - 0.2) ** 2) / 0.085))
+    out += glow[..., None] * np.array([10, 9, 3], dtype=np.float32)
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
+
 def draw_dumbbell(draw, cx, cy, scale, colour=WHITE):
     """Draw rounded-cap strokes. scale = one design unit in pixels."""
     for (u1, v1), (u2, v2), stroke in BARS:
@@ -55,7 +76,7 @@ def draw_dumbbell(draw, cx, cy, scale, colour=WHITE):
 def render_icon(size, shape="roundrect", ss=4, with_background=True, radius_ratio=0.22):
     W = size * ss
     if with_background:
-        bg = orange_gradient(W, W).convert("RGBA")
+        bg = gold_gradient(W, W).convert("RGBA")
     else:
         bg = Image.new("RGBA", (W, W), (0, 0, 0, 0))
     draw = ImageDraw.Draw(bg)
@@ -98,7 +119,7 @@ def main():
         # adaptive foreground: transparent canvas, white line dumbbell inside the safe zone
         render_icon(fg_size, "roundrect", with_background=False).save(folder / "ic_launcher_foreground.png")
 
-    # Replace every default Capacitor splash bitmap with our clean orange field.
+    # Splash remains brand orange; only launcher icon is fixed white-gold.
     # The animated line-drawn logo is rendered by the web layer immediately after this screen.
     for p in RES.glob("**/splash.png"):
         with Image.open(p) as im:

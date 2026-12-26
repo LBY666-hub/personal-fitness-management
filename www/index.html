@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ff5a1f">
   <meta name="color-scheme" content="light">
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22%23FFD400%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fffdf0%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M22%2032h20%22%2F%3E%3Cpath%20d%3D%22M19%2023v18M45%2023v18%22%2F%3E%3Cpath%20d%3D%22M13%2019v26M51%2019v26%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+  <script>(function(){try{var t=localStorage.getItem('keli-theme');if(!t||!['orange','obsidian','navy','morandi-blue','morandi-bean','morandi-sage','influencer-cream','influencer-neon'].includes(t))t='orange';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='orange';}})();</script>
   <meta name="description" content="可练：自定义训练计划、固定器械与自由重量动作库、sRPE 负荷记录、伤病痛感追踪、分类型饮食方案。">
   <title>可练</title>
   <style>
@@ -1950,6 +1952,154 @@ html.booting, html.booting body { overflow: hidden; }
   .home-stats-bars { height: 62px; }
 }
 </style>
+<style id="v123-dates-style">
+.field input[type="date"] { width: 100%; min-height: 38px; margin-top: 5px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 11px; background: #fffdf8; color: var(--ink); font: inherit; font-size: 12.5px; outline: none; }
+.field input[type="date"]:focus { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(255, 90, 31, .09); }
+.pr-date-form { margin-top: -2px; }
+.pr-date-form input { flex: 0 1 170px; }
+</style>
+<style id="v211-theme-style">
+html[data-theme="orange"] { color-scheme: light; --paper:#fff5e9; --paper-deep:#ffe8d2; --surface:#fffdf8; --ink:#2c1a12; --muted:#8c7465; --line:#f0d9c7; --forest:#2a1912; --forest-2:#45271a; --lime:#ffd24a; --lime-2:#ff9a43; --coral:#ff5a1f; --coral-deep:#d9400d; --teal:#f05a1a; --amber:#ed9a1e; --red:#cf3f35; --shadow:0 16px 44px rgba(111,57,22,.1); --shadow-lg:0 28px 70px rgba(77,35,12,.22); --accent:#ff5a1f; --accent-soft:#ffe8d7; --on-accent:#fffaf3; --surface-soft:#fff3e6; --surface-warm:#fff8f0; --body-bg: radial-gradient(circle at 5% 0%, rgba(255,180,90,.24), transparent 27rem), radial-gradient(circle at 100% 20%, rgba(255,110,40,.09), transparent 27rem), var(--paper); --topbar-bg: radial-gradient(circle at 8% 0%, rgba(255,150,55,.3), transparent 25rem), linear-gradient(105deg,#2a160f 0%,#432216 58%,#33190f 100%); --topbar-ink:#fff9ed; --topbar-muted:rgba(255,236,212,.58); --topbar-line:rgba(255,236,212,.2); --topbar-chip:rgba(255,255,255,.06); --topbar-chip-hover:rgba(255,255,255,.13); }
+html[data-theme="obsidian"] { color-scheme: dark; --paper:#0d0f12; --paper-deep:#15181d; --surface:#181c22; --ink:#f5f1e8; --muted:#a9a39a; --line:#2d333c; --forest:#07090b; --forest-2:#15181d; --lime:#ffd166; --lime-2:#ffb347; --coral:#ff8a3d; --coral-deep:#ff7024; --teal:#ffb347; --amber:#ffc857; --red:#ff7068; --shadow:0 16px 44px rgba(0,0,0,.3); --shadow-lg:0 28px 70px rgba(0,0,0,.5); --accent:#ff8a3d; --accent-soft:#3a2517; --on-accent:#1a0e06; --surface-soft:#20252d; --surface-warm:#171b21; --body-bg: radial-gradient(circle at 8% 0%, rgba(255,138,61,.16), transparent 26rem), #0d0f12; --topbar-bg: linear-gradient(105deg,#07090b,#171b21 60%,#101318); --topbar-ink:#f5f1e8; --topbar-muted:rgba(245,241,232,.56); --topbar-line:rgba(245,241,232,.15); --topbar-chip:rgba(255,255,255,.05); --topbar-chip-hover:rgba(255,255,255,.11); }
+html[data-theme="navy"] { color-scheme: dark; --paper:#081725; --paper-deep:#0d2237; --surface:#10283d; --ink:#edf5ff; --muted:#9fb3c8; --line:#24425c; --forest:#06121d; --forest-2:#0d2235; --lime:#ffd166; --lime-2:#ffbf69; --coral:#65b8ff; --coral-deep:#3d9df5; --teal:#65b8ff; --amber:#ffd166; --red:#ff7b7b; --shadow:0 16px 44px rgba(0,0,0,.3); --shadow-lg:0 28px 70px rgba(0,0,0,.5); --accent:#65b8ff; --accent-soft:#123956; --on-accent:#041523; --surface-soft:#153450; --surface-warm:#0d2235; --body-bg: radial-gradient(circle at 8% 0%, rgba(101,184,255,.14), transparent 26rem), #081725; --topbar-bg: linear-gradient(105deg,#06121d,#0e2a43 62%,#0a1d30); --topbar-ink:#eef6ff; --topbar-muted:rgba(230,244,255,.6); --topbar-line:rgba(190,225,255,.18); --topbar-chip:rgba(255,255,255,.06); --topbar-chip-hover:rgba(255,255,255,.13); }
+html[data-theme="morandi-blue"] { color-scheme: light; --paper:#eef2f2; --paper-deep:#e3eaea; --surface:#fbfcfa; --ink:#26363a; --muted:#718384; --line:#d5dedc; --forest:#263d43; --forest-2:#35545b; --lime:#d5c3a8; --lime-2:#c7b69a; --coral:#6d8fa0; --coral-deep:#537686; --teal:#6d8fa0; --amber:#c7a56c; --red:#b85f5f; --shadow:0 16px 44px rgba(35,65,70,.12); --shadow-lg:0 28px 70px rgba(35,65,70,.22); --accent:#5b8192; --accent-soft:#dce8eb; --on-accent:#ffffff; --surface-soft:#e6edec; --surface-warm:#f3f6f4; --body-bg: radial-gradient(circle at 8% 0%, rgba(109,143,160,.14), transparent 26rem), #eef2f2; --topbar-bg: linear-gradient(105deg,#20343b,#304c55 62%,#263e45); --topbar-ink:#f6fbfa; --topbar-muted:rgba(240,250,248,.6); --topbar-line:rgba(230,245,242,.18); --topbar-chip:rgba(255,255,255,.06); --topbar-chip-hover:rgba(255,255,255,.13); }
+html[data-theme="morandi-bean"] { color-scheme: light; --paper:#f5eceb; --paper-deep:#ecdfde; --surface:#fffbfa; --ink:#3a2b2d; --muted:#8a7477; --line:#e4d2d3; --forest:#432e32; --forest-2:#5b3e43; --lime:#e4c2b0; --lime-2:#d7ae9c; --coral:#b6757d; --coral-deep:#96545c; --teal:#b6757d; --amber:#c49a6c; --red:#b5565c; --shadow:0 16px 44px rgba(70,40,44,.11); --shadow-lg:0 28px 70px rgba(70,40,44,.2); --accent:#a95f69; --accent-soft:#f1dfe1; --on-accent:#fffaf8; --surface-soft:#f4e4e4; --surface-warm:#fbf2f1; --body-bg: radial-gradient(circle at 8% 0%, rgba(182,117,125,.14), transparent 26rem), #f5eceb; --topbar-bg: linear-gradient(105deg,#3b252a,#5a3a41 62%,#4a3036); --topbar-ink:#fff8f7; --topbar-muted:rgba(255,240,238,.62); --topbar-line:rgba(255,235,232,.2); --topbar-chip:rgba(255,255,255,.06); --topbar-chip-hover:rgba(255,255,255,.13); }
+html[data-theme="morandi-sage"] { color-scheme: light; --paper:#eff1e8; --paper-deep:#e4e8da; --surface:#fbfcf6; --ink:#2b352b; --muted:#75806f; --line:#d9dfcf; --forest:#2e3d2f; --forest-2:#415544; --lime:#d9c49e; --lime-2:#cbb48e; --coral:#7c9275; --coral-deep:#5d7457; --teal:#7c9275; --amber:#bfa06b; --red:#b25b55; --shadow:0 16px 44px rgba(42,58,39,.11); --shadow-lg:0 28px 70px rgba(42,58,39,.2); --accent:#6b8b69; --accent-soft:#dee8d8; --on-accent:#ffffff; --surface-soft:#e9eedf; --surface-warm:#f4f7ef; --body-bg: radial-gradient(circle at 8% 0%, rgba(124,146,117,.15), transparent 26rem), #eff1e8; --topbar-bg: linear-gradient(105deg,#243226,#374a39 62%,#2c3c2f); --topbar-ink:#f8fbf4; --topbar-muted:rgba(242,248,235,.62); --topbar-line:rgba(235,245,225,.18); --topbar-chip:rgba(255,255,255,.06); --topbar-chip-hover:rgba(255,255,255,.13); }
+html[data-theme="influencer-cream"] { color-scheme: light; --paper:#fff4ec; --paper-deep:#ffe7da; --surface:#ffffff; --ink:#35243a; --muted:#8a768f; --line:#f2d9e4; --forest:#2d1b35; --forest-2:#452759; --lime:#ffd93d; --lime-2:#ffb347; --coral:#ff4f88; --coral-deep:#d93069; --teal:#7758ff; --amber:#ff9f43; --red:#e5486b; --shadow:0 16px 44px rgba(108,52,95,.12); --shadow-lg:0 28px 70px rgba(108,52,95,.22); --accent:#ff4f88; --accent-soft:#ffe1ea; --on-accent:#fffafc; --surface-soft:#fff0f5; --surface-warm:#fff9fb; --body-bg: radial-gradient(circle at 10% 0%, rgba(255,79,136,.12), transparent 24rem), radial-gradient(circle at 95% 15%, rgba(119,88,255,.1), transparent 24rem), #fff4ec; --topbar-bg: linear-gradient(110deg,#2d1b35,#4a2a5c 58%,#331d43); --topbar-ink:#fffafc; --topbar-muted:rgba(255,236,246,.66); --topbar-line:rgba(255,220,238,.25); --topbar-chip:rgba(255,255,255,.08); --topbar-chip-hover:rgba(255,255,255,.16); }
+html[data-theme="influencer-neon"] { color-scheme: dark; --paper:#090b18; --paper-deep:#12162c; --surface:#141a31; --ink:#f1f4ff; --muted:#a9b1da; --line:#2a3158; --forest:#04050d; --forest-2:#121937; --lime:#7ef9ff; --lime-2:#59dff0; --coral:#ff5ca8; --coral-deep:#e33b8b; --teal:#7ef9ff; --amber:#ffd166; --red:#ff6b6b; --shadow:0 16px 44px rgba(0,0,0,.35); --shadow-lg:0 28px 70px rgba(0,0,0,.55); --accent:#7ef9ff; --accent-soft:#163944; --on-accent:#021417; --surface-soft:#1b2344; --surface-warm:#10162d; --body-bg: radial-gradient(circle at 10% 0%, rgba(126,249,255,.12), transparent 25rem), radial-gradient(circle at 90% 5%, rgba(255,92,168,.12), transparent 25rem), #090b18; --topbar-bg: linear-gradient(110deg,#05060f,#151b3a 58%,#0a0d20); --topbar-ink:#f3f6ff; --topbar-muted:rgba(232,238,255,.65); --topbar-line:rgba(190,220,255,.2); --topbar-chip:rgba(255,255,255,.06); --topbar-chip-hover:rgba(255,255,255,.13); }
+html[data-theme] body { background: var(--body-bg); color: var(--ink); }
+html[data-theme] .topbar { background: var(--topbar-bg); color: var(--topbar-ink); }
+html[data-theme] .brand-sub { color: var(--topbar-muted); }
+html[data-theme] .top-action { color: var(--topbar-ink); border-color: var(--topbar-line); background: var(--topbar-chip); }
+html[data-theme] .top-action:hover { background: var(--topbar-chip-hover); color: var(--topbar-ink); }
+html[data-theme] .top-nav-btn { color: var(--topbar-muted); }
+html[data-theme] .top-nav-btn:hover { color: var(--topbar-ink); background: var(--topbar-chip); }
+/* Fixed high-saturation white-gold app mark, independent of theme */
+.seal { background: linear-gradient(145deg,#fff8d6 0%,#ffd400 48%,#ffb300 100%) !important; color: #fffdf0 !important; box-shadow: 0 6px 18px rgba(255,190,0,.38), inset 0 0 0 1px rgba(255,255,255,.58) !important; }
+.seal svg { filter: drop-shadow(0 1px 1px rgba(90,52,0,.45)); }
+/* settings page */
+.settings-view { max-width: 980px; margin: 0 auto; }
+.settings-head h1 { margin: 5px 0 4px; }
+.settings-head p { color: var(--muted); }
+.settings-card { margin-bottom: 16px; padding: 20px 21px; border: 1px solid var(--line); border-radius: 23px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.settings-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+.settings-card-head h2 { margin: 4px 0 0; font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--ink); }
+.settings-hint { padding: 5px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-strong, var(--accent)); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.theme-group + .theme-group { margin-top: 13px; }
+.theme-group-label { margin: 0 0 6px; color: var(--muted); font-size: 10.5px; font-weight: 800; letter-spacing: .1em; }
+.theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.theme-card { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 11px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-soft); color: var(--ink); text-align: left; font: inherit; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.theme-card:hover { transform: translateY(-1px); border-color: var(--accent); }
+.theme-card.is-active { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent); }
+.theme-preview { flex: 0 0 74px; height: 54px; display: flex; align-items: flex-end; gap: 4px; padding: 6px; border-radius: 12px; background: var(--p2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.theme-preview i { flex: 0 0 24px; height: 34px; border-radius: 50%; background: var(--p1); }
+.theme-preview b { flex: 1; height: 20px; border-radius: 5px; background: var(--p3); opacity: .8; }
+.theme-preview em { flex: 0 0 13px; height: 32px; border-radius: 4px; background: var(--p1); opacity: .65; }
+.theme-info { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
+.theme-info b { overflow: hidden; color: var(--ink); font-size: 13px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+.theme-info small { color: var(--muted); font-size: 9.5px; line-height: 1.45; }
+.theme-tick { display: grid; flex: 0 0 22px; width: 22px; height: 22px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: transparent; }
+.theme-card.is-active .theme-tick { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.theme-tick svg { width: 13px; height: 13px; }
+.settings-data-panel .modal-lead { margin-top: 0; color: var(--muted); }
+.settings-data-panel .data-stats { margin-top: 0; }
+.settings-data-panel .data-stats > div { background: var(--paper-deep); }
+.settings-data-panel .data-actions { grid-template-columns: 1fr 1fr; }
+.settings-data-panel .backup-meta, .backup-meta { margin-top: 7px; color: var(--muted); font-size: 10.5px; }
+.settings-card .storage-note { background: var(--paper-deep); color: var(--muted); }
+.settings-about p { margin: 0 0 5px; color: var(--ink); font-size: 12.5px; }
+.settings-about .settings-about-note { margin-top: 10px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+@media (max-width: 720px) { .settings-card { padding: 15px 14px; border-radius: 19px; } .settings-card-head h2 { font-size: 21px; } .theme-grid { gap: 7px; } .theme-card { gap: 8px; padding: 8px; border-radius: 13px; } .theme-preview { flex-basis: 58px; height: 46px; padding: 5px; gap: 3px; border-radius: 10px; } .theme-preview i { flex-basis: 19px; height: 27px; } .theme-preview b { height: 16px; } .theme-preview em { flex-basis: 10px; height: 26px; } .theme-info b { font-size: 11.5px; } .theme-info small { font-size: 8.5px; } .theme-tick { display: none; } .settings-data-panel .data-actions { grid-template-columns: 1fr; } }
+/* non-orange token skin: neutralize legacy warm surfaces and hardcoded text colors */
+html[data-theme]:not([data-theme="orange"]) .btn-line:hover { background: var(--paper-deep); border-color: var(--line); }
+html[data-theme]:not([data-theme="orange"]) .btn-coral { background: var(--accent) !important; color: var(--on-accent) !important; }
+html[data-theme]:not([data-theme="orange"]) .btn-coral:hover { filter: brightness(.94); }
+html[data-theme]:not([data-theme="orange"]) .btn-dark { color: #fffaf1; }
+html[data-theme]:not([data-theme="orange"]) .eyebrow { color: var(--coral-deep); background: var(--accent-soft); }
+html[data-theme]:not([data-theme="orange"]) .bottom-nav { background: color-mix(in srgb, var(--surface) 95%, transparent); border-top-color: var(--line); }
+html[data-theme]:not([data-theme="orange"]) .bottom-tab { color: var(--muted); }
+html[data-theme]:not([data-theme="orange"]) .bottom-tab.active { color: var(--ink); }
+html[data-theme]:not([data-theme="orange"]) :is(.home-stats-card,.home-body-card,.home-stats-stat,.theme-card,.settings-card) { background: var(--surface-soft) !important; border-color: var(--line) !important; color: var(--ink) !important; }
+html[data-theme]:not([data-theme="orange"]) .home-stats-mode, html[data-theme]:not([data-theme="orange"]) .home-stats-range, html[data-theme]:not([data-theme="orange"]) .home-stats-card .home-stats-mode.active { background-color: var(--paper-deep); color: var(--muted); }
+html[data-theme]:not([data-theme="orange"]) .home-stats-mode.active { background: var(--ink) !important; color: var(--surface) !important; }
+html[data-theme]:not([data-theme="orange"]) :is(.home-stats-period,.home-stats-stat b,.home-body-stat > b,.home-pr-name,.body-insight > b,.body-stat b,.body-summary-value b,.body-chart-meta b) { color: var(--ink); }
+html[data-theme]:not([data-theme="orange"]) :is(.home-stats-stat span,.home-stats-card label,.home-body-stat > span,.home-body-stat > div,.home-body-spark-label,.home-pr-kind,.home-stats-bar span,.body-insight > span,.body-insight > p,.body-stat span,.body-stat small,.body-summary-label,.body-summary-foot,.body-chart-meta small,.body-chart-foot,.body-chart-label,.body-range-label) { color: var(--muted); }
+html[data-theme]:not([data-theme="orange"]) :is(.home-stats-bar i,.home-body-spark,.body-range-btn,.body-tab) { color: var(--muted); }
+html[data-theme]:not([data-theme="orange"]) :is(.home-body-stat .body-delta,.body-delta) { color: inherit; }
+html[data-theme]:not([data-theme="orange"]) :is(.train-plan-card,.rec-card,.plan-day-card,.history-card,.body-card,.body-summary-card,.body-insight,.body-stat,.history-detail-ex,.library-card,.guide-card,.kb-article,.kb-section,.kb-part,.diet-card,.diet-profile,.tip-card,.macro-card,.injury-card,.day-hero,.exercise-card,.free-ex-card,.load-panel,.modal-card,.body-row,.history-row,.home-pr-row,.body-chart,.body-insights) { color: var(--ink); border-color: var(--line) !important; }
+html[data-theme]:not([data-theme="orange"]) :is(.rec-card,.train-plan-card,.plan-day-card,.history-card,.body-summary-card,.body-insight,.body-stat,.history-detail-ex,.library-card,.guide-card,.kb-article,.kb-section,.kb-part,.diet-card,.diet-profile,.tip-card,.macro-card,.injury-card,.day-hero,.exercise-card,.free-ex-card,.load-panel,.modal-card,.body-row,.history-row,.home-pr-row) { background: var(--surface) !important; }
+html[data-theme]:not([data-theme="orange"]) :is(.rec-desc,.rec-count,.body-insight p,.body-summary-foot,.history-tags span,.history-title,.rec-part,.rec-days) { color: var(--ink); }
+html[data-theme]:not([data-theme="orange"]) :is(.page-head p,.section-head > span,.rec-desc,.rec-basis,.body-insight p,.home-stats-period,.history-tags span,.history-pain,.library-summary,.settings-about-note) { color: var(--muted); }
+html[data-theme]:not([data-theme="orange"]) :is(.status-card,.insight-card) { background: var(--surface) !important; border-color: var(--line) !important; color: var(--ink); }
+html[data-theme]:not([data-theme="orange"]) :is(.status-card p,.load-mini p,.card-kicker,.card-kicker > span) { color: var(--muted); }
+html[data-theme]:not([data-theme="orange"]) .page-head p, html[data-theme]:not([data-theme="orange"]) .disclaimer { color: var(--muted); }
+html[data-theme]:not([data-theme="orange"]) input[type="text"], html[data-theme]:not([data-theme="orange"]) input[type="date"], html[data-theme]:not([data-theme="orange"]) input[type="number"], html[data-theme]:not([data-theme="orange"]) select, html[data-theme]:not([data-theme="orange"]) textarea { background-color: var(--surface); color: var(--ink); border-color: var(--line); }
+html[data-theme]:not([data-theme="orange"]) .body-insights .body-insight { background: var(--surface-soft) !important; }
+html[data-theme]:not([data-theme="orange"]) .home-stats-card, html[data-theme]:not([data-theme="orange"]) .home-body-card { background: var(--surface) !important; }
+html[data-theme]:not([data-theme="orange"]) .home-stats-stat, html[data-theme]:not([data-theme="orange"]) .body-stat { background: var(--surface-soft) !important; }
+html[data-theme]:not([data-theme="orange"]) .body-summary-card { background: var(--surface-soft) !important; }
+</style>
+<style id="v211-edit-style">
+.btn-danger { background: #c43e35; color: #fffaf7; box-shadow: 0 8px 20px rgba(160, 40, 30, .18); }
+.btn-danger:hover { background: #a9342b; }
+.he-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; }
+.he-grid .field { margin-top: 6px; }
+.he-detail { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface-soft, var(--paper)); }
+.he-detail-title { margin-bottom: 8px; color: var(--ink); font-size: 11.5px; font-weight: 750; }
+.he-detail-title em { color: var(--muted); font-size: 10px; font-style: normal; font-weight: 500; }
+.he-ex { padding: 8px 0; border-top: 1px dashed var(--line); }
+.he-ex:first-of-type { border-top: 0; padding-top: 0; }
+.he-ex > b { display: block; margin-bottom: 5px; color: var(--ink); font-size: 12px; }
+.he-set-row { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+.he-set-row .he-no { width: 17px; color: var(--accent, var(--coral)); font-size: 11px; font-weight: 750; text-align: center; }
+.he-set-row input[type="number"] { width: 74px; min-height: 31px; margin: 0; padding: 5px 7px; font-size: 11.5px; }
+.he-set-row .times { color: var(--muted); font-size: 10px; }
+.he-done { display: inline-flex; align-items: center; gap: 3px; margin-left: 2px; color: var(--muted); font-size: 10px; white-space: nowrap; }
+.he-done input { accent-color: var(--accent, var(--coral)); width: 15px; height: 15px; margin: 0; }
+.he-main-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.he-main-row label { display: flex; flex-direction: column; gap: 3px; color: var(--muted); font-size: 10px; }
+.he-main-row input { width: 88px; min-height: 31px; margin: 0; padding: 5px 7px; font-size: 11.5px; }
+.he-empty { color: var(--muted); font-size: 10.5px; }
+.history-detail-ex .modal-actions, .modal-card .modal-actions { flex-wrap: wrap; }
+@media (max-width: 560px) { .he-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; } .he-set-row { flex-wrap: wrap; } }
+</style>
+<style id="v211-theme-fix">
+html[data-theme="orange"] { --hero-bg: linear-gradient(125deg,#ff8b3f 0%,#ff5a1f 58%,#d63a0b 100%); --hero-shadow: 0 18px 46px rgba(190,61,17,.2); }
+html[data-theme="obsidian"] { --hero-bg: linear-gradient(125deg,#4a2a18 0%,#2d1b12 58%,#120d0b 100%); --hero-shadow: 0 18px 46px rgba(0,0,0,.45); }
+html[data-theme="navy"] { --hero-bg: linear-gradient(125deg,#1c4f7c 0%,#12385b 58%,#081b2d 100%); --hero-shadow: 0 18px 46px rgba(0,0,0,.4); }
+html[data-theme="morandi-blue"] { --hero-bg: linear-gradient(125deg,#7b9eab 0%,#5c8291 58%,#456776 100%); --hero-shadow: 0 18px 46px rgba(40,70,80,.22); }
+html[data-theme="morandi-bean"] { --hero-bg: linear-gradient(125deg,#c08d94 0%,#9d6b73 58%,#7f525a 100%); --hero-shadow: 0 18px 46px rgba(90,50,55,.22); }
+html[data-theme="morandi-sage"] { --hero-bg: linear-gradient(125deg,#8da587 0%,#6f896a 58%,#566d52 100%); --hero-shadow: 0 18px 46px rgba(50,70,45,.22); }
+html[data-theme="influencer-cream"] { --hero-bg: linear-gradient(125deg,#ff8db4 0%,#ff4f88 52%,#8e5cff 100%); --hero-shadow: 0 18px 46px rgba(200,70,130,.22); }
+html[data-theme="influencer-neon"] { --hero-bg: linear-gradient(125deg,#313b9c 0%,#3a1d64 55%,#10142d 100%); --hero-shadow: 0 18px 46px rgba(0,0,0,.5); }
+html[data-theme] .train-hero { background: var(--hero-bg); box-shadow: var(--hero-shadow); }
+html[data-theme]:not([data-theme="orange"]) .section-head h2,
+html[data-theme]:not([data-theme="orange"]) .chart-head h2 { color: var(--ink) !important; }
+html[data-theme]:not([data-theme="orange"]) .text-link:not(.danger) { color: var(--accent); }
+html[data-theme]:not([data-theme="orange"]) :is(.action-subnav,.record-subnav) { background: var(--paper-deep); border-color: var(--line); }
+html[data-theme]:not([data-theme="orange"]) .subnav-btn { color: var(--muted); }
+html[data-theme]:not([data-theme="orange"]) .subnav-btn.active { background: linear-gradient(135deg, var(--accent), var(--coral-deep)); color: var(--on-accent); box-shadow: none; }
+html[data-theme]:not([data-theme="orange"]) :is(.rec-chip,.filter-chip) { background: var(--surface-soft); color: var(--muted); border-color: var(--line); }
+html[data-theme]:not([data-theme="orange"]) :is(.rec-chip.active,.filter-chip.active) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: none; }
+html[data-theme]:not([data-theme="orange"]) :is(.rec-part,.rec-days) { background: var(--accent-soft) !important; color: var(--coral-deep) !important; }
+html[data-theme]:not([data-theme="orange"]) .rec-part-note { background: var(--paper-deep); color: var(--muted); }
+html[data-theme]:not([data-theme="orange"]) .home-stats-modes { background: var(--paper-deep); border-color: var(--line); }
+html[data-theme]:not([data-theme="orange"]) .home-stats-nav-btn { background: var(--paper-deep); border-color: var(--line); color: var(--ink); }
+html[data-theme]:not([data-theme="orange"]) .home-stats-bar i { background: var(--line); }
+html[data-theme]:not([data-theme="orange"]) .home-stats-bar.active i { background: linear-gradient(180deg, var(--accent), var(--coral-deep)); }
+html[data-theme]:not([data-theme="orange"]) .home-body-empty-copy b { color: var(--ink); }
+html[data-theme]:not([data-theme="orange"]) .home-body-empty-copy { color: var(--muted); }
+html[data-theme]:not([data-theme="orange"]) .home-body-empty { background: var(--surface) !important; }
+html[data-theme]:not([data-theme="orange"]) .body-range-btn { background: var(--paper-deep); border-color: var(--line); }
+html[data-theme]:not([data-theme="orange"]) .body-range-btn.active { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+html[data-theme]:not([data-theme="orange"]) .body-tab { background: var(--paper-deep); border-color: var(--line); }
+html[data-theme]:not([data-theme="orange"]) .body-tab.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+html[data-theme]:not([data-theme="orange"]) .home-stats-today { color: var(--accent); }
+html[data-theme]:not([data-theme="orange"]) .settings-hint { color: var(--coral-deep); }
+html[data-theme]:not([data-theme="orange"]) .settings-about p { color: var(--ink); }
+html[data-theme]:not([data-theme="orange"]) .data-stats > div { background: var(--paper-deep); }
+html[data-theme]:not([data-theme="orange"]) .storage-note { background: var(--paper-deep); color: var(--muted); }
+</style>
 </head>
 <body>
   <div class="boot-screen" id="bootScreen" hidden aria-hidden="true">
@@ -1973,7 +2123,7 @@ html.booting, html.booting body { overflow: hidden; }
         </div>
         <div>
           <div class="brand-title">可练</div>
-          <div class="brand-sub">v1.2.2</div>
+          <div class="brand-sub">v2.1.1</div>
         </div>
       </div>
       <nav class="top-nav" id="topNav" aria-label="主导航"></nav>
@@ -1981,8 +2131,8 @@ html.booting, html.booting body { overflow: hidden; }
         <button class="top-action" type="button" data-open-timer aria-label="打开组间休息计时器">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 1.8M9.5 2.8h5M12 2.8V5"/></svg><span>休息计时</span>
         </button>
-        <button class="top-action" type="button" data-open-data-top aria-label="数据与备份">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2.5h16V17"/></svg><span>备份</span>
+        <button class="top-action" type="button" data-nav="settings" aria-label="设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.98 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15 1.7 1.7 0 0 0 3.08 14H3v-4h.08A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 8.98 4.6 1.7 1.7 0 0 0 10 3.08V3h4v.08A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.52 1H21v4h-.08A1.7 1.7 0 0 0 19.4 15z"/></svg><span>设置</span>
         </button>
       </div>
     </div>
@@ -3121,6 +3271,26 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     { id: 'library', label: '动作', short: '动作', icon: 'book' },
     { id: 'records', label: '记录', short: '记录', icon: 'records' }
   ];
+  const THEMES = [
+    { id: 'orange', label: '活力橙', group: '经典', desc: '默认 · 暖橙与奶油', dark: false, swatches: ['#ffd24a', '#ff5a1f', '#2a1912'], themeColor: '#2a1912' },
+    { id: 'obsidian', label: '曜石黑', group: '深色', desc: '炭黑 × 暖橙', dark: true, swatches: ['#ff8a3d', '#181c22', '#f5f1e8'], themeColor: '#0d0f12' },
+    { id: 'navy', label: '藏青', group: '深色', desc: '深海蓝 × 亮蓝', dark: true, swatches: ['#65b8ff', '#10283d', '#edf5ff'], themeColor: '#081725' },
+    { id: 'morandi-blue', label: '雾蓝', group: '莫兰迪', desc: '低饱和灰蓝 · 浅色', dark: false, swatches: ['#6d8fa0', '#eef2f2', '#26363a'], themeColor: '#eef2f2' },
+    { id: 'morandi-bean', label: '豆沙', group: '莫兰迪', desc: '低饱和豆沙 · 浅色', dark: false, swatches: ['#b6757d', '#f5eceb', '#3a2b2d'], themeColor: '#f5eceb' },
+    { id: 'morandi-sage', label: '鼠尾草', group: '莫兰迪', desc: '低饱和灰绿 · 浅色', dark: false, swatches: ['#7c9275', '#eff1e8', '#2b352b'], themeColor: '#eff1e8' },
+    { id: 'influencer-cream', label: '奶油多巴胺', group: '网红', desc: '奶油底 × 玫红与紫', dark: false, swatches: ['#ff4f88', '#fff4ec', '#35243a'], themeColor: '#fff4ec' },
+    { id: 'influencer-neon', label: '极光霓虹', group: '网红', desc: '夜蓝底 × 青与粉', dark: true, swatches: ['#7ef9ff', '#141a31', '#ff5ca8'], themeColor: '#090b18' }
+  ];
+  let currentTheme = 'orange';
+  function themeMeta(id) { return THEMES.find(function (x) { return x.id === id; }) || THEMES[0]; }
+  function applyTheme(id, persist) {
+    const meta = themeMeta(id); currentTheme = meta.id;
+    document.documentElement.dataset.theme = meta.id;
+    document.documentElement.style.colorScheme = meta.dark ? 'dark' : 'light';
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', meta.themeColor);
+    try { localStorage.setItem('keli-theme', meta.id); } catch (e) {}
+    if (persist) { if (!state.settings || typeof state.settings !== 'object') state.settings = {}; state.settings.theme = meta.id; saveState(true); }
+  }
   const GUIDE_TABS = [{ id: 'anatomy', label: '解剖' }, { id: 'load', label: '负荷' }, { id: 'injury', label: '伤病' }, { id: 'diet', label: '饮食' }];
   const ICONS = {
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>',
@@ -3145,6 +3315,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   function clone(v) { return JSON.parse(JSON.stringify(v)); }
   function isoDate(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function todayISO() { return isoDate(new Date()); }
+  function validRecordDate(s) { if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false; const d = parseISO(s); return isoDate(d) === s && s <= todayISO(); }
   function parseISO(s) { const p = String(s || '').split('-').map(Number); return new Date(p[0] || 1970, (p[1] || 1) - 1, p[2] || 1); }
   function addDays(s, n) { const d = parseISO(s); d.setDate(d.getDate() + n); return isoDate(d); }
   function fmtCN(s, fullYear) { const d = parseISO(s); return (fullYear ? d.getFullYear() + '年' : '') + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
@@ -3165,7 +3336,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   }
   const DEFAULT_PROFILE = { sex: '', age: 0, height: 0, weight: 0, activity: 0, goal: '' };
   function freshState() {
-    return { version: 5, plans: [], activePlanId: null, nextByPlan: {}, drafts: {}, done: {}, history: [], checkins: {}, injuries: defaultInjuries(), dietType: '', profile: clone(DEFAULT_PROFILE), customExercises: [], bodyMetrics: [], oneRm: {}, free: null, kbArticle: 'chest', planVersions: [], planArchive: {} };
+    return { version: 6, plans: [], activePlanId: null, nextByPlan: {}, drafts: {}, done: {}, history: [], checkins: {}, injuries: defaultInjuries(), dietType: '', profile: clone(DEFAULT_PROFILE), customExercises: [], bodyMetrics: [], oneRm: {}, free: null, kbArticle: 'chest', planVersions: [], planArchive: {}, settings: { theme: 'orange' } };
   }
   function normalize(raw) {
     const s = freshState();
@@ -3217,11 +3388,13 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const bodyMap = {}; rawBodyMetrics.forEach(x => { bodyMap[x.date] = x; });
     s.bodyMetrics = Object.keys(bodyMap).sort().map(k => bodyMap[k]).slice(-2000);
     s.oneRm = {};
-    if (raw.oneRm && typeof raw.oneRm === 'object') Object.keys(raw.oneRm).forEach(function (id) { const r = raw.oneRm[id] || {}; const w = clamp(num(r.weight, 0), 0, 1000); if (!EX_MAP[id] || !(w > 0)) return; s.oneRm[id] = { weight: Math.round(w * 10) / 10, date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date)) ? String(r.date) : todayISO(), updatedAt: num(r.updatedAt, Date.now()), source: r.source === 'estimated' ? 'estimated' : 'manual', fromWeight: r.fromWeight != null ? num(r.fromWeight, 0) : null, fromReps: r.fromReps != null ? num(r.fromReps, 0) : null }; });
+    if (raw.oneRm && typeof raw.oneRm === 'object') Object.keys(raw.oneRm).forEach(function (id) { const r = raw.oneRm[id] || {}; const w = clamp(num(r.weight, 0), 0, 1000); if (!EX_MAP[id] || !(w > 0)) return; s.oneRm[id] = { weight: Math.round(w * 10) / 10, date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date)) ? String(r.date) : todayISO(), updatedAt: num(r.updatedAt, Date.now()), source: r.source === 'estimated' ? 'estimated' : 'manual', fromWeight: r.fromWeight != null ? num(r.fromWeight, 0) : null, fromReps: r.fromReps != null ? num(r.fromReps, 0) : null, historyId: r.historyId ? String(r.historyId) : null }; });
     s.free = raw.free && typeof raw.free === 'object' ? raw.free : null;
     s.kbArticle = KNOWLEDGE.ARTICLE_MAP[raw.kbArticle] ? raw.kbArticle : 'chest';
     if (s.free) { s.free.exercises = Array.isArray(s.free.exercises) ? s.free.exercises : []; s.free.exercises.forEach(it => { it.sets = Array.isArray(it.sets) ? it.sets : []; }); }
-    s.version = 5;
+    const rawSettings = raw.settings && typeof raw.settings === 'object' ? raw.settings : {};
+    s.settings = { theme: THEMES.some(function (x) { return x.id === rawSettings.theme; }) ? rawSettings.theme : 'orange' };
+    s.version = 6;
     return s;
   }
   function migrateV2(old) {
@@ -3281,7 +3454,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
         tx.oncomplete = function () { resolve(); };
         tx.onerror = function () { reject(tx.error || new Error('IndexedDB write failed')); };
         tx.onabort = function () { reject(tx.error || new Error('IndexedDB write aborted')); };
-        tx.objectStore(DB_STORE).put({ schemaVersion: 5, savedAt: Date.now(), json: json }, DB_RECORD);
+        tx.objectStore(DB_STORE).put({ schemaVersion: 6, savedAt: Date.now(), json: json }, DB_RECORD);
       });
     });
   }
@@ -3368,8 +3541,10 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   let pickerState = null;
   let modalContext = null;
   let ciDraft = null;
+  let ciDate = todayISO();
   let pendingImport = null;
   let pendingCompleteKey = null;
+  let pendingConfirm = null;
   let currentDayKey = null;
   let customImageDraft = '';
   let libraryFilter = { q: '', group: '全部', region: '全部' };
@@ -3630,12 +3805,29 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   }
 
   /* ---------- training hub (R1: free training first, no rule engine yet) ---------- */
+  function renderSettings() {
+    const groups = [['经典', ['orange']], ['深色', ['obsidian', 'navy']], ['莫兰迪', ['morandi-blue', 'morandi-bean', 'morandi-sage']], ['网红', ['influencer-cream', 'influencer-neon']]];
+    const cards = groups.map(function (g) {
+      const list = g[1].map(function (id) {
+        const x = themeMeta(id); const on = currentTheme === id;
+        return '<button class="theme-card' + (on ? ' is-active' : '') + '" type="button" data-set-theme="' + x.id + '" aria-pressed="' + on + '"><span class="theme-preview" style="--p1:' + x.swatches[0] + ';--p2:' + x.swatches[1] + ';--p3:' + x.swatches[2] + '"><i></i><b></b><em></em></span><span class="theme-info"><b>' + x.label + '</b><small>' + x.desc + '</small></span><span class="theme-tick" aria-hidden="true">' + (on ? ICONS.check : '') + '</span></button>';
+      }).join('');
+      return '<div class="theme-group"><div class="theme-group-label">' + g[0] + '</div><div class="theme-grid">' + list + '</div></div>';
+    }).join('');
+    return '<section class="view settings-view" id="view-settings">' +
+      '<div class="page-head settings-head"><button class="back-link" type="button" data-go-back data-fallback="overview">← 返回</button><span class="eyebrow">Settings</span><h1>设置</h1><p>外观、数据与备份</p></div>' +
+      '<section class="settings-card"><div class="settings-card-head"><div><span class="eyebrow">Appearance</span><h2>外观主题</h2></div><span class="settings-hint">选择即应用并保存</span></div>' + cards + '</section>' +
+      '<section class="settings-card" id="settings-data"><div class="settings-card-head"><div><span class="eyebrow">Data</span><h2>数据与备份</h2></div></div><div class="settings-data-panel">' + dataPanelHtml() + '</div></section>' +
+      '<section class="settings-card settings-about"><div class="settings-card-head"><div><span class="eyebrow">About</span><h2>关于</h2></div></div><p>可练 · v2.1.1 原型</p><p>本地优先 · 离线可用 · 数据不上传</p><p class="settings-about-note">主题与设置自动保存；训练、身体、计划、打卡、伤病与 1RM 都在同一份备份里。</p></section>' +
+      '</section>';
+  }
+
   function renderTrain() {
     const tab = planHubTab || 'recommended';
     const tabs = [['recommended', '推荐计划'], ['mine', '我的计划'], ['versions', '版本与归档']];
     let body = '';
     if (tab === 'mine') {
-      body = state.plans.length ? '<div class="own-plan-list">' + state.plans.map(function (p) { return '<article class="train-plan-card"><div><h3>' + esc(p.name) + '</h3><p>' + esc(p.type) + ' · ' + p.days.length + ' 天 · ' + p.days.map(function (d) { return esc(d.name); }).slice(0, 5).join(' / ') + '</p></div><div class="head-actions"><button class="btn btn-line btn-sm" type="button" data-nav="plans">管理</button></div></article>'; }).join('') + '</div>' : '<div class="empty-state"><strong>还没有自己保存的计划</strong></div>';
+      body = state.plans.length ? '<div class="own-plan-list">' + state.plans.map(function (p) { return '<article class="train-plan-card"><div><h3>' + esc(p.name) + '</h3><p>' + esc(p.type) + ' · ' + p.days.length + ' 天 · ' + p.days.map(function (d) { return esc(d.name); }).slice(0, 5).join(' / ') + '</p></div><div class="head-actions"><button class="btn btn-line btn-sm" type="button" data-nav="plans">管理</button><button class="btn text-danger btn-sm" type="button" data-delete-plan-hard="' + esc(p.id) + '">删除</button></div></article>'; }).join('') + '</div>' : '<div class="empty-state"><strong>还没有自己保存的计划</strong></div>';
     } else if (tab === 'versions') {
       body = '<div class="plan-versions-inline">' + planHistoryCore('all') + '</div>';
     } else {
@@ -3692,8 +3884,9 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     }
     if (startRecommendedSession(plan.id, day.id)) { closeModal(); navigate('free'); toast('已载入推荐计划：' + day.name); }
   }
-  function updateOneRmFromSession(f) {
+  function updateOneRmFromSession(f, date, historyId) {
     if (!f || !f.exercises) return [];
+    const recDate = validRecordDate(date) ? date : todayISO();
     if (!state.oneRm || typeof state.oneRm !== 'object') state.oneRm = {};
     const changed = [];
     f.exercises.forEach(function (it) {
@@ -3709,11 +3902,33 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
       if (!best) return;
       const prev = state.oneRm[it.ex] ? num(state.oneRm[it.ex].weight, 0) : 0;
       if (best.est > prev * 1.01) {
-        state.oneRm[it.ex] = { weight: best.est, date: todayISO(), updatedAt: Date.now(), source: 'estimated', fromWeight: best.weight, fromReps: best.reps };
+        state.oneRm[it.ex] = { weight: best.est, date: recDate, updatedAt: Date.now(), source: 'estimated', fromWeight: best.weight, fromReps: best.reps, historyId: historyId || null };
         changed.push(ex.name);
       }
     });
     return changed;
+  }
+  function recomputeAutoPrForExercises(exIds) {
+    if (!exIds || !exIds.length) return;
+    Array.from(new Set(exIds)).forEach(function (exId) {
+      const cur = state.oneRm && state.oneRm[exId];
+      if (!cur || cur.source !== 'estimated') return;
+      let best = null;
+      (state.history || []).forEach(function (h) {
+        (h.exercises || []).forEach(function (ex) {
+          if (ex.ex !== exId) return;
+          (ex.sets || []).forEach(function (s) {
+            if (!s.done) return;
+            const w = num(s.weight, 0), r = num(s.reps, 0);
+            if (!(w > 0) || !(r >= 1) || r > 12) return;
+            const est = Math.round(w * (1 + r / 30) * 10) / 10;
+            if (!best || est > best.est) best = { est: est, weight: w, reps: r, date: h.date, historyId: h.id };
+          });
+        });
+      });
+      if (best) state.oneRm[exId] = { weight: best.est, date: best.date, updatedAt: Date.now(), source: 'estimated', fromWeight: best.weight, fromReps: best.reps, historyId: best.historyId };
+      else delete state.oneRm[exId];
+    });
   }
   function historyDetailHtml(h) {
     const vol = h.volumeKg != null ? num(h.volumeKg, 0) : num(h.mainVolume, 0);
@@ -3730,11 +3945,61 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
         html += '<div class="history-detail-ex"><div class="hx-head"><b>' + esc(nm) + '</b>' + tgt + '<em>' + (exVol ? exVol.toLocaleString('zh-CN') + ' kg' : '—') + '</em></div><div class="hx-sets">' + (sets || '<span class="hx-set">没有组记录</span>') + '</div></div>';
       });
     }
-    html += '<div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>关闭</button></div>';
+    html += '<div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>关闭</button><button class="btn btn-line" type="button" data-history-edit="' + esc(h.id) + '">编辑</button><button class="btn btn-danger" type="button" data-history-delete="' + esc(h.id) + '">删除</button></div>';
     return html;
   }
   function openHistoryDetail(id) { const h = state.history.find(function (x) { return x.id === id; }); if (!h) { toast('找不到这条记录。'); return; } openModal(historyDetailHtml(h), { type: 'history-detail' }); }
 
+  function openHistoryEditModal(id) {
+    const h = state.history.find(function (x) { return x.id === id; }); if (!h) { toast('找不到这条记录。'); return; }
+    let detail = '';
+    if (h.exercises && h.exercises.length) {
+      detail = h.exercises.map(function (ex, ei) {
+        const nm = ex.name || (EX_MAP[ex.ex] && EX_MAP[ex.ex].name) || ex.ex;
+        const rows = (ex.sets || []).map(function (s, si) {
+          return '<div class="he-set-row"><span class="he-no">' + (si + 1) + '</span><input id="heW-' + ei + '-' + si + '" type="number" min="0" step="0.5" inputmode="decimal" value="' + esc(s.weight == null ? '' : s.weight) + '" placeholder="重量 kg"><span class="times">×</span><input id="heR-' + ei + '-' + si + '" type="number" min="0" step="1" inputmode="numeric" value="' + esc(s.reps == null ? '' : s.reps) + '" placeholder="次数"><label class="he-done"><input id="heD-' + ei + '-' + si + '" type="checkbox"' + (s.done ? ' checked' : '') + '> 完成</label></div>';
+        }).join('');
+        return '<div class="he-ex"><b>' + esc(nm) + '</b>' + (rows || '<span class="he-empty">没有组记录</span>') + '</div>';
+      }).join('');
+    } else {
+      detail = '<div class="he-ex"><b>主项记录</b><div class="he-main-row"><label>重量<input id="heMainWeight" type="number" min="0" step="0.5" value="' + (h.mainWeight == null ? '' : esc(h.mainWeight)) + '"></label><label>次数<input id="heMainReps" type="number" min="0" step="1" value="' + (h.mainReps == null ? '' : esc(h.mainReps)) + '"></label><label>组数<input id="heMainSets" type="number" min="0" step="1" value="' + (h.mainSets == null ? '' : esc(h.mainSets)) + '"></label></div></div>';
+    }
+    openModal('<div class="modal-head"><div><span class="eyebrow">Edit training</span><h2>编辑训练记录</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">修改这条历史记录；不会调整计划轮换。统计会按修改后的数据重新计算。</p><div class="he-grid"><label class="field"><span>日期</span><input id="heDate" type="date" max="' + todayISO() + '" value="' + esc(h.date || todayISO()) + '"></label><label class="field"><span>训练时长 <em>分钟</em></span><input id="heDuration" type="number" min="0" max="600" inputmode="numeric" value="' + num(h.durationMin, 0) + '"></label><label class="field"><span>整次 RPE <em>1–10</em></span><input id="heRpe" type="number" min="1" max="10" step="1" inputmode="numeric" value="' + clamp(num(h.sessionRpe, 7), 1, 10) + '"></label><label class="field"><span>右肩痛感 <em>0–10</em></span><input id="heShoulder" type="number" min="0" max="10" step="1" inputmode="numeric" value="' + clamp(num(h.shoulderPain, 0), 0, 10) + '"></label><label class="field"><span>右腕痛感 <em>0–10</em></span><input id="heWrist" type="number" min="0" max="10" step="1" inputmode="numeric" value="' + clamp(num(h.wristPain, 0), 0, 10) + '"></label></div><label class="field"><span>备注</span><textarea id="heNotes" rows="2">' + esc(h.notes || '') + '</textarea></label><div class="he-detail"><div class="he-detail-title">逐组明细 <em>修改重量、次数与是否完成</em></div>' + detail + '</div><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-coral" type="button" data-save-history-edit="' + esc(h.id) + '">保存修改</button></div>', { type: 'history-edit', id: h.id });
+  }
+  function saveHistoryEdit(id) {
+    const h = state.history.find(function (x) { return x.id === id; }); if (!h) return;
+    const dateEl = document.getElementById('heDate'); const date = dateEl ? dateEl.value : todayISO();
+    if (!validRecordDate(date)) { toast('请选择今天或更早的训练日期'); return; }
+    const dur = Math.round(num((document.getElementById('heDuration') || {}).value, 0));
+    if (!(dur >= 5 && dur <= 600)) { toast('训练时长请填 5–600 分钟'); return; }
+    const rpe = clamp(Math.round(num((document.getElementById('heRpe') || {}).value, 7)), 1, 10);
+    const sh = clamp(Math.round(num((document.getElementById('heShoulder') || {}).value, 0)), 0, 10);
+    const wr = clamp(Math.round(num((document.getElementById('heWrist') || {}).value, 0)), 0, 10);
+    const notes = String((document.getElementById('heNotes') || {}).value || '').trim();
+    const exIds = [];
+    if (h.exercises && h.exercises.length) {
+      h.exercises.forEach(function (ex, ei) {
+        exIds.push(ex.ex);
+        (ex.sets || []).forEach(function (s, si) {
+          const wEl = document.getElementById('heW-' + ei + '-' + si), rEl = document.getElementById('heR-' + ei + '-' + si), dEl = document.getElementById('heD-' + ei + '-' + si);
+          if (wEl) s.weight = wEl.value === '' ? '' : num(wEl.value, 0);
+          if (rEl) s.reps = rEl.value === '' ? '' : num(rEl.value, 0);
+          if (dEl) s.done = !!dEl.checked;
+        });
+      });
+      let total = 0, done = 0;
+      h.exercises.forEach(function (ex) { (ex.sets || []).forEach(function (s) { if (!s.done) return; done++; const w = num(s.weight, 0), r = num(s.reps, 0); if (w > 0 && r > 0) total += w * r; }); });
+      h.volumeKg = Math.round(total); h.workingSets = done; h.mainVolume = h.volumeKg; h.main = h.volumeKg ? '总容量 ' + h.volumeKg + ' kg' : ''; h.hasDetailedSets = true;
+    } else {
+      const w = num((document.getElementById('heMainWeight') || {}).value, 0), r = num((document.getElementById('heMainReps') || {}).value, 0), sets = num((document.getElementById('heMainSets') || {}).value, 0);
+      h.mainWeight = w || null; h.mainReps = r || null; h.mainSets = sets || null; h.mainVolume = (w > 0 && r > 0 && sets > 0) ? w * r * sets : null; h.main = h.mainVolume ? w + ' kg × ' + r + ' × ' + sets + ' 组' : '';
+    }
+    h.date = date; h.durationMin = dur; h.sessionRpe = rpe; h.sRpe = Math.round(dur * rpe); h.shoulderPain = sh; h.wristPain = wr; h.pain = Math.max(sh, wr); h.notes = notes;
+    const tc = state.checkins[date]; h.readiness = tc ? computeReadiness(tc).level : null;
+    state.history.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    if (exIds.length) recomputeAutoPrForExercises(exIds);
+    saveState(true); closeModal(); toast('训练记录已更新', 2600); renderActive();
+  }
   function v12GuideInfoForEx(ex) {
     const all = window.__KELI_GUIDE_INFO__ || {};
     return all[ex.id] || { primary: [], secondary: [], primaryRegions: [], secondaryRegions: [], search: '' };
@@ -3771,7 +4036,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   }
   function updateNav() {
     const map = { plans: 'train', 'plan-editor': 'train', day: 'train', free: 'train', train: 'train', library: 'library', anatomy: 'library', load: 'records', body: 'records', diet: 'records', injury: 'records', overview: 'overview' };
-    const tab = map[route.name] || 'overview';
+    const tab = map[route.name] || null;
     document.querySelectorAll('[data-tab]').forEach(el => { const on = el.dataset.tab === tab; el.classList.toggle('active', on); if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
   }
   function parseHash() {
@@ -3785,22 +4050,92 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     else if (p[0] === 'injury') raw = 'records/injury';
     else if (p[0] === 'guide') raw = 'actions/guide';
     else if (p[0] === 'anatomy') raw = 'actions/guide/' + (p[1] || state.kbArticle || 'chest');
-    if (raw !== original && window.history && history.replaceState) { try { history.replaceState(null, '', '#' + raw); } catch (e) {} }
+    if (raw !== original && window.history && history.replaceState) { try { history.replaceState(history.state || null, '', '#' + raw); } catch (e) {} }
     p = raw.split('/');
     if (p[0] === 'day' && p[1] && p[2]) route = { name: 'day', planId: p[1], dayId: p[2] };
     else if (p[0] === 'plan-editor' && p[1]) route = { name: 'plan-editor', planId: p[1] };
     else if (p[0] === 'free') route = { name: 'free' };
-    else if (p[0] === 'records') { const sub = ['training', 'body', 'diet', 'injury'].includes(p[1]) ? p[1] : 'training'; route = { name: sub === 'training' ? 'load' : sub }; if (p[1] !== sub && history.replaceState) { try { history.replaceState(null, '', '#records/' + sub); } catch (e) {} } }
+    else if (p[0] === 'records') { const sub = ['training', 'body', 'diet', 'injury'].includes(p[1]) ? p[1] : 'training'; route = { name: sub === 'training' ? 'load' : sub }; if (p[1] !== sub && history.replaceState) { try { history.replaceState(history.state || null, '', '#records/' + sub); } catch (e) {} } }
     else if (p[0] === 'actions') { if (p[1] === 'guide') { const id = p[2] && KNOWLEDGE.ARTICLE_MAP[p[2]] ? p[2] : (state.kbArticle || 'chest'); route = { name: 'anatomy', articleId: id }; state.kbArticle = id; saveState(); } else route = { name: 'library' }; }
     else if (p[0] === 'train') route = { name: p[1] === 'plans' ? 'plans' : 'train' };
     else if (p[0] === 'overview') route = { name: 'overview' };
     else if (p[0] === 'library') route = { name: 'library' };
+    else if (p[0] === 'settings') route = { name: 'settings' };
     else route = { name: 'overview' };
   }
+  let navDepth = 0;
+  let lastRootBackAt = 0;
+  function parentHashForRoute(r) {
+    if (!r) return null;
+    if (r.name === 'plan-editor' || r.name === 'day' || r.name === 'plans') return 'train';
+    if (r.name === 'free') return state.free && state.free.source && state.free.source.kind === 'recommended' ? 'train' : 'overview';
+    if (r.name === 'anatomy') return 'library';
+    if (r.name === 'body' || r.name === 'diet' || r.name === 'injury') return 'records/training';
+    if (r.name === 'settings') return 'overview';
+    return null;
+  }
+  function initNavHistory() {
+    const raw = (location.hash || '').replace(/^#\/?/, '') || 'overview';
+    if (history.state && history.state.keli) { navDepth = typeof history.state.depth === 'number' ? history.state.depth : 0; return; }
+    const parent = parentHashForRoute(route);
+    if (parent) {
+      history.replaceState({ keli: true, depth: 0, scrollY: 0 }, '', '#' + parent);
+      history.pushState({ keli: true, depth: 1, scrollY: 0 }, '', '#' + raw);
+      navDepth = 1;
+    } else {
+      history.replaceState({ keli: true, depth: 0, scrollY: 0 }, '', '#' + raw);
+      navDepth = 0;
+    }
+  }
+  function goBack(fallback) {
+    if (document.getElementById('modalBackdrop').classList.contains('open')) { closeModal(); return; }
+    if (document.getElementById('timerBackdrop').classList.contains('open')) { document.getElementById('timerBackdrop').classList.remove('open'); return; }
+    if (navDepth > 0) { history.back(); return; }
+    const target = fallback || parentHashForRoute(route);
+    if (target) { navigate(target, { replace: true }); return; }
+    handleRootBack();
+  }
+  function handleRootBack() {
+    const now = Date.now();
+    if (now - lastRootBackAt < 2000) {
+      lastRootBackAt = 0;
+      if (window.KeliNative && typeof window.KeliNative.exitApp === 'function') window.KeliNative.exitApp();
+      else toast('原型预览：已触发退出请求', 1800);
+      return true;
+    }
+    lastRootBackAt = now; toast('再按一次返回桌面', 1800); return true;
+  }
+  function handleHardwareBack() {
+    if (document.getElementById('modalBackdrop').classList.contains('open')) { closeModal(); return true; }
+    if (document.getElementById('timerBackdrop').classList.contains('open')) { document.getElementById('timerBackdrop').classList.remove('open'); return true; }
+    if (navDepth > 0) { history.back(); return true; }
+    const target = parentHashForRoute(route);
+    if (target) { navigate(target, { replace: true }); return true; }
+    return handleRootBack();
+  }
+  window.__keliHandleBack = handleHardwareBack;
+  window.__KELI_BACK_HANDLER__ = handleHardwareBack;
   function navigate(hash, opts) {
+    opts = opts || {};
     if (hash === 'train') planHubTab = 'recommended';
-    if (location.hash === '#' + hash) { parseHash(); if (route.name === 'plan-editor' && route.planId === 'new') editorDraft = null; renderActive(); if (!opts || opts.scroll !== false) window.scrollTo(0, 0); }
-    else location.hash = hash;
+    const cur = (location.hash || '').replace(/^#\/?/, '') || 'overview';
+    if (cur === hash) {
+      parseHash(); if (route.name === 'plan-editor' && route.planId === 'new') editorDraft = null; renderActive();
+      if (opts.scroll !== false) window.scrollTo(0, 0);
+      return;
+    }
+    if (opts.replace) {
+      history.replaceState({ keli: true, depth: navDepth, scrollY: 0 }, '', '#' + hash);
+    } else {
+      const st = history.state && typeof history.state === 'object' ? history.state : {};
+      st.keli = true; st.scrollY = window.scrollY;
+      if (typeof st.depth !== 'number') st.depth = navDepth;
+      history.replaceState(st, '', location.hash || '#' + cur);
+      navDepth = (typeof st.depth === 'number' ? st.depth : navDepth) + 1;
+      history.pushState({ keli: true, depth: navDepth, scrollY: 0 }, '', '#' + hash);
+    }
+    parseHash(); renderActive();
+    if (opts.scroll !== false) window.scrollTo(0, 0);
   }
   function renderActive() {
     let html = '';
@@ -3816,9 +4151,11 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     else if (route.name === 'injury') html = renderInjury();
     else if (route.name === 'diet') html = renderDietV2();
     else if (route.name === 'body') html = renderBody();
+    else if (route.name === 'settings') html = renderSettings();
     else html = renderOverview();
     document.getElementById('appMain').innerHTML = html;
     updateNav(); updateTimerUI(); updateElapsedLabels();
+    if (route.name === 'settings') { refreshStorageNote(); refreshBackupMeta(); }
     if (route.name === 'library' && route.exId && EX_MAP[route.exId]) setTimeout(() => openItemModal(route.exId), 30);
   }
 
@@ -4049,7 +4386,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const stats = pts.length ? '<div class="body-chart-stats">' + bodyStatHtml('区间最低', Math.min(...pts.map(p => p.value)), metric.unit) + bodyStatHtml('区间最高', Math.max(...pts.map(p => p.value)), metric.unit) + bodyStatHtml('区间平均', pts.reduce((a, p) => a + p.value, 0) / pts.length, metric.unit) + '</div>' : '';
     const rangeBtns = BODY_RANGES.map(r => '<button type="button" class="body-range-btn' + (bodyRange === r[0] ? ' active' : '') + '" data-body-range="' + r[0] + '">' + r[1] + '</button>').join('');
     return '<section class="view" id="view-body">' + renderRecordsNav('body') +
-      '<div class="page-head split body-head"><div><span class="eyebrow">Body records</span><h1>身体记录</h1><p>体重、围度与趋势指标</p></div><div class="head-actions"><button class="btn btn-line btn-sm" type="button" data-nav="overview">返回总览</button><button class="btn btn-coral btn-sm" type="button" data-add-body>' + ICONS.plus + ' 记录今天</button></div></div>' +
+      '<div class="page-head split body-head"><div><span class="eyebrow">Body records</span><h1>身体记录</h1><p>体重、围度与趋势指标</p></div><div class="head-actions"><button class="btn btn-line btn-sm" type="button" data-go-back data-fallback="overview">返回</button><button class="btn btn-coral btn-sm" type="button" data-add-body>' + ICONS.plus + ' 记录今天</button></div></div>' +
       '<div class="body-summary">' + summary + '</div>' + insights +
       '<div class="body-layout">' +
         '<div class="body-card body-chart-card"><div class="body-card-head"><div><span class="body-card-kicker">' + metric.label + '趋势</span><div class="body-chart-meta"><b>' + (latestMetric ? fmtBodyNumber(latestMetric.value) : '—') + '</b><small>' + metric.unit + '</small>' + (latestMetric ? '' : '<span class="body-chart-hint">还没有记录</span>') + '</div></div><span class="body-card-sub">' + bodyValues(metric.key).length + ' 次记录</span></div>' +
@@ -4067,17 +4404,18 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const existing = id ? (state.bodyMetrics || []).find(x => x.id === id) : null;
     const b = existing || { date: todayISO(), weight: null, waist: null, hip: null, chest: null, arm: null, thigh: null, note: '' };
     const fields = BODY_FIELDS.map(m => '<label class="field"><span>' + m.label + ' <em>' + m.unit + '</em></span><input id="bm_' + m.key + '" type="number" inputmode="decimal" min="' + m.min + '" max="' + m.max + '" step="' + m.step + '" value="' + (b[m.key] == null ? '' : esc(b[m.key])) + '" placeholder="选填"></label>').join('');
-    openModal('<div class="modal-head"><div><span class="eyebrow">Body record</span><h2>' + (existing ? '编辑身体记录' : '记录身体数据') + '</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">体重和围度至少填一项 体重会同步到饮食计算的资料</p><div class="body-form"><label class="field"><span>日期</span><input id="bm_date" type="date" value="' + esc(b.date) + '"></label>' + fields + '<label class="field wide"><span>备注 <em>选填</em></span><input id="bm_note" type="text" maxlength="80" value="' + esc(b.note || '') + '" placeholder="例如 空腹 / 训练后"></label></div><div class="modal-actions">' + (existing ? '<button class="btn text-danger" type="button" data-delete-body="' + esc(existing.id) + '">删除</button>' : '') + '<button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-coral" type="button" data-save-body="' + (existing ? esc(existing.id) : '') + '">' + (existing ? '保存修改' : '保存记录') + '</button></div>', { type: 'body', id: existing ? existing.id : null });
+    openModal('<div class="modal-head"><div><span class="eyebrow">Body record</span><h2>' + (existing ? '编辑身体记录' : '记录身体数据') + '</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">体重和围度至少填一项 体重会同步到饮食计算的资料</p><div class="body-form"><label class="field"><span>日期 <em>可补记过去</em></span><input id="bm_date" type="date" max="' + todayISO() + '" value="' + esc(b.date) + '"></label>' + fields + '<label class="field wide"><span>备注 <em>选填</em></span><input id="bm_note" type="text" maxlength="80" value="' + esc(b.note || '') + '" placeholder="例如 空腹 / 训练后"></label></div><div class="modal-actions">' + (existing ? '<button class="btn text-danger" type="button" data-delete-body="' + esc(existing.id) + '">删除</button>' : '') + '<button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-coral" type="button" data-save-body="' + (existing ? esc(existing.id) : '') + '">' + (existing ? '保存修改' : '保存记录') + '</button></div>', { type: 'body', id: existing ? existing.id : null });
   }
 
   function saveBodyRecord(id) {
     const dateEl = document.getElementById('bm_date');
     const date = dateEl ? String(dateEl.value || '').slice(0, 10) : todayISO();
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast('请选择日期'); return; }
+    if (!validRecordDate(date)) { toast('请选择今天或更早的日期'); return; }
     const vals = {};
     BODY_FIELDS.forEach(m => { const el = document.getElementById('bm_' + m.key); vals[m.key] = cleanBodyValue(el ? el.value : '', m.min, m.max); });
     if (!BODY_FIELDS.some(m => vals[m.key] != null)) { toast('至少填写一项身体数据'); return; }
     let target = id ? (state.bodyMetrics || []).find(x => x.id === id) : null;
+    if (id) { const conflict = (state.bodyMetrics || []).find(x => x.id !== id && x.date === date); if (conflict) { toast('该日期已有身体记录，请直接编辑那一天或选择其他日期'); return; } }
     let isNew = !target;
     if (!target) target = (state.bodyMetrics || []).find(x => x.date === date) || null;
     if (!target) { target = { id: 'bm-' + Date.now(), date: date }; state.bodyMetrics.push(target); isNew = true; }
@@ -4086,7 +4424,8 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const noteEl = document.getElementById('bm_note');
     target.note = noteEl ? String(noteEl.value || '').trim().slice(0, 200) : '';
     state.bodyMetrics.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-    if (vals.weight != null) state.profile.weight = vals.weight;
+    const latestWeight = latestBodyValue('weight');
+    if (vals.weight != null && latestWeight && latestWeight.date === date) state.profile.weight = vals.weight;
     saveState(true); closeModal(); toast(isNew ? '已记录身体数据' : '已更新身体数据');
     if (route.name === 'body') renderActive();
   }
@@ -4183,7 +4522,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     if (!editorDraft) { editorDraft = newPlanDraft(); }
     const draft = editorDraft, isExisting = state.plans.some(p => p.id === draft.id);
     const dayHtml = draft.days.map((d, di) => '<section class="editor-day"><div class="editor-day-head"><span class="pdc-no">' + String(di + 1).padStart(2, '0') + '</span><div class="editor-day-fields"><input type="text" data-day-name="' + di + '" value="' + esc(d.name) + '" placeholder="训练日名称" aria-label="训练日名称"><input type="text" data-day-sub="' + di + '" value="' + esc(d.subtitle || '') + '" placeholder="重点（如 胸 / 背 / 心肺）" aria-label="训练重点"></div><label class="switch-label"><input type="checkbox" data-day-optional="' + di + '"' + (d.optional ? ' checked' : '') + '><span>专项·不轮换</span></label><button class="icon-btn" type="button" data-remove-day="' + di + '" aria-label="删除这个训练日">' + ICONS.trash + '</button></div><div class="editor-ex-list">' + (d.exercises.length ? d.exercises.map((it, ii) => editorExRow(it, di, ii)).join('') : '<div class="editor-empty">还没有动作。点下面的按钮从动作库挑。</div>') + '</div><div class="editor-day-foot"><button class="btn btn-line btn-sm" type="button" data-open-picker="' + di + '">' + ICONS.plus + ' 添加动作</button><span>' + dayStats(d) + '</span></div></section>').join('');
-    return '<section class="view" id="view-plan-editor"><div class="editor-top"><button class="back-link" type="button" data-nav="plans">← 返回计划</button><span class="eyebrow">' + (isExisting ? 'Edit plan' : 'New plan') + '</span><h1>' + (isExisting ? '编辑计划' : '新建计划') + '</h1></div><div class="editor-basic"><label class="field"><span>计划名称</span><input id="planName" type="text" maxlength="30" value="' + esc(draft.name) + '" placeholder="例如：增肌三分化"></label><div class="editor-basic-row"><label class="field"><span>计划类型 <em>会匹配饮食建议</em></span><select id="planType">' + Object.keys(DIETS).map(k => '<option value="' + k + '"' + (draft.type === k ? ' selected' : '') + '>' + DIETS[k].label + '</option>').join('') + '</select></label><label class="field"><span>一句话说明</span><input id="planDesc" type="text" maxlength="60" value="' + esc(draft.description) + '" placeholder="例如：每周三练，偏力量"></label></div></div><div class="editor-section-head"><h2>训练日</h2><span>' + draft.days.length + ' 天 · 用上下按钮调整动作顺序</span></div>' + dayHtml + '<button class="btn btn-line editor-add-day" type="button" data-add-day>' + ICONS.plus + ' 加一个训练日</button><div class="editor-save-bar"><button class="btn btn-line" type="button" data-nav="plans">取消</button>' + (isExisting && draft.id !== DEFAULT_PLAN_ID ? '<button class="btn btn-outline" type="button" data-delete-plan="' + draft.id + '">删除计划</button>' : '') + '<button class="btn btn-coral" type="button" data-save-plan>' + ICONS.check + ' 保存并设为当前计划</button></div></section>';
+    return '<section class="view" id="view-plan-editor"><div class="editor-top"><button class="back-link" type="button" data-go-back data-fallback="train">← 返回计划</button><span class="eyebrow">' + (isExisting ? 'Edit plan' : 'New plan') + '</span><h1>' + (isExisting ? '编辑计划' : '新建计划') + '</h1></div><div class="editor-basic"><label class="field"><span>计划名称</span><input id="planName" type="text" maxlength="30" value="' + esc(draft.name) + '" placeholder="例如：增肌三分化"></label><div class="editor-basic-row"><label class="field"><span>计划类型 <em>会匹配饮食建议</em></span><select id="planType">' + Object.keys(DIETS).map(k => '<option value="' + k + '"' + (draft.type === k ? ' selected' : '') + '>' + DIETS[k].label + '</option>').join('') + '</select></label><label class="field"><span>一句话说明</span><input id="planDesc" type="text" maxlength="60" value="' + esc(draft.description) + '" placeholder="例如：每周三练，偏力量"></label></div></div><div class="editor-section-head"><h2>训练日</h2><span>' + draft.days.length + ' 天 · 用上下按钮调整动作顺序</span></div>' + dayHtml + '<button class="btn btn-line editor-add-day" type="button" data-add-day>' + ICONS.plus + ' 加一个训练日</button><div class="editor-save-bar"><button class="btn btn-line" type="button" data-nav="plans">取消</button>' + (isExisting && draft.id !== DEFAULT_PLAN_ID ? '<button class="btn btn-outline" type="button" data-delete-plan="' + draft.id + '">删除计划</button>' : '') + '<button class="btn btn-coral" type="button" data-save-plan>' + ICONS.check + ' 保存并设为当前计划</button></div></section>';
   }
   function applyEditorBasic() {
     if (!editorDraft) return;
@@ -4292,7 +4631,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const anat = KNOWLEDGE.ANATOMY_MAP[exId] || [defaultRef, '按动作轨迹判断', ex.muscle || '全身', ex.custom ? '自定义动作；按实际关节活动判断。' : '查看对应部位解剖与关节活动。'];
     const anatCard = '<div class="anatomy-card"><div class="anatomy-card-top"><span>ANATOMY</span><b>' + esc(KNOWLEDGE.ARTICLE_MAP[anat[0]] ? KNOWLEDGE.ARTICLE_MAP[anat[0]].title : '') + '</b></div><dl><div><dt>关节活动</dt><dd>' + esc(anat[1]) + '</dd></div><div><dt>主要发力</dt><dd>' + esc(anat[2]) + '</dd></div></dl><p>' + esc(anat[3]) + '</p><button class="btn btn-line btn-sm" type="button" data-open-anatomy="' + anat[0] + '">解剖原理与图解 ' + ICONS.arrow + '</button></div>';
     const prRec = state.oneRm && state.oneRm[exId] ? state.oneRm[exId] : null;
-    const prCard = '<div class="pr-card"><div class="pr-head"><span class="eyebrow">My 1RM / PR</span><span class="pr-kind">' + (prRec ? (prRec.source === 'estimated' ? '估算 1RM' : '手动 1RM') : '未设置') + '</span></div>' + (prRec ? '<div class="pr-main"><b>' + num(prRec.weight, 0) + '<small>kg</small></b><span>1RM 记录 · ' + esc(prRec.date || '') + '</span>' + (prRec.source === 'estimated' && prRec.fromWeight ? '<small>来自 ' + prRec.fromWeight + ' kg × ' + prRec.fromReps + ' 次（Epley 估算）</small>' : '') + '</div>' : '<p class="pr-empty">还没有这个动作的 1RM / PR。它指标准动作只能完成 1 次的最大重量；填入后推荐计划会换算起始重量。</p>') + '<div class="pr-form"><label for="rmWeight">我的 1RM / PR（kg）</label><input id="rmWeight" type="number" min="0" max="1000" step="0.5" inputmode="decimal" value="' + (prRec ? num(prRec.weight, 0) : '') + '" placeholder="示例：80"><button class="btn btn-line btn-sm" type="button" data-save-one-rm="' + esc(exId) + '">保存 1RM</button></div><button class="text-link" type="button" data-open-anatomy="intensity">%1RM 与 PR 是什么 ' + ICONS.arrow + '</button></div>';
+    const prCard = '<div class="pr-card"><div class="pr-head"><span class="eyebrow">My 1RM / PR</span><span class="pr-kind">' + (prRec ? (prRec.source === 'estimated' ? '估算 1RM' : '手动 1RM') : '未设置') + '</span></div>' + (prRec ? '<div class="pr-main"><b>' + num(prRec.weight, 0) + '<small>kg</small></b><span>1RM 记录 · ' + esc(prRec.date || '') + '</span>' + (prRec.source === 'estimated' && prRec.fromWeight ? '<small>来自 ' + prRec.fromWeight + ' kg × ' + prRec.fromReps + ' 次（Epley 估算）</small>' : '') + '</div>' : '<p class="pr-empty">还没有这个动作的 1RM / PR。它指标准动作只能完成 1 次的最大重量；填入后推荐计划会换算起始重量。</p>') + '<div class="pr-form"><label for="rmWeight">我的 1RM / PR（kg）</label><input id="rmWeight" type="number" min="0" max="1000" step="0.5" inputmode="decimal" value="' + (prRec ? num(prRec.weight, 0) : '') + '" placeholder="示例：80"><button class="btn btn-line btn-sm" type="button" data-save-one-rm="' + esc(exId) + '">保存 1RM</button></div><div class="pr-form pr-date-form"><label for="rmDate">记录日期 <em>可补记</em></label><input id="rmDate" type="date" max="' + todayISO() + '" value="' + esc(prRec && prRec.date ? prRec.date : todayISO()) + '"></div>' + (prRec ? '<button class="btn text-danger btn-sm" type="button" data-clear-one-rm="' + esc(exId) + '">清除 1RM</button>' : '') + '<button class="text-link" type="button" data-open-anatomy="intensity">%1RM 与 PR 是什么 ' + ICONS.arrow + '</button></div>';
     const tick = tickKey ? '<button class="btn modal-tick ' + (done ? 'done' : '') + '" type="button" data-tick data-key="' + tickKey + '" data-item-id="' + itemId + '" data-item-tick="' + itemId + '">' + ICONS.check + '<span>' + (done ? '已完成' : '标记本项完成') + '</span></button>' : '';
     const customActions = ex.custom ? '<div class="custom-actions"><button class="btn btn-line btn-sm" type="button" data-edit-custom="' + ex.id + '">编辑动作</button><button class="btn text-danger btn-sm" type="button" data-delete-custom="' + ex.id + '">删除</button></div>' : '';
     openModal('<div class="item-modal"><div class="detail-photo"><img src="' + img(exId) + '" alt="' + esc(ex.name) + '"></div>' + imgNote + '<div class="item-copy"><div class="modal-head"><div><span class="eyebrow">' + ex.group + ' · ' + ex.equip + '</span><h2>' + esc(ex.name) + '</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><div class="detail-dose">主练：' + esc(v12PrimaryLabels(ex)) + '</div><div class="detail-block"><h3>训练要点</h3><ul class="points">' + ex.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul></div>' + anatCard + v12GuideIndexHtml(ex) + prCard + cautions + tick + customActions + '</div></div>', { type: 'item', exId, tickKey: tickKey || null, itemId: itemId || null });
@@ -4368,15 +4707,16 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const first = day.exercises[0], firstEx = EX_MAP[first.ex], uid0 = key + '::0', firstDone = isDone(key, uid0);
     const restCards = day.exercises.slice(1).map((it, i) => dayExerciseCard(it, i + 1, key, i + 1)).join('');
     const tabs = plan.days.map((d, i) => '<button class="day-tab' + (d.id === day.id ? ' active' : '') + '" type="button" data-open-day="' + plan.id + '|' + d.id + '"><span>' + String(i + 1).padStart(2, '0') + '</span>' + esc(d.name) + (d.optional ? '<small>专项</small>' : '') + '</button>').join('');
-    const tc = todayCheckin(), r = tc ? computeReadiness(tc) : null;
-    const snap = tc ? '<button class="snap-status ' + r.level + '" type="button" data-checkin><i class="signal"></i><span><b>' + r.shortLabel + '</b><small>今日已打卡 · 点击编辑</small></span></button>' : '<button class="snap-status neutral" type="button" data-checkin><i class="signal"></i><span><b>今日还没打卡</b><small>先花 30 秒看状态</small></span></button>';
+    const recDate = validRecordDate(draft.date) ? draft.date : todayISO(), tc = state.checkins[recDate] ? Object.assign({ date: recDate }, state.checkins[recDate]) : null, r = tc ? computeReadiness(tc) : null;
+    const snap = tc ? '<button class="snap-status ' + r.level + '" type="button" data-checkin data-checkin-date="' + recDate + '"><i class="signal"></i><span><b>' + r.shortLabel + '</b><small>' + (recDate === todayISO() ? '今日' : fmtCN(recDate)) + '已打卡 · 点击编辑</small></span></button>' : '<button class="snap-status neutral" type="button" data-checkin data-checkin-date="' + recDate + '"><i class="signal"></i><span><b>' + (recDate === todayISO() ? '今日还没打卡' : fmtCN(recDate) + ' 还没打卡') + '</b><small>先花 30 秒看状态</small></span></button>';
     const started = !!draft.startedAt, elapsed = started ? Math.max(0, Date.now() - new Date(draft.startedAt).getTime()) : 0;
     const dur = clamp(num(draft.durationMin, 45), 0, 600), rpe = clamp(num(draft.sessionRpe, 7), 1, 10), vol = mainVolume(draft);
-    return '<section class="view" id="view-day" data-view="' + key + '"><div class="day-top"><div class="day-title-wrap"><button class="back-link" type="button" data-nav="' + (plan.recommended ? 'train' : 'plans') + '">← ' + (plan.recommended ? '推荐计划' : esc(plan.name)) + '</button><div class="day-title-row"><span class="day-no">' + String(plan.days.indexOf(day) + 1).padStart(2, '0') + '</span><div><div class="eyebrow">' + esc(plan.type) + ' · ' + esc(day.subtitle || '训练日') + '</div><h1>' + esc(day.name) + (day.optional ? '<small>专项 · 不占轮换</small>' : '') + '</h1></div></div></div><div class="day-ring-box"><div class="ring" id="dayRing" style="--p:' + pct + '"><span><b id="dayDoneNum">' + done + '</b>/' + total + '<small>已完成</small></span></div></div></div>' +
+    return '<section class="view" id="view-day" data-view="' + key + '"><div class="day-top"><div class="day-title-wrap"><button class="back-link" type="button" data-go-back data-fallback="train">← ' + (plan.recommended ? '推荐计划' : esc(plan.name)) + '</button><div class="day-title-row"><span class="day-no">' + String(plan.days.indexOf(day) + 1).padStart(2, '0') + '</span><div><div class="eyebrow">' + esc(plan.type) + ' · ' + esc(day.subtitle || '训练日') + '</div><h1>' + esc(day.name) + (day.optional ? '<small>专项 · 不占轮换</small>' : '') + '</h1></div></div></div><div class="day-ring-box"><div class="ring" id="dayRing" style="--p:' + pct + '"><span><b id="dayDoneNum">' + done + '</b>/' + total + '<small>已完成</small></span></div></div></div>' +
       '<div class="day-tabs">' + tabs + '</div><div class="day-layout"><div class="day-main">' +
       '<article class="day-hero ' + (firstDone ? 'done' : '') + '" data-open-ex="' + first.ex + '" data-key="' + key + '" data-item-id="' + uid0 + '" data-item-box="' + uid0 + '" tabindex="0" role="button"><div class="day-hero-photo"><img src="' + img(first.ex) + '" alt="' + esc(firstEx.name) + '"><span class="photo-hint">' + ICONS.plus + ' 看动作要点</span><span class="hero-tag">主项' + (first.role && first.role !== '主项' ? ' · ' + first.role : '') + '</span></div><div class="day-hero-copy"><div class="meta-row"><span class="tag">' + firstEx.group + ' · ' + firstEx.equip + '</span><span class="time-note">主练 ' + firstEx.muscle + '</span></div><h2>' + esc(firstEx.name) + '</h2><div class="scheme-line"><b>' + dose(first) + '</b><span>休息 ' + first.rest + ' 秒' + (first.role === '收尾' ? ' · 收尾' : '') + '</span></div><div class="chip-row">' + firstEx.points.map(p => '<span class="chip">' + esc(p) + '</span>').join('') + '</div>' + (firstEx.cautions.length ? '<p class="cue"><b>肩腕注意：</b>' + firstEx.cautions.join('、') + '不适就降重量或换动作。</p>' : '') + '<button class="hero-tick ' + (firstDone ? 'done' : '') + '" type="button" data-tick data-key="' + key + '" data-item-id="' + uid0 + '" data-item-tick="' + uid0 + '" aria-pressed="' + firstDone + '">' + ICONS.check + '<span>' + (firstDone ? '已完成' : '标记本项完成') + '</span></button></div></article>' +
       (restCards ? '<div class="section-head compact"><div><span class="eyebrow">' + (total - 1) + ' exercises</span><h2>其余动作</h2></div><span>点卡片看要点</span></div><div class="ex-grid">' + restCards + '</div>' : '') +
       '</div><aside class="day-aside"><div class="load-panel"><div class="panel-head"><div><span class="eyebrow">Session load</span><h3>本次负荷</h3></div><span class="load-badge">sRPE</span></div>' + snap +
+      '<div class="field"><label for="draftDate">训练日期 <em>可补记</em></label><div class="input-action"><input id="draftDate" type="date" max="' + todayISO() + '" data-draft="date" value="' + esc(recDate) + '"></div></div>' +
       '<div class="field"><label for="durMin">训练时长 <em>分钟</em></label><div class="input-action"><input id="durMin" type="number" min="0" max="600" inputmode="numeric" data-draft="durationMin" value="' + dur + '"></div></div>' +
       '<div class="field"><label for="sessionRpe">整次 RPE <em>1–10</em></label><input id="sessionRpe" class="range" type="range" min="1" max="10" step="1" value="' + rpe + '" data-draft="sessionRpe"><div class="range-scale"><span>很轻</span><b id="rpeVal">' + rpe + '</b><span>力竭</span></div></div><div class="srpe-box"><span>sRPE</span><strong id="loadVal">' + Math.round(dur * rpe) + '</strong><small>时长 × RPE</small></div>' +
       '<div class="field"><span class="field-title">主项记录 <em>重量 × 次数 × 组数</em></span><div class="three-inputs"><label><span>重量 kg</span><input id="mainWeight" type="number" min="0" step="0.5" inputmode="decimal" data-draft="mainWeight" value="' + esc(draft.mainWeight == null ? '' : draft.mainWeight) + '" placeholder="60"></label><label><span>次数</span><input id="mainReps" type="number" min="0" step="1" inputmode="numeric" data-draft="mainReps" value="' + esc(draft.mainReps == null ? '' : draft.mainReps) + '" placeholder="8"></label><label><span>组数</span><input id="mainSets" type="number" min="0" step="1" inputmode="numeric" data-draft="mainSets" value="' + esc(draft.mainSets == null ? '' : draft.mainSets) + '"></label></div></div><div class="volume-line">主项容量 ≈ <b id="mainVol">' + (vol ? vol.toLocaleString('zh-CN') : '—') + '</b>' + (vol ? ' kg' : '') + '<small>只算主项，不是全课总容量</small></div>' +
@@ -4388,6 +4728,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   function ensureFree() {
     if (!state.free || typeof state.free !== 'object') state.free = { id: 'free-' + Date.now(), date: todayISO(), startedAt: null, durationMin: 45, sessionRpe: 7, shoulderPain: 0, wristPain: 0, notes: '', source: null, exercises: [] };
     if (!Array.isArray(state.free.exercises)) state.free.exercises = [];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(state.free.date || ''))) state.free.date = todayISO();
     return state.free;
   }
   function freeVolume(f) {
@@ -4404,8 +4745,8 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const f = ensureFree();
     const recSource = f.source && f.source.kind === 'recommended' ? f.source : null;
     const started = !!f.startedAt, elapsed = started ? Math.max(0, Date.now() - new Date(f.startedAt).getTime()) : 0;
-    const dur = clamp(num(f.durationMin, 45), 0, 600), rpe = clamp(num(f.sessionRpe, 7), 1, 10), tc = todayCheckin(), r = tc ? computeReadiness(tc) : null;
-    const snap = tc ? '<button class="snap-status ' + r.level + '" type="button" data-checkin><i class="signal"></i><span><b>' + r.shortLabel + '</b><small>今日已打卡 · 点击编辑</small></span></button>' : '<button class="snap-status neutral" type="button" data-checkin><i class="signal"></i><span><b>今日还没打卡</b><small>先花 30 秒看状态</small></span></button>';
+    const dur = clamp(num(f.durationMin, 45), 0, 600), rpe = clamp(num(f.sessionRpe, 7), 1, 10), recDate = validRecordDate(f.date) ? f.date : todayISO(), tc = state.checkins[recDate] ? Object.assign({ date: recDate }, state.checkins[recDate]) : null, r = tc ? computeReadiness(tc) : null;
+    const snap = tc ? '<button class="snap-status ' + r.level + '" type="button" data-checkin data-checkin-date="' + recDate + '"><i class="signal"></i><span><b>' + r.shortLabel + '</b><small>' + (recDate === todayISO() ? '今日' : fmtCN(recDate)) + '已打卡 · 点击编辑</small></span></button>' : '<button class="snap-status neutral" type="button" data-checkin data-checkin-date="' + recDate + '"><i class="signal"></i><span><b>' + (recDate === todayISO() ? '今日还没打卡' : fmtCN(recDate) + ' 还没打卡') + '</b><small>先花 30 秒看状态</small></span></button>';
     const cards = f.exercises.map((it, ei) => {
       const ex = EX_MAP[it.ex]; if (!ex) return '';
       const tgt = it.target || null; let targetHtml = '';
@@ -4415,9 +4756,10 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
       return '<article class="free-ex-card"><div class="free-ex-head"><img src="' + img(it.ex) + '" alt="' + esc(ex.name) + '"><div><h3>' + esc(ex.name) + '</h3><span>' + ex.group + ' · ' + ex.muscle + '</span></div><button class="text-link danger" type="button" data-remove-free-ex="' + ei + '">移除</button></div>' + targetBlock + '<div class="free-set-head"><span>组</span><span>重量</span><span></span><span>次数</span><span></span><span></span><span></span></div><div class="free-sets">' + rows + '</div><button class="btn btn-line btn-sm" type="button" data-add-free-set="' + ei + '">' + ICONS.plus + ' 加一组</button></article>';
     }).join('');
     const counts = freeCounts(f), vol = freeVolume(f);
-    return '<section class="view" id="view-free"><div class="day-top"><div class="day-title-wrap"><button class="back-link" type="button" data-nav="' + (recSource ? 'train' : 'overview') + '">← ' + (recSource ? '推荐计划' : '总览') + '</button><div class="day-title-row"><span class="day-no">' + (recSource ? 'REC' : 'FREE') + '</span><div><div class="eyebrow">' + (recSource ? esc('推荐计划 · ' + recSource.planName) : '独立训练记录') + '</div><h1>' + (recSource ? '推荐训练' : '自由训练') + '</h1></div></div></div><div class="free-summary"><b>' + f.exercises.length + '</b> 个动作<span>·</span><b id="freeDoneSets">' + counts.done + '</b>/' + counts.total + ' 组<span>·</span>容量 <b id="freeVol">' + (vol ? vol.toLocaleString('zh-CN') : '—') + '</b>' + (vol ? ' kg' : '') + '</div></div>' +
+    return '<section class="view" id="view-free"><div class="day-top"><div class="day-title-wrap"><button class="back-link" type="button" data-go-back data-fallback="' + (recSource ? 'train' : 'overview') + '">← ' + (recSource ? '推荐计划' : '总览') + '</button><div class="day-title-row"><span class="day-no">' + (recSource ? 'REC' : 'FREE') + '</span><div><div class="eyebrow">' + (recSource ? esc('推荐计划 · ' + recSource.planName) : '独立训练记录') + '</div><h1>' + (recSource ? '推荐训练' : '自由训练') + '</h1></div></div></div><div class="free-summary"><b>' + f.exercises.length + '</b> 个动作<span>·</span><b id="freeDoneSets">' + counts.done + '</b>/' + counts.total + ' 组<span>·</span>容量 <b id="freeVol">' + (vol ? vol.toLocaleString('zh-CN') : '—') + '</b>' + (vol ? ' kg' : '') + '</div></div>' +
       '<div class="day-layout"><div class="day-main">' + (f.exercises.length ? cards : '<div class="free-empty"><div class="free-empty-icon">' + ICONS.plan + '</div><h2>添加动作开始记录</h2><p>每组分别填写重量与次数。记录不进入当前计划，也不改变下一练。</p><button class="btn btn-coral" type="button" data-add-free-ex>' + ICONS.plus + ' 添加动作</button></div>') + (f.exercises.length ? '<button class="btn btn-line btn-full free-add-more" type="button" data-add-free-ex>' + ICONS.plus + ' 继续添加动作</button>' : '') + '</div>' +
       '<aside class="day-aside"><div class="load-panel"><div class="panel-head"><div><span class="eyebrow">Session load</span><h3>本次负荷</h3></div><span class="load-badge">sRPE</span></div>' + snap +
+      '<div class="field"><label for="freeDate">训练日期 <em>可补记</em></label><div class="input-action"><input id="freeDate" type="date" max="' + todayISO() + '" data-free-field="date" value="' + esc(recDate) + '"></div></div>' +
       '<div class="field"><label for="freeDur">训练时长 <em>分钟</em></label><div class="input-action"><input id="freeDur" type="number" min="0" max="600" inputmode="numeric" data-free-field="durationMin" value="' + dur + '"></div></div><div class="field"><label for="freeRpe">整次 RPE <em>1–10</em></label><input id="freeRpe" class="range" type="range" min="1" max="10" value="' + rpe + '" data-free-field="sessionRpe"><div class="range-scale"><span>很轻</span><b id="freeRpeVal">' + rpe + '</b><span>力竭</span></div></div><div class="srpe-box"><span>sRPE</span><strong id="freeLoadVal">' + Math.round(dur * rpe) + '</strong><small>时长 × RPE</small></div><div class="pain-grid"><div class="field"><label for="freeShoulder">右肩痛感 <b id="freeShVal">' + num(f.shoulderPain, 0) + '</b>/10</label><input id="freeShoulder" class="range pain-range" type="range" min="0" max="10" value="' + num(f.shoulderPain, 0) + '" data-free-field="shoulderPain"></div><div class="field"><label for="freeWrist">右腕痛感 <b id="freeWrVal">' + num(f.wristPain, 0) + '</b>/10</label><input id="freeWrist" class="range pain-range" type="range" min="0" max="10" value="' + num(f.wristPain, 0) + '" data-free-field="wristPain"></div></div><div class="field"><label for="freeNotes">备注</label><textarea id="freeNotes" rows="2" data-free-field="notes" placeholder="今天状态、动作感受…">' + esc(f.notes || '') + '</textarea></div><button class="btn btn-coral btn-full" type="button" data-complete-free>完成这次自由训练 ' + ICONS.arrow + '</button><button class="text-link danger" type="button" data-clear-free>清空这次自由训练</button></div></aside></div></section>';
   }
   function updateFreeUI(el) {
@@ -4429,19 +4771,21 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   function openFreeCompleteModal() {
     const f = ensureFree(); if (!f.exercises.length) { toast('先添加至少一个动作。'); return; }
     const dur = num(f.durationMin, 0), rpe = clamp(num(f.sessionRpe, 7), 1, 10), vol = freeVolume(f), counts = freeCounts(f);
-    openModal('<div class="modal-head"><div><span class="eyebrow">Finish free session</span><h2>记下这次自由训练？</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">' + f.exercises.length + ' 个动作 · 完成 ' + counts.done + '/' + counts.total + ' 组。</p><div class="confirm-summary"><div><span>时长</span><b>' + dur + ' min</b></div><div><span>整次 RPE</span><b>' + rpe + '/10</b></div><div class="highlight"><span>sRPE</span><b>' + Math.round(dur * rpe) + '</b></div></div><div class="confirm-line">总容量约 ' + (vol ? vol.toLocaleString('zh-CN') + ' kg' : '未填') + ' · 右肩 ' + num(f.shoulderPain, 0) + ' · 右腕 ' + num(f.wristPain, 0) + '</div><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>再检查一下</button><button class="btn btn-coral" type="button" data-confirm-free>确认完成</button></div>', { type: 'complete-free' });
+    openModal('<div class="modal-head"><div><span class="eyebrow">Finish free session</span><h2>记下这次自由训练？</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">' + f.exercises.length + ' 个动作 · 完成 ' + counts.done + '/' + counts.total + ' 组。</p><div class="confirm-summary"><div><span>时长</span><b>' + dur + ' min</b></div><div><span>整次 RPE</span><b>' + rpe + '/10</b></div><div class="highlight"><span>sRPE</span><b>' + Math.round(dur * rpe) + '</b></div></div><div class="confirm-line">' + esc(fmtCN(validRecordDate(f.date) ? f.date : todayISO(), true)) + ' · 总容量约 ' + (vol ? vol.toLocaleString('zh-CN') + ' kg' : '未填') + ' · 右肩 ' + num(f.shoulderPain, 0) + ' · 右腕 ' + num(f.wristPain, 0) + '</div><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>再检查一下</button><button class="btn btn-coral" type="button" data-confirm-free>确认完成</button></div>', { type: 'complete-free' });
   }
   function finalizeFree() {
     const f = ensureFree(); const dur = clamp(Math.round(num(f.durationMin, 0)), 0, 600), rpe = clamp(Math.round(num(f.sessionRpe, 7)), 1, 10);
     if (dur < 5) { closeModal(); toast('时长至少填 5 分钟。'); const el = document.getElementById('freeDur'); if (el) { el.focus(); el.select(); } return; }
     if (!f.exercises.length) { closeModal(); toast('先添加动作。'); return; }
-    const vol = freeVolume(f), counts = freeCounts(f), names = f.exercises.map(it => { const ex = EX_MAP[it.ex]; return ex ? ex.name : it.ex; }), tc = todayCheckin();
+    const recDate = f.date || todayISO(); if (!validRecordDate(recDate)) { closeModal(); toast('请选择今天或更早的训练日期'); return; }
+    const vol = freeVolume(f), counts = freeCounts(f), names = f.exercises.map(it => { const ex = EX_MAP[it.ex]; return ex ? ex.name : it.ex; }), tc = state.checkins[recDate] ? Object.assign({ date: recDate }, state.checkins[recDate]) : null;
     const src = f.source && f.source.kind === 'recommended' ? f.source : null;
     const baseTitle = names.slice(0, 2).join('、') + (names.length > 2 ? ' 等' + names.length + '项' : '');
     const title = src ? ('推荐计划 · ' + src.planName) : ('自由训练 · ' + baseTitle);
-    const prNames = updateOneRmFromSession(f);
-    state.history.unshift({ id: 'free-s-' + Date.now(), date: todayISO(), planId: src ? src.planId : 'free', dayId: f.id, title: title, planType: src ? '推荐' : '自由', durationMin: dur, sessionRpe: rpe, sRpe: Math.round(dur * rpe), main: vol ? '总容量 ' + vol + ' kg' : '', mainVolume: vol || null, volumeKg: vol, workingSets: counts.done, hasDetailedSets: true, source: src ? 'recommended' : 'free', recPlanName: src ? src.planName : null, shoulderPain: clamp(num(f.shoulderPain, 0), 0, 10), wristPain: clamp(num(f.wristPain, 0), 0, 10), pain: Math.max(num(f.shoulderPain, 0), num(f.wristPain, 0)), notes: String(f.notes || '').trim(), readiness: tc ? computeReadiness(tc).level : null, free: !src, exercises: f.exercises.map(it => ({ ex: it.ex, name: EX_MAP[it.ex] ? EX_MAP[it.ex].name : it.ex, target: it.target ? { sets: it.target.sets, repsMin: it.target.repsMin, repsMax: it.target.repsMax, rest: it.target.rest, pctMin: it.target.pctMin, pctMax: it.target.pctMax } : null, sets: it.sets.map(s => ({ weight: s.weight, reps: s.reps, done: !!s.done })) })) });
-    state.history = state.history.slice(0, 1000); state.free = null; saveState(); closeModal(); toast((src ? '推荐训练已记入训练记录' : '自由训练已记入账本') + (prNames.length ? ' · 新 PR：' + prNames.slice(0, 2).join('、') : ''), 4200); setTimeout(() => navigate('overview'), 360);
+    const histId = 'free-s-' + Date.now();
+    const prNames = updateOneRmFromSession(f, recDate, histId);
+    state.history.unshift({ id: histId, date: recDate, planId: src ? src.planId : 'free', dayId: f.id, title: title, planType: src ? '推荐' : '自由', durationMin: dur, sessionRpe: rpe, sRpe: Math.round(dur * rpe), main: vol ? '总容量 ' + vol + ' kg' : '', mainVolume: vol || null, volumeKg: vol, workingSets: counts.done, hasDetailedSets: true, source: src ? 'recommended' : 'free', recPlanName: src ? src.planName : null, shoulderPain: clamp(num(f.shoulderPain, 0), 0, 10), wristPain: clamp(num(f.wristPain, 0), 0, 10), pain: Math.max(num(f.shoulderPain, 0), num(f.wristPain, 0)), notes: String(f.notes || '').trim(), readiness: tc ? computeReadiness(tc).level : null, free: !src, exercises: f.exercises.map(it => ({ ex: it.ex, name: EX_MAP[it.ex] ? EX_MAP[it.ex].name : it.ex, target: it.target ? { sets: it.target.sets, repsMin: it.target.repsMin, repsMax: it.target.repsMax, rest: it.target.rest, pctMin: it.target.pctMin, pctMax: it.target.pctMax } : null, sets: it.sets.map(s => ({ weight: s.weight, reps: s.reps, done: !!s.done })) })) });
+    state.history.sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))); state.history = state.history.slice(0, 1000); state.free = null; saveState(); closeModal(); toast((src ? '推荐训练已记入训练记录' : '自由训练已记入账本') + (prNames.length ? ' · 新 PR：' + prNames.slice(0, 2).join('、') : ''), 4200); setTimeout(() => navigate('overview'), 360);
   }
 
   /* guide + anatomy */
@@ -4528,12 +4872,22 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     if (old) obj.logs = old.logs || []; else state.injuries.push(obj);
     state.injuries = state.injuries.map(x => x.id === id ? obj : x); saveState(); closeModal(); toast('伤病记录已保存。'); renderActive();
   }
-  function openPainModal(id) {
+  function fillPainForm(id, date) {
     const inj = state.injuries.find(x => x.id === id); if (!inj) return;
-    const todayLog = (inj.logs || []).find(l => l.date === todayISO());
-    openModal('<div class="modal-head"><div><span class="eyebrow">' + esc(inj.bodyPart) + '</span><h2>记录痛感</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">' + esc(inj.name) + ' · 0 不痛，10 最痛。静息和动作时都可以记。</p><div class="field"><label for="injPain">痛感 <b id="injPainVal">' + (todayLog ? todayLog.pain : 0) + '</b> / 10</label><input id="injPain" class="range pain-range" type="range" min="0" max="10" step="1" value="' + (todayLog ? todayLog.pain : 0) + '"></div><label class="field"><span>今天的感觉</span><textarea id="injPainNote" rows="2" placeholder="诱发动作、疼痛变化、休息后反应">' + esc(todayLog ? todayLog.note || '' : '') + '</textarea></label><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-coral" type="button" data-save-pain="' + esc(id) + '">保存今天的痛感</button></div>', { type: 'pain', id });
+    const d = validRecordDate(date) ? date : todayISO();
+    const log = (inj.logs || []).find(l => l.date === d) || { pain: 0, note: '' };
+    const p = document.getElementById('injPain'); if (p) p.value = log.pain;
+    const v = document.getElementById('injPainVal'); if (v) v.textContent = log.pain;
+    const n = document.getElementById('injPainNote'); if (n) n.value = log.note || '';
+    const de = document.getElementById('injPainDate'); if (de) de.value = d;
   }
-
+  function openPainModal(id, date) {
+    const inj = state.injuries.find(x => x.id === id);
+    if (!inj) return;
+    const selected = validRecordDate(date) ? date : todayISO();
+    const selectedLog = (inj.logs || []).find(l => l.date === selected);
+    openModal('<div class="modal-head"><div><span class="eyebrow">' + esc(inj.bodyPart) + '</span><h2>记录痛感</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">' + esc(inj.name) + ' · 0 不痛，10 最痛。静息和动作时都可以记。</p><label class="field"><span>日期 <em>可补记过去</em></span><input id="injPainDate" type="date" max="' + todayISO() + '" value="' + selected + '"></label><div class="field"><label for="injPain">痛感 <b id="injPainVal">' + (selectedLog ? selectedLog.pain : 0) + '</b> / 10</label><input id="injPain" class="range pain-range" type="range" min="0" max="10" step="1" value="' + (selectedLog ? selectedLog.pain : 0) + '"></div><label class="field"><span>当天的感觉</span><textarea id="injPainNote" rows="2" placeholder="诱发动作、疼痛变化、休息后反应">' + esc(selectedLog ? selectedLog.note || '' : '') + '</textarea></label><div class="modal-actions"><button class="btn text-danger" type="button" data-delete-pain="' + esc(id) + '">删除这天痛感</button><button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-coral" type="button" data-save-pain="' + esc(id) + '">保存痛感</button></div>', { type: 'pain', id });
+  }
   /* diet */
   function renderDiet() {
     const type = DIETS[state.dietType] ? state.dietType : '综合', d = DIETS[type], plan = activePlan();
@@ -4596,11 +4950,23 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   }
 
   /* checkin */
-  function openCheckinModal() {
-    const ex = todayCheckin();
-    ciDraft = ex ? { sleep: num(ex.sleep, 7), energy: num(ex.energy, 3), soreness: num(ex.soreness, 2), shoulder: num(ex.shoulder, 0), wrist: num(ex.wrist, 0), redFlag: !!ex.redFlag } : { sleep: 7, energy: 3, soreness: 2, shoulder: 0, wrist: 0, redFlag: false };
+  function checkinDraftFrom(date) { const ex = state.checkins[date]; return ex ? { sleep: num(ex.sleep, 7), energy: num(ex.energy, 3), soreness: num(ex.soreness, 2), shoulder: num(ex.shoulder, 0), wrist: num(ex.wrist, 0), redFlag: !!ex.redFlag } : { sleep: 7, energy: 3, soreness: 2, shoulder: 0, wrist: 0, redFlag: false }; }
+  function fillCheckinForm(date) {
+    const d = validRecordDate(date) ? date : todayISO(); ciDate = d; ciDraft = checkinDraftFrom(d);
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    setVal('ciDate', d); setVal('ciSleep', ciDraft.sleep); setVal('ciSore', ciDraft.soreness); setVal('ciShoulder', ciDraft.shoulder); setVal('ciWrist', ciDraft.wrist);
+    const rf = document.getElementById('ciRedFlag'); if (rf) rf.checked = ciDraft.redFlag;
+    const sv = document.getElementById('ciSoreVal'); if (sv) sv.textContent = ciDraft.soreness;
+    const shv = document.getElementById('ciShVal'); if (shv) shv.textContent = ciDraft.shoulder;
+    const wrv = document.getElementById('ciWrVal'); if (wrv) wrv.textContent = ciDraft.wrist;
+    document.querySelectorAll('.energy-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.energy) === ciDraft.energy));
+    updateCiPreview();
+  }
+  function openCheckinModal(date) {
+    const selected = validRecordDate(date) ? date : todayISO();
+    ciDate = selected; ciDraft = checkinDraftFrom(selected);
     const energy = [1,2,3,4,5].map(n => '<button class="energy-btn' + (ciDraft.energy === n ? ' active' : '') + '" type="button" data-energy="' + n + '">' + n + '</button>').join('');
-    openModal('<div class="modal-head"><div><span class="eyebrow">Daily check-in</span><h2>今日状态</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">记录睡眠、精神、酸痛与肩腕静息痛。用于调整当日训练负荷。</p><div class="checkin-preview" id="ciPreview"></div><div class="ci-grid"><label class="field"><span>睡眠时长（小时）</span><input id="ciSleep" type="number" min="0" max="14" step="0.5" inputmode="decimal" value="' + ciDraft.sleep + '"></label><div class="field"><span class="field-title">精神状态 <em>1 差 · 5 好</em></span><div class="energy-row">' + energy + '</div></div><label class="field"><span>肌肉酸痛 <b id="ciSoreVal">' + ciDraft.soreness + '</b>/10</span><input id="ciSore" class="range pain-range" type="range" min="0" max="10" value="' + ciDraft.soreness + '"></label><label class="field"><span>右肩静息痛 <b id="ciShVal">' + ciDraft.shoulder + '</b>/10</span><input id="ciShoulder" class="range pain-range" type="range" min="0" max="10" value="' + ciDraft.shoulder + '"></label><label class="field"><span>右腕静息痛 <b id="ciWrVal">' + ciDraft.wrist + '</b>/10</span><input id="ciWrist" class="range pain-range" type="range" min="0" max="10" value="' + ciDraft.wrist + '"></label></div><label class="redflag"><input id="ciRedFlag" type="checkbox"' + (ciDraft.redFlag ? ' checked' : '') + '><span>发热、胸痛、异常气短、头晕晕厥、麻木无力，或关节明显肿胀</span></label><p class="modal-note">用于训练负荷调整，不构成医学诊断。</p><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-coral" type="button" data-save-checkin>保存</button></div>', { type: 'checkin' });
+    openModal('<div class="modal-head"><div><span class="eyebrow">Daily check-in</span><h2>状态打卡</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">选择日期，记录睡眠、精神、酸痛与肩腕静息痛；用于调整当日训练负荷。</p><label class="field"><span>日期 <em>可补记过去</em></span><input id="ciDate" type="date" max="' + todayISO() + '" value="' + selected + '"></label><div class="checkin-preview" id="ciPreview"></div><div class="ci-grid"><label class="field"><span>睡眠时长（小时）</span><input id="ciSleep" type="number" min="0" max="14" step="0.5" inputmode="decimal" value="' + ciDraft.sleep + '"></label><div class="field"><span class="field-title">精神状态 <em>1 差 · 5 好</em></span><div class="energy-row">' + energy + '</div></div><label class="field"><span>肌肉酸痛 <b id="ciSoreVal">' + ciDraft.soreness + '</b>/10</span><input id="ciSore" class="range pain-range" type="range" min="0" max="10" value="' + ciDraft.soreness + '"></label><label class="field"><span>右肩静息痛 <b id="ciShVal">' + ciDraft.shoulder + '</b>/10</span><input id="ciShoulder" class="range pain-range" type="range" min="0" max="10" value="' + ciDraft.shoulder + '"></label><label class="field"><span>右腕静息痛 <b id="ciWrVal">' + ciDraft.wrist + '</b>/10</span><input id="ciWrist" class="range pain-range" type="range" min="0" max="10" value="' + ciDraft.wrist + '"></label></div><label class="redflag"><input id="ciRedFlag" type="checkbox"' + (ciDraft.redFlag ? ' checked' : '') + '><span>发热、胸痛、异常气短、头晕晕厥、麻木无力，或关节明显肿胀</span></label><p class="modal-note">用于训练负荷调整，不构成医学诊断。</p><div class="modal-actions"><button class="btn text-danger" type="button" data-delete-checkin>删除当天</button><button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-coral" type="button" data-save-checkin>保存</button></div>', { type: 'checkin' });
     updateCiPreview();
   }
   function updateCiPreview() { if (!ciDraft) return; const r = computeReadiness(ciDraft), el = document.getElementById('ciPreview'); if (el) { el.className = 'checkin-preview ' + r.level; el.innerHTML = '<div class="status-title-row"><i class="signal"></i><strong class="status-title">' + r.label + '</strong></div><p>' + r.advice + '</p>'; } }
@@ -4614,12 +4980,13 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   }
   function finalizeComplete(key) {
     const p = splitKey(key), plan = getPlan(p.planId), day = plan && plan.days.find(d => d.id === p.dayId); if (!plan || !day) return;
-    const d = draftFor(key), dur = clamp(Math.round(num(d.durationMin, 0)), 0, 600), rpe = clamp(Math.round(num(d.sessionRpe, 7)), 1, 10);
+    const d = draftFor(key), recDate = d.date || todayISO(), dur = clamp(Math.round(num(d.durationMin, 0)), 0, 600), rpe = clamp(Math.round(num(d.sessionRpe, 7)), 1, 10);
+    if (!validRecordDate(recDate)) { closeModal(); toast('请选择今天或更早的训练日期'); return; }
     if (dur < 5) { closeModal(); toast('时长至少填 5 分钟。'); const el = document.getElementById('durMin'); if (el) { el.focus(); el.select(); } return; }
-    const vol = mainVolume(d), sh = clamp(num(d.shoulderPain, 0), 0, 10), wr = clamp(num(d.wristPain, 0), 0, 10), tc = todayCheckin();
+    const vol = mainVolume(d), sh = clamp(num(d.shoulderPain, 0), 0, 10), wr = clamp(num(d.wristPain, 0), 0, 10), tc = state.checkins[recDate] ? Object.assign({ date: recDate }, state.checkins[recDate]) : null;
     const weight = num(d.mainWeight, 0), reps = num(d.mainReps, 0), sets = num(d.mainSets, 0);
-    state.history.unshift({ id: 's-' + Date.now(), date: todayISO(), planId: plan.id, dayId: day.id, title: plan.name + ' · ' + day.name, planType: plan.type, durationMin: dur, sessionRpe: rpe, sRpe: Math.round(dur * rpe), mainWeight: weight || null, mainReps: reps || null, mainSets: sets || null, mainVolume: vol || null, main: vol ? weight + ' kg × ' + reps + ' × ' + sets + ' 组' : '', shoulderPain: sh, wristPain: wr, pain: Math.max(sh, wr), notes: String(d.notes || '').trim(), readiness: tc ? computeReadiness(tc).level : null });
-    state.history = state.history.slice(0, 200);
+    state.history.unshift({ id: 's-' + Date.now(), date: recDate, planId: plan.id, dayId: day.id, title: plan.name + ' · ' + day.name, planType: plan.type, durationMin: dur, sessionRpe: rpe, sRpe: Math.round(dur * rpe), mainWeight: weight || null, mainReps: reps || null, mainSets: sets || null, mainVolume: vol || null, main: vol ? weight + ' kg × ' + reps + ' × ' + sets + ' 组' : '', shoulderPain: sh, wristPain: wr, pain: Math.max(sh, wr), notes: String(d.notes || '').trim(), readiness: tc ? computeReadiness(tc).level : null });
+    state.history.sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))); state.history = state.history.slice(0, 200);
     const nextBefore = state.nextByPlan[plan.id];
     advancePlan(plan, day);
     delete state.done[key]; delete state.drafts[key]; saveState(); closeModal();
@@ -4630,12 +4997,28 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
 
   /* backup */
   function hasNativeExport() { return !!(window.KeliNative && typeof window.KeliNative.saveJson === 'function'); }
+  function lastBackupLabel() {
+    let v = ''; try { v = localStorage.getItem('keli-last-backup') || ''; } catch (e) {}
+    if (!v) return '上次导出备份：从未';
+    const d = new Date(v); if (isNaN(d.getTime())) return '上次导出备份：从未';
+    return '上次导出备份：' + fmtCN(isoDate(d), true) + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function refreshBackupMeta() { const el = document.getElementById('lastBackupNote'); if (el) el.textContent = lastBackupLabel(); }
+  function markBackupDone() { try { localStorage.setItem('keli-last-backup', new Date().toISOString()); } catch (e) {} refreshBackupMeta(); }
+  function dataPanelHtml() {
+    return '<p class="modal-lead">数据只存在这台手机上，不上传。换手机前先导出 JSON；备份包含训练、身体记录、计划、打卡与 1RM。</p>' +
+      '<div class="data-stats"><div><b>' + state.history.length + '</b><span>条训练</span></div><div><b>' + state.bodyMetrics.length + '</b><span>条身体记录</span></div><div><b>' + state.plans.length + '</b><span>个计划</span></div><div><b>' + state.injuries.length + '</b><span>条伤病</span></div></div>' +
+      '<div class="storage-note" id="storageNote">正在检查本机存储…</div>' +
+      '<div class="backup-meta" id="lastBackupNote">' + lastBackupLabel() + '</div>' +
+      '<div class="data-actions"><button class="btn btn-coral btn-full" type="button" data-export>' + ICONS.data + ' 导出全部数据</button><button class="btn btn-line btn-full" type="button" data-import-trigger>导入备份</button>' + (hasNativeExport() ? '' : '<button class="btn btn-line btn-full" type="button" data-print>打印当前页</button>') + '</div>' +
+      '<div class="danger-zone"><p>导入或清空会覆盖当前数据。清空不能撤销。</p><button class="text-link danger" type="button" data-ask-reset>' + ICONS.trash + ' 清空全部数据</button></div>';
+  }
   function openDataModal() {
-    openModal('<div class="modal-head"><div><span class="eyebrow">Backup</span><h2>数据与备份</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">数据只存在这台手机上，不上传。换手机前先导出 JSON；备份包含训练、身体记录、计划、打卡与 1RM。</p><div class="data-stats"><div><b>' + state.history.length + '</b><span>条训练</span></div><div><b>' + state.bodyMetrics.length + '</b><span>条身体记录</span></div><div><b>' + state.plans.length + '</b><span>个计划</span></div><div><b>' + state.injuries.length + '</b><span>条伤病</span></div></div><div class="storage-note" id="storageNote">正在检查本机存储…</div><div class="data-actions"><button class="btn btn-coral btn-full" type="button" data-export>' + ICONS.data + ' 导出全部数据</button><button class="btn btn-line btn-full" type="button" data-import-trigger>导入备份</button>' + (hasNativeExport() ? '' : '<button class="btn btn-line btn-full" type="button" data-print>打印当前页</button>') + '</div><div class="danger-zone"><p>导入或清空会覆盖当前数据。清空不能撤销。</p><button class="text-link danger" type="button" data-ask-reset>' + ICONS.trash + ' 清空全部数据</button></div>', { type: 'data' });
-    refreshStorageNote();
+    openModal('<div class="modal-head"><div><span class="eyebrow">Backup</span><h2>数据与备份</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div>' + dataPanelHtml(), { type: 'data' });
+    refreshStorageNote(); refreshBackupMeta();
   }
   function exportData() {
-    const payload = { app: APP_ID, schemaVersion: 5, exportedAt: new Date().toISOString(), data: state };
+    const payload = { app: APP_ID, schemaVersion: 6, exportedAt: new Date().toISOString(), data: state };
     const jsonText = JSON.stringify(payload, null, 2);
     const now = new Date();
     const stamp = todayISO() + '_' + String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0') + String(now.getSeconds()).padStart(2, '0');
@@ -4643,13 +5026,13 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     if (hasNativeExport()) {
       try {
         const result = window.KeliNative.saveJson(fileName, jsonText);
-        if (result && result.indexOf('OK:') === 0) toast('备份已保存到「下载/可练」文件夹。', 4200);
+        if (result && result.indexOf('OK:') === 0) { markBackupDone(); toast('备份已保存到「下载/可练」文件夹。', 4200); }
         else toast('备份保存失败：' + (result || '未知错误'), 6000);
       } catch (e) { toast('备份保存失败：' + (e && e.message ? e.message : e), 6000); }
       return;
     }
     const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast('备份已生成。');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); markBackupDone(); toast('备份已生成。');
   }
   function importFile(file) {
     if (!file) return;
@@ -4657,7 +5040,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     reader.onload = function () {
       let payload; try { payload = JSON.parse(String(reader.result)); } catch (e) { toast('这不是有效的 JSON 文件。'); return; }
       if (!payload || payload.app !== APP_ID || !payload.data) { toast('这不是本应用导出的备份。'); return; }
-      pendingImport = normalize(payload.data);
+      const prevTheme = currentTheme; pendingImport = normalize(payload.data); if (!(payload.data && payload.data.settings && payload.data.settings.theme)) pendingImport.settings.theme = prevTheme;
       openModal('<div class="modal-head"><div><span class="eyebrow">Import preview</span><h2>导入备份</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">会覆盖当前浏览器里的全部数据。识别到：</p><div class="data-stats"><div><b>' + pendingImport.history.length + '</b><span>条训练</span></div><div><b>' + pendingImport.bodyMetrics.length + '</b><span>条身体记录</span></div><div><b>' + pendingImport.plans.length + '</b><span>个计划</span></div><div><b>' + pendingImport.injuries.length + '</b><span>条伤病</span></div></div><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-coral" type="button" data-confirm-import>覆盖导入</button></div>', { type: 'import' });
     };
     reader.readAsText(file, 'utf-8');
@@ -4667,8 +5050,24 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
   function openModal(html, ctx) { modalContext = ctx || {}; document.getElementById('modalCard').innerHTML = html; document.getElementById('modalBackdrop').classList.add('open'); document.body.classList.add('modal-open'); }
   function closeModal() {
     const wasPicker = modalContext && modalContext.type === 'picker';
-    document.getElementById('modalBackdrop').classList.remove('open'); document.body.classList.remove('modal-open'); modalContext = null; ciDraft = null; pendingCompleteKey = null; pendingImport = null;
+    document.getElementById('modalBackdrop').classList.remove('open'); document.body.classList.remove('modal-open'); modalContext = null; ciDraft = null; pendingCompleteKey = null; pendingImport = null; pendingConfirm = null;
     if (wasPicker && (route.name === 'plan-editor' || route.name === 'free')) { pickerState = null; renderActive(); }
+  }
+
+  function openConfirm(opts) {
+    pendingConfirm = typeof opts.onConfirm === 'function' ? opts.onConfirm : null;
+    openModal('<div class="modal-head"><div><span class="eyebrow">Confirm</span><h2>' + esc(opts.title || '确认操作') + '</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">' + esc(opts.message || '') + '</p>' + (opts.note ? '<p class="modal-note">' + esc(opts.note) + '</p>' : '') + '<div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-danger" type="button" data-confirm-generic>' + esc(opts.confirmLabel || '确认') + '</button></div>', { type: 'confirm' });
+  }
+  function deletePlanPermanently(planId) {
+    const pl = state.plans.find(function (x) { return x.id === planId; }); if (!pl) return;
+    state.plans = state.plans.filter(function (x) { return x.id !== planId; });
+    state.planVersions = (state.planVersions || []).filter(function (v) { return v.planId !== planId; });
+    if (state.planArchive) delete state.planArchive[planId];
+    Object.keys(state.drafts || {}).forEach(function (k) { if (k.indexOf(planId + '::') === 0) delete state.drafts[k]; });
+    Object.keys(state.done || {}).forEach(function (k) { if (k.indexOf(planId + '::') === 0) delete state.done[k]; });
+    if (state.nextByPlan) delete state.nextByPlan[planId];
+    if (state.activePlanId === planId) state.activePlanId = state.plans[0] ? state.plans[0].id : null;
+    saveState(true); closeModal(); toast('已删除计划：' + pl.name, 3200); renderActive();
   }
 
   /* timer */
@@ -4708,7 +5107,12 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const startRecBtn = e.target.closest('[data-start-rec]'); if (startRecBtn) { requestStartRecommended(startRecBtn.dataset.startRec); return; }
     const confirmStartRec = e.target.closest('[data-confirm-start-rec]'); if (confirmStartRec) { const t = confirmStartRec.dataset.confirmStartRec.split('|'); if (startRecommendedSession(t[0], t[1])) { closeModal(); navigate('free'); toast('已载入推荐计划：' + ((RECOMMENDED_PLAN_MAP[t[0]] && RECOMMENDED_PLAN_MAP[t[0]].days[0].name) || '')); } return; }
     const histDetail = e.target.closest('[data-history-detail]'); if (histDetail) { openHistoryDetail(histDetail.dataset.historyDetail); return; }
-    const saveRmBtn = e.target.closest('[data-save-one-rm]'); if (saveRmBtn) { const exId = saveRmBtn.dataset.saveOneRm; const inp = document.getElementById('rmWeight'); const w = clamp(num(inp ? inp.value : 0, 0), 0, 1000); if (!(w > 0)) { toast('请输入大于 0 的 1RM 重量'); return; } if (!state.oneRm) state.oneRm = {}; const prev = state.oneRm[exId] ? num(state.oneRm[exId].weight, 0) : 0; state.oneRm[exId] = { weight: Math.round(w * 10) / 10, date: todayISO(), updatedAt: Date.now(), source: 'manual' }; const inRec = state.free && state.free.source && state.free.source.kind === 'recommended'; if (inRec) { applyRecommendedWeights(state.free); saveState(true); closeModal(); renderActive(); } else { const ctx = modalContext || {}; saveState(true); openItemModal(exId, ctx.tickKey || null, ctx.itemId || null); } toast((w > prev ? '新 PR：' : '1RM 已设为 ') + (Math.round(w * 10) / 10) + ' kg'); return; }
+    const histEditBtn = e.target.closest('[data-history-edit]'); if (histEditBtn) { openHistoryEditModal(histEditBtn.dataset.historyEdit); return; }
+    const histDelBtn = e.target.closest('[data-history-delete]'); if (histDelBtn) { const id = histDelBtn.dataset.historyDelete; const h = state.history.find(x => x.id === id); if (!h) return; const exIds = (h.exercises || []).map(x => x.ex).filter(Boolean); openConfirm({ title: '删除这条训练记录？', message: '「' + h.title + '」 · ' + (h.date || '') + ' 会从训练记录与统计中移除，无法恢复。', note: '不会改变当前计划的下一练。若这条记录生成了自动估算 PR，会按剩余历史重算。', confirmLabel: '删除', onConfirm: function () { state.history = state.history.filter(x => x.id !== id); recomputeAutoPrForExercises(exIds); saveState(true); closeModal(); toast('已删除训练记录', 2600); renderActive(); } }); return; }
+    const histSaveBtn = e.target.closest('[data-save-history-edit]'); if (histSaveBtn) { saveHistoryEdit(histSaveBtn.dataset.saveHistoryEdit); return; }
+
+    const clearRm = e.target.closest('[data-clear-one-rm]'); if (clearRm) { const exId = clearRm.dataset.clearOneRm; const ex = EX_MAP[exId]; if (!state.oneRm || !state.oneRm[exId]) return; openConfirm({ title: '清除 1RM / PR？', message: '将删除「' + (ex ? ex.name : exId) + '」的 1RM 记录；训练历史不会改变，但之后不再按这个值预估推荐重量。', confirmLabel: '清除', onConfirm: function () { delete state.oneRm[exId]; saveState(true); closeModal(); toast('已清除 1RM 记录'); renderActive(); } }); return; }
+    const saveRmBtn = e.target.closest('[data-save-one-rm]'); if (saveRmBtn) { const exId = saveRmBtn.dataset.saveOneRm; const inp = document.getElementById('rmWeight'); const w = clamp(num(inp ? inp.value : 0, 0), 0, 1000); if (!(w > 0)) { toast('请输入大于 0 的 1RM 重量'); return; } const rmDateEl = document.getElementById('rmDate'); const rmDate = rmDateEl ? rmDateEl.value : todayISO(); if (!validRecordDate(rmDate)) { toast('请选择今天或更早的记录日期'); return; } if (!state.oneRm) state.oneRm = {}; const prev = state.oneRm[exId] ? num(state.oneRm[exId].weight, 0) : 0; state.oneRm[exId] = { weight: Math.round(w * 10) / 10, date: rmDate, updatedAt: Date.now(), source: 'manual' }; const inRec = state.free && state.free.source && state.free.source.kind === 'recommended'; if (inRec) { applyRecommendedWeights(state.free); saveState(true); closeModal(); renderActive(); } else { const ctx = modalContext || {}; saveState(true); openItemModal(exId, ctx.tickKey || null, ctx.itemId || null); } toast((w > prev ? '新 PR：' : '1RM 已设为 ') + (Math.round(w * 10) / 10) + ' kg'); return; }
     const recPartBtn = e.target.closest('[data-rec-part]'); if (recPartBtn) { v12RecPart = recPartBtn.dataset.recPart; renderActive(); const sec = document.getElementById('rec-section'); if (sec) sec.scrollIntoView({ block: 'start' }); return; }
     const copyFreeSet = e.target.closest('[data-copy-free-set]'); if (copyFreeSet) { const f = ensureFree(); const p = copyFreeSet.dataset.copyFreeSet.split('|').map(Number); const src = f.exercises[p[0]] && f.exercises[p[0]].sets[p[1]]; if (src) { f.exercises[p[0]].sets.splice(p[1] + 1, 0, { weight: src.weight, reps: src.reps, done: false }); saveState(); renderActive(); toast('已复制一组，插在下面'); } return; }
     const goalBtn = e.target.closest('[data-goal]'); if (goalBtn) { state.profile.goal = goalBtn.dataset.goal; saveState(); const box = document.getElementById('dietResult'); if (box) box.innerHTML = dietResultHtml(state.profile); return; }
@@ -4739,10 +5143,12 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     if (e.target.closest('[data-confirm-free]')) { finalizeFree(); return; }
     const tick = e.target.closest('[data-tick]'); if (tick) { e.preventDefault(); e.stopPropagation(); toggleItem(tick.dataset.key, tick.dataset.itemId); return; }
     const openEx = e.target.closest('[data-open-ex]'); if (openEx) { e.preventDefault(); openItemModal(openEx.dataset.openEx, openEx.dataset.key || null, openEx.dataset.itemId || null); return; }
-    const nav = e.target.closest('[data-nav]'); if (nav) { e.preventDefault(); closeModal(); navigate(nav.dataset.nav); return; }
+    const backBtn = e.target.closest('[data-go-back]'); if (backBtn) { e.preventDefault(); goBack(backBtn.dataset.fallback || null); return; }
+    const nav = e.target.closest('[data-nav]'); if (nav) { e.preventDefault(); closeModal(); navigate(nav.dataset.nav, { replace: nav.hasAttribute('data-tab') }); return; }
     const guideTab = e.target.closest('[data-guide-tab]'); if (guideTab) { const id = guideTab.dataset.guideTab; closeModal(); navigate(id === 'anatomy' ? 'anatomy/' + (state.kbArticle || 'chest') : id); return; }
     const kbTab = e.target.closest('[data-kb-article]'); if (kbTab) { state.kbArticle = kbTab.dataset.kbArticle; saveState(); closeModal(); navigate('anatomy/' + state.kbArticle); return; }
     const openAnatomy = e.target.closest('[data-open-anatomy]'); if (openAnatomy) { const id = openAnatomy.dataset.openAnatomy; state.kbArticle = id; saveState(); closeModal(); navigate('anatomy/' + id); return; }
+    if (e.target.closest('[data-confirm-generic]')) { const fn = pendingConfirm; pendingConfirm = null; if (fn) fn(); return; }
     if (e.target.closest('[data-close-modal]')) { closeModal(); return; }
     if (e.target.closest('[data-add-body]')) { openBodyModal(null); return; }
     const editBody = e.target.closest('[data-edit-body]'); if (editBody) { openBodyModal(editBody.dataset.editBody); return; }
@@ -4753,14 +5159,16 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     if (e.target.closest('[data-home-stats-today]')) { homeStatsAnchor = todayISO(); renderActive(); return; }
     const saveBodyBtn = e.target.closest('[data-save-body]'); if (saveBodyBtn) { saveBodyRecord(saveBodyBtn.dataset.saveBody || null); return; }
     const delBody = e.target.closest('[data-delete-body]'); if (delBody) { const id = delBody.dataset.deleteBody; state.bodyMetrics = (state.bodyMetrics || []).filter(x => x.id !== id); saveState(true); closeModal(); toast('已删除身体记录'); if (route.name === 'body') renderActive(); return; }
-    if (e.target.closest('[data-checkin]')) { openCheckinModal(); return; }
+    const themeBtn = e.target.closest('[data-set-theme]'); if (themeBtn) { applyTheme(themeBtn.dataset.setTheme, true); renderActive(); return; }
+    const ckBtn = e.target.closest('[data-checkin]'); if (ckBtn) { openCheckinModal(ckBtn.dataset.checkinDate || todayISO()); return; }
     const openDay = e.target.closest('[data-open-day]'); if (openDay) { const p = openDay.dataset.openDay.split('|'); navigate('day/' + p[0] + '/' + p[1]); return; }
     const selPlan = e.target.closest('[data-select-plan]'); if (selPlan) { state.activePlanId = selPlan.dataset.selectPlan; const pl = activePlan(); state.dietType = DIETS[pl.type] ? pl.type : '综合'; nextDayId(pl); saveState(); renderActive(); toast('已切到：' + pl.name); return; }
     if (e.target.closest('[data-new-plan]')) { openEditor(null); return; }
     const edit = e.target.closest('[data-edit-plan]'); if (edit) { openEditor(edit.dataset.editPlan); return; }
     if (e.target.closest('[data-restore-default]')) { openModal('<div class="modal-head"><div><span class="eyebrow">Reset plan</span><h2>恢复默认六练？</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">会把你改过的默认计划恢复成最初的六练＋两个专项。训练记录不受影响。</p><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>取消</button><button class="btn btn-coral" type="button" data-confirm-restore-default>恢复默认</button></div>', { type: 'restore-default' }); return; }
     if (e.target.closest('[data-confirm-restore-default]')) { const fresh = clone(DEFAULT_PLAN); state.plans = state.plans.map(p => p.id === DEFAULT_PLAN_ID ? fresh : p); state.nextByPlan[DEFAULT_PLAN_ID] = fresh.days[0].id; state.activePlanId = DEFAULT_PLAN_ID; recordPlanVersion(fresh, 'edit', null); Object.keys(state.drafts).forEach(k => { if (k.startsWith(DEFAULT_PLAN_ID + '::')) delete state.drafts[k]; }); Object.keys(state.done).forEach(k => { if (k.startsWith(DEFAULT_PLAN_ID + '::')) delete state.done[k]; }); saveState(); closeModal(); toast('已恢复默认六练。'); navigate('plans'); return; }
-    const delPlan = e.target.closest('[data-delete-plan]'); if (delPlan) { const id = delPlan.dataset.deletePlan; const pl = getPlan(id); if (!pl || state.plans.length <= 1) { toast('至少保留一个进行中的计划；其它计划可以归档。'); return; } openArchiveModal(id); return; }
+        const delPlanHard = e.target.closest('[data-delete-plan-hard]'); if (delPlanHard) { const id = delPlanHard.dataset.deletePlanHard; const pl = state.plans.find(x => x.id === id); if (!pl) return; openConfirm({ title: '永久删除这个计划？', message: '「' + pl.name + '」的全部训练日、计划版本与归档记录会删除；未完成的草稿与勾选也会清掉。', note: '训练历史会保留；此操作不可撤销。如果只是不想看到，可先使用归档计划。', confirmLabel: '删除计划', onConfirm: function () { deletePlanPermanently(id); } }); return; }
+const delPlan = e.target.closest('[data-delete-plan]'); if (delPlan) { const id = delPlan.dataset.deletePlan; const pl = getPlan(id); if (!pl || state.plans.length <= 1) { toast('至少保留一个进行中的计划；其它计划可以归档。'); return; } openArchiveModal(id); return; }
     const addDay = e.target.closest('[data-add-day]'); if (addDay && editorDraft) { applyEditorBasic(); const id = 'day-' + Date.now(); editorDraft.days.push({ id, name: '训练日 ' + (editorDraft.days.length + 1), subtitle: '', optional: false, exercises: [] }); renderActive(); setTimeout(() => document.getElementById('view-plan-editor')?.scrollIntoView({ block: 'start' }), 0); return; }
     const rmDay = e.target.closest('[data-remove-day]'); if (rmDay && editorDraft) { updateDayFromInputs(Number(rmDay.dataset.removeDay)); editorDraft.days.splice(Number(rmDay.dataset.removeDay), 1); renderActive(); return; }
     const openPick = e.target.closest('[data-open-picker]'); if (openPick && editorDraft) { updateDayFromInputs(Number(openPick.dataset.openPicker)); openPicker(Number(openPick.dataset.openPicker)); return; }
@@ -4774,7 +5182,8 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const resetDay = e.target.closest('[data-reset-day]'); if (resetDay) { const key = resetDay.dataset.resetDay; openModal('<div class="modal-head"><div><span class="eyebrow">Reset day</span><h2>清空这一练？</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">勾选和草稿会清空，历史记录不受影响。</p><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>保留</button><button class="btn btn-coral" type="button" data-confirm-reset-day="' + esc(key) + '">清空本练</button></div>', { type: 'reset-day' }); return; }
     if (e.target.closest('[data-confirm-reset-day]')) { const key = e.target.closest('[data-confirm-reset-day]').dataset.confirmResetDay; delete state.done[key]; delete state.drafts[key]; saveState(); closeModal(); toast('已清空本练。'); renderActive(); return; }
     const energy = e.target.closest('[data-energy]'); if (energy && ciDraft) { ciDraft.energy = Number(energy.dataset.energy); document.querySelectorAll('.energy-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.energy) === ciDraft.energy)); updateCiPreview(); return; }
-    if (e.target.closest('[data-save-checkin]')) { if (!ciDraft) return; ciDraft.sleep = clamp(num(document.getElementById('ciSleep').value, 0), 0, 14); ciDraft.redFlag = document.getElementById('ciRedFlag').checked; state.checkins[todayISO()] = ciDraft; saveState(); const r = computeReadiness(ciDraft); closeModal(); toast('今日状态：' + r.shortLabel); renderActive(); return; }
+        const delCheckin = e.target.closest('[data-delete-checkin]'); if (delCheckin) { const date = ciDate; if (!state.checkins[date]) { toast('这一天还没有打卡'); return; } openConfirm({ title: '删除这天的状态打卡？', message: fmtCN(date, true) + ' 的睡眠、精神、酸痛与肩腕痛感会删除，不会影响训练记录。', confirmLabel: '删除', onConfirm: function () { delete state.checkins[date]; saveState(true); closeModal(); toast('已删除打卡', 2600); renderActive(); } }); return; }
+if (e.target.closest('[data-save-checkin]')) { if (!ciDraft) return; ciDraft.sleep = clamp(num(document.getElementById('ciSleep').value, 0), 0, 14); ciDraft.redFlag = document.getElementById('ciRedFlag').checked; if (!validRecordDate(ciDate)) { toast('请选择今天或更早的日期'); return; } const date = ciDate; state.checkins[date] = ciDraft; saveState(); const r = computeReadiness(ciDraft); closeModal(); toast((date === todayISO() ? '今日状态：' : '已补记 ' + fmtCN(date) + '：') + r.shortLabel); renderActive(); return; }
     const lg = e.target.closest('[data-lib-group]'); if (lg) { libraryFilter.group = lg.dataset.libGroup; renderActive(); return; }
     const lm = e.target.closest('[data-lib-muscle]'); if (lm) { libraryFilter.muscle = lm.dataset.libMuscle; renderActive(); return; }
     const lr = e.target.closest('[data-lib-region]'); if (lr) { libraryFilter.region = lr.dataset.libRegion; renderActive(); return; }
@@ -4785,15 +5194,16 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     const delInj = e.target.closest('[data-delete-injury]'); if (delInj) { const id = delInj.dataset.deleteInjury; openModal('<div class="modal-head"><div><span class="eyebrow">Delete record</span><h2>删除这条伤病？</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">痛感记录也会一起删除。</p><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>保留</button><button class="btn btn-coral" type="button" data-confirm-delete-injury="' + esc(id) + '">删除</button></div>', { type: 'delete-injury' }); return; }
     if (e.target.closest('[data-confirm-delete-injury]')) { const id = e.target.closest('[data-confirm-delete-injury]').dataset.confirmDeleteInjury; state.injuries = state.injuries.filter(x => x.id !== id); saveState(); closeModal(); toast('已删除。'); renderActive(); return; }
     const logPain = e.target.closest('[data-log-pain]'); if (logPain) { openPainModal(logPain.dataset.logPain); return; }
-    if (e.target.closest('[data-save-pain]')) { const id = e.target.closest('[data-save-pain]').dataset.savePain; const inj = state.injuries.find(x => x.id === id); if (!inj) return; const pain = clamp(Number(document.getElementById('injPain').value),0,10), note = (document.getElementById('injPainNote').value || '').trim(), date = todayISO(); inj.logs = inj.logs || []; const exLog = inj.logs.find(l => l.date === date); if (exLog) { exLog.pain = pain; exLog.note = note; } else inj.logs.push({ date, pain, note }); saveState(); closeModal(); toast('痛感已记录。'); renderActive(); return; }
+        const delPain = e.target.closest('[data-delete-pain]'); if (delPain) { const id = delPain.dataset.deletePain; const dateEl = document.getElementById('injPainDate'); const date = dateEl ? dateEl.value : todayISO(); const inj = state.injuries.find(x => x.id === id); if (!inj) return; const log = (inj.logs || []).find(l => l.date === date); if (!log) { toast('这一天还没有痛感记录'); return; } openConfirm({ title: '删除这天的痛感？', message: fmtCN(date, true) + ' 的痛感与备注会删除；伤病本身不受影响。', confirmLabel: '删除', onConfirm: function () { inj.logs = (inj.logs || []).filter(l => l.date !== date); saveState(true); closeModal(); toast('已删除当天痛感', 2600); renderActive(); } }); return; }
+if (e.target.closest('[data-save-pain]')) { const id = e.target.closest('[data-save-pain]').dataset.savePain; const inj = state.injuries.find(x => x.id === id); if (!inj) return; const pain = clamp(Number(document.getElementById('injPain').value),0,10), note = (document.getElementById('injPainNote').value || '').trim(), dateEl = document.getElementById('injPainDate'), date = dateEl ? dateEl.value : todayISO(); if (!validRecordDate(date)) { toast('请选择今天或更早的日期'); return; } inj.logs = inj.logs || []; const exLog = inj.logs.find(l => l.date === date); if (exLog) { exLog.pain = pain; exLog.note = note; } else inj.logs.push({ date, pain, note }); saveState(); closeModal(); toast((date === todayISO() ? '痛感已记录。' : '已补记 ' + fmtCN(date) + ' 痛感。')); renderActive(); return; }
     if (e.target.closest('[data-open-data]') || e.target.closest('[data-open-data-top]')) { openDataModal(); return; }
     if (e.target.closest('[data-import-top]')) { document.getElementById('importFile').click(); return; }
     if (e.target.closest('[data-export]')) { exportData(); return; }
     if (e.target.closest('[data-import-trigger]')) { document.getElementById('importFile').click(); return; }
-    if (e.target.closest('[data-confirm-import]')) { if (!pendingImport) return; state = pendingImport; syncCustomExercises(); saveState(); closeModal(); toast('备份已导入。'); navigate('overview'); return; }
+    if (e.target.closest('[data-confirm-import]')) { if (!pendingImport) return; state = pendingImport; syncCustomExercises(); applyTheme(state.settings && state.settings.theme ? state.settings.theme : 'orange', false); saveState(); closeModal(); toast('备份已导入。'); navigate('overview'); return; }
     if (e.target.closest('[data-print]')) { closeModal(); setTimeout(() => window.print(), 80); return; }
     if (e.target.closest('[data-ask-reset]')) { openModal('<div class="modal-head"><div><span class="eyebrow">Danger zone</span><h2>清空全部数据？</h2></div><button class="icon-btn" type="button" data-close-modal aria-label="关闭">' + ICONS.close + '</button></div><p class="modal-lead">计划、训练、身体记录、伤病和打卡都会消失，不能撤销。建议先导出备份。</p><div class="modal-actions"><button class="btn btn-line" type="button" data-close-modal>先不删</button><button class="btn btn-coral" type="button" data-confirm-reset-all>全部清空</button></div>', { type: 'reset-all' }); return; }
-    if (e.target.closest('[data-confirm-reset-all]')) { state = freshState(); syncCustomExercises(); editorDraft = null; saveState(); closeModal(); toast('已清空全部数据。'); navigate('overview'); return; }
+    if (e.target.closest('[data-confirm-reset-all]')) { state = freshState(); syncCustomExercises(); editorDraft = null; applyTheme('orange', false); saveState(); closeModal(); toast('已清空全部数据。'); navigate('overview'); return; }
     if (e.target.closest('[data-open-timer]') || e.target.closest('#timerFab')) { document.getElementById('timerBackdrop').classList.add('open'); return; }
     if (e.target.closest('[data-close-timer]')) { document.getElementById('timerBackdrop').classList.remove('open'); return; }
     const preset = e.target.closest('.preset'); if (preset) { clearTimerInterval(); timer.running = false; timer.total = Number(preset.dataset.preset); timer.remaining = timer.total; cancelNativeRestTimer(); updateTimerUI(); return; }
@@ -4810,13 +5220,15 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
       const f = ensureFree(), isW = !!e.target.dataset.freeWeight, idx = (isW ? e.target.dataset.freeWeight : e.target.dataset.freeReps).split('|').map(Number), set = f.exercises[idx[0]] && f.exercises[idx[0]].sets[idx[1]];
       if (set) { set[isW ? 'weight' : 'reps'] = e.target.value; saveState(); updateFreeUI(); } return;
     }
-    if (e.target.dataset.freeField) { const f = ensureFree(); f[e.target.dataset.freeField] = e.target.value; f.date = todayISO(); saveState(); updateFreeUI(e.target); return; }
+    if (e.target.dataset.freeField) { const f = ensureFree(); const field = e.target.dataset.freeField; if (field === 'date') { if (!validRecordDate(e.target.value)) { toast('请选择今天或更早的训练日期'); e.target.value = f.date || todayISO(); return; } f.date = e.target.value; } else { if (!f.date) f.date = todayISO(); f[field] = e.target.value; } saveState(); updateFreeUI(e.target); return; }
     if (e.target.id === 'injPain') { const o = document.getElementById('injPainVal'); if (o) o.textContent = e.target.value; return; }
+    if (e.target.id === 'injPainDate') { if (validRecordDate(e.target.value) && modalContext && modalContext.id) fillPainForm(modalContext.id, e.target.value); else { toast('请选择今天或更早的日期'); e.target.value = todayISO(); } return; }
     if (e.target.id === 'ciSleep' && ciDraft) { ciDraft.sleep = num(e.target.value, 0); updateCiPreview(); return; }
     if (e.target.id === 'ciSore' && ciDraft) { ciDraft.soreness = Number(e.target.value); document.getElementById('ciSoreVal').textContent = e.target.value; updateCiPreview(); return; }
     if (e.target.id === 'ciShoulder' && ciDraft) { ciDraft.shoulder = Number(e.target.value); document.getElementById('ciShVal').textContent = e.target.value; updateCiPreview(); return; }
     if (e.target.id === 'ciWrist' && ciDraft) { ciDraft.wrist = Number(e.target.value); document.getElementById('ciWrVal').textContent = e.target.value; updateCiPreview(); return; }
-    if (e.target.closest('[data-draft]') && currentDayKey) { const d = draftFor(currentDayKey); if (!d) return; d[e.target.dataset.draft] = e.target.value; d.date = todayISO(); saveState(); updateDraftNumbers(e.target); return; }
+    if (e.target.id === 'ciDate') { if (validRecordDate(e.target.value)) { fillCheckinForm(e.target.value); } else { toast('请选择今天或更早的日期'); e.target.value = ciDate; } return; }
+    if (e.target.closest('[data-draft]') && currentDayKey) { const d = draftFor(currentDayKey); if (!d) return; const field = e.target.dataset.draft; if (field === 'date') { if (!validRecordDate(e.target.value)) { toast('请选择今天或更早的训练日期'); e.target.value = d.date || todayISO(); return; } d.date = e.target.value; saveState(); return; } d[field] = e.target.value; if (!d.date) d.date = todayISO(); saveState(); updateDraftNumbers(e.target); return; }
     if (editorDraft) {
       if (e.target.id === 'planName') { editorDraft.name = e.target.value; return; }
       if (e.target.id === 'planDesc') { editorDraft.description = e.target.value; return; }
@@ -4837,7 +5249,12 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     if (e.key === 'Escape') { if (document.getElementById('modalBackdrop').classList.contains('open')) closeModal(); else if (document.getElementById('timerBackdrop').classList.contains('open')) document.getElementById('timerBackdrop').classList.remove('open'); return; }
     if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.matches && document.activeElement.matches('[data-open-ex],[role="button"][tabindex]')) { const el = document.activeElement; if (!el.closest('button')) { e.preventDefault(); el.click(); } }
   });
-  window.addEventListener('hashchange', function () { closeModal(); parseHash(); renderActive(); window.scrollTo(0, 0); });
+  window.addEventListener('popstate', function (ev) {
+    closeModal(); parseHash(); renderActive();
+    navDepth = ev.state && typeof ev.state.depth === 'number' ? ev.state.depth : 0;
+    const sy = ev.state && typeof ev.state.scrollY === 'number' ? ev.state.scrollY : 0;
+    requestAnimationFrame(function () { window.scrollTo(0, sy); });
+  });
 
   function runBootSplash() {
     const boot = document.getElementById('bootScreen');
@@ -4860,7 +5277,8 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
     runBootSplash();
     try { await restoreState(); } catch (e) { storage.ready = true; storage.lastError = '读取本机数据失败，已使用临时数据。'; }
     syncCustomExercises();
-    buildChrome(); parseHash();
+    applyTheme(state.settings && state.settings.theme ? state.settings.theme : 'orange', false);
+    buildChrome(); parseHash(); initNavHistory();
     const timerNote = document.getElementById('timerNativeNote'); if (timerNote) timerNote.hidden = !hasNativeTimer();
     if (route.name === 'plan-editor') editorDraft = route.planId === 'new' ? newPlanDraft() : getPlan(route.planId) ? clone(getPlan(route.planId)) : newPlanDraft();
     renderActive(); updateTimerUI(); setInterval(updateElapsedLabels, 1000);
