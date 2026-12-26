@@ -1,5 +1,4 @@
 from pathlib import Path
-import math
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -8,18 +7,45 @@ RES = ROOT / "android" / "app" / "src" / "main" / "res"
 PREVIEW_DIR = ROOT / "preview"
 PREVIEW_DIR.mkdir(exist_ok=True)
 
-# Dumbbell geometry in a 108x108 design space (centre 54,54).
+# Refined dumbbell geometry in a 108x108 design space (centre 54,54).
+# Matches the SVG proposal: thinner, even rounded gold lines, slightly wider stance.
 BARS = [
-    ((42, 54), (66, 54), 5.0),   # handle
-    ((40, 45), (40, 63), 5.0),   # inner plates
-    ((68, 45), (68, 63), 5.0),
-    ((30, 38), (30, 70), 6.0),   # outer plates
-    ((78, 38), (78, 70), 6.0),
+    ((39.44, 54), (68.56, 54), 2.95),   # handle
+    ((38.81, 43.88), (38.81, 64.12), 4.22),   # inner plates
+    ((69.19, 43.88), (69.19, 64.12), 4.22),
+    ((27.10, 37.34), (27.10, 70.66), 5.06),   # outer plates
+    ((80.90, 37.34), (80.90, 70.66), 5.06),
 ]
-WHITE = (255, 250, 244, 255)
+WHITE = (255, 253, 246, 255)
+
+# Gold line is intentionally darker than the old flat yellow so it survives
+# small-size launcher rendering on a white/ceramic background.
+GOLD_STOPS = [
+    (0.0, np.array([202, 164, 92], dtype=np.float32)),
+    (0.48, np.array([168, 126, 55], dtype=np.float32)),
+    (1.0, np.array([128, 93, 37], dtype=np.float32)),
+]
+CERAMIC_STOPS = [
+    (0.0, np.array([255, 255, 255], dtype=np.float32)),
+    (0.36, np.array([253, 252, 249], dtype=np.float32)),
+    (0.70, np.array([248, 244, 236], dtype=np.float32)),
+    (1.0, np.array([236, 229, 217], dtype=np.float32)),
+]
+
+
+def _gradient_array(w, h, stops, t):
+    out = np.zeros((h, w, 3), dtype=np.float32)
+    out[:] = stops[0][1]
+    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
+        m = (t >= t0) & (t <= t1)
+        a = ((t - t0) / (t1 - t0))[..., None]
+        part = c0[None, None, :] * (1 - a) + c1[None, None, :] * a
+        out = np.where(m[..., None], part, out)
+    return out
 
 
 def orange_gradient(w, h):
+    """Brand-orange splash background (unchanged; splash is separate from the icon)."""
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     t = (x / max(w - 1, 1)) * 0.38 + (y / max(h - 1, 1)) * 0.62
     stops = [
@@ -27,39 +53,28 @@ def orange_gradient(w, h):
         (0.5, np.array([255, 90, 31], dtype=np.float32)),
         (1.0, np.array([230, 68, 14], dtype=np.float32)),
     ]
-    out = np.zeros((h, w, 3), dtype=np.float32)
-    out[:] = stops[0][1]
-    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
-        m = (t >= t0) & (t <= t1)
-        a = ((t - t0) / (t1 - t0))[..., None]
-        part = c0[None, None, :] * (1 - a) + c1[None, None, :] * a
-        out = np.where(m[..., None], part, out)
-    # soft glow in the upper-left, to make the orange feel lit rather than flat
+    out = _gradient_array(w, h, stops, t)
     glow = np.exp(-(((x / max(w - 1, 1) - 0.28) ** 2 + (y / max(h - 1, 1) - 0.2) ** 2) / 0.085))
     out += glow[..., None] * np.array([26, 26, 15], dtype=np.float32)
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
 
 
-def gold_gradient(w, h):
-    """Fixed high-saturation white-gold launcher background (does not follow app themes)."""
+def ceramic_gradient(w, h):
+    """Glazed ceramic-white launcher background (does not follow app themes)."""
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    t = (x / max(w - 1, 1)) * 0.38 + (y / max(h - 1, 1)) * 0.62
-    stops = [
-        (0.0, np.array([255, 249, 220], dtype=np.float32)),
-        (0.42, np.array([255, 216, 58], dtype=np.float32)),
-        (0.72, np.array([255, 201, 0], dtype=np.float32)),
-        (1.0, np.array([255, 176, 0], dtype=np.float32)),
-    ]
-    out = np.zeros((h, w, 3), dtype=np.float32)
-    out[:] = stops[0][1]
-    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
-        m = (t >= t0) & (t <= t1)
-        a = ((t - t0) / (t1 - t0))[..., None]
-        part = c0[None, None, :] * (1 - a) + c1[None, None, :] * a
-        out = np.where(m[..., None], part, out)
-    glow = np.exp(-(((x / max(w - 1, 1) - 0.28) ** 2 + (y / max(h - 1, 1) - 0.2) ** 2) / 0.085))
-    out += glow[..., None] * np.array([10, 9, 3], dtype=np.float32)
+    t = (x / max(w - 1, 1)) * 0.44 + (y / max(h - 1, 1)) * 0.56
+    out = _gradient_array(w, h, CERAMIC_STOPS, t)
+    glow = np.exp(-(((x / max(w - 1, 1) - 0.26) ** 2 + (y / max(h - 1, 1) - 0.12) ** 2) / 0.10))
+    out += glow[..., None] * np.array([7, 7, 7], dtype=np.float32)
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
+
+
+def goldline_gradient(w, h):
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    t = (x / max(w - 1, 1)) * 0.44 + (y / max(h - 1, 1)) * 0.56
+    out = _gradient_array(w, h, GOLD_STOPS, t)
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
+
 
 def draw_dumbbell(draw, cx, cy, scale, colour=WHITE):
     """Draw rounded-cap strokes. scale = one design unit in pixels."""
@@ -73,16 +88,46 @@ def draw_dumbbell(draw, cx, cy, scale, colour=WHITE):
             draw.ellipse([px - r, py - r, px + r, py + r], fill=colour)
 
 
+def draw_gold_dumbbell(canvas, cx, cy, scale):
+    """Draw the dumbbell as a gold-gradient mask over a ceramic canvas."""
+    W, H = canvas.size
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    draw_dumbbell(draw, cx, cy, scale, (255, 255, 255, 255))
+    gold = goldline_gradient(W, H).convert("RGBA")
+    gold.putalpha(layer.getchannel("A"))
+    canvas.alpha_composite(gold)
+
+
+def draw_ceramic_rim(canvas, shape, radius_ratio):
+    """A very quiet glaze rim so the ivory icon still has an edge on white launchers."""
+    W, H = canvas.size
+    inset = max(1, int(W * 0.005))
+    line = max(1, int(W * 0.004))
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+    colour = (226, 218, 203, 255)
+    if shape == "round":
+        draw.ellipse([inset, inset, W - 1 - inset, H - 1 - inset], outline=colour, width=line)
+    elif shape == "roundrect":
+        draw.rounded_rectangle([inset, inset, W - 1 - inset, H - 1 - inset], radius=W * radius_ratio, outline=colour, width=line)
+    canvas.alpha_composite(overlay)
+
+
 def render_icon(size, shape="roundrect", ss=4, with_background=True, radius_ratio=0.22):
     W = size * ss
     if with_background:
-        bg = gold_gradient(W, W).convert("RGBA")
+        bg = ceramic_gradient(W, W).convert("RGBA")
+        draw_ceramic_rim(bg, shape, radius_ratio)
+        draw_gold_dumbbell(bg, W / 2, W / 2, W / 108)
     else:
-        bg = Image.new("RGBA", (W, W), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(bg)
-    draw_dumbbell(draw, W / 2, W / 2, W / 108)
-    if not with_background:
-        return bg.resize((size, size), Image.LANCZOS)
+        fg = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(fg)
+        draw_dumbbell(draw, W / 2, W / 2, W / 108, (255, 255, 255, 255))
+        gold = goldline_gradient(W, W).convert("RGBA")
+        gold.putalpha(fg.getchannel("A"))
+        return gold.resize((size, size), Image.LANCZOS)
+
     if shape == "round":
         mask = Image.new("L", (W, W), 0)
         ImageDraw.Draw(mask).ellipse([0, 0, W - 1, W - 1], fill=255)
@@ -116,11 +161,10 @@ def main():
         # legacy + round launcher icons (kept for resource completeness; API 26+ uses adaptive XML)
         render_icon(legacy_size, "roundrect").save(folder / "ic_launcher.png")
         render_icon(legacy_size, "round").save(folder / "ic_launcher_round.png")
-        # adaptive foreground: transparent canvas, white line dumbbell inside the safe zone
+        # adaptive foreground: transparent canvas, gold-line dumbbell inside the safe zone
         render_icon(fg_size, "roundrect", with_background=False).save(folder / "ic_launcher_foreground.png")
 
-    # Splash remains brand orange; only launcher icon is fixed white-gold.
-    # The animated line-drawn logo is rendered by the web layer immediately after this screen.
+    # Splash remains brand orange; only launcher icon is ceramic-white + gold line.
     for p in RES.glob("**/splash.png"):
         with Image.open(p) as im:
             w, h = im.size

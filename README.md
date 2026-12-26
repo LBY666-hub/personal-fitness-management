@@ -1,10 +1,10 @@
 # 可练（Keli）· 个人健身管理系统
 
-**当前版本：v2.1.1（Android 版 / 网页版同步更新）**
+**当前版本：v2.1.2（Android 版 / 网页版同步更新）**
 
 可练是一个本地优先、离线可用的训练记录应用：自定义计划、单日推荐训练、逐组记录、1RM / PR、sRPE 负荷、伤病记录、饮食参考、体重围度趋势与解剖指南。数据只保存在设备本地，不上传服务器。
 
-[在线网页版](https://lby666-hub.github.io/personal-fitness-management/) · [下载 Android 版](https://github.com/LBY666-hub/personal-fitness-management/releases/latest) · [版本总览](https://github.com/LBY666-hub/personal-fitness-management/releases) · [v2.1.1 版本说明](docs/release-notes-v2.1.1.md)
+[在线网页版](https://lby666-hub.github.io/personal-fitness-management/) · [下载 Android 版](https://github.com/LBY666-hub/personal-fitness-management/releases/latest) · [版本总览](https://github.com/LBY666-hub/personal-fitness-management/releases) · [v2.1.2 版本说明](docs/release-notes-v2.1.2.md)
 
 | 总览 | 训练统计 | 计划 |
 |:---:|:---:|:---:|
@@ -21,6 +21,13 @@
 | 设置 · 主题 | 曜石黑 | 奶油多巴胺 |
 |:---:|:---:|:---:|
 | ![设置](docs/screenshots/settings.png) | ![曜石黑](docs/screenshots/theme-obsidian.png) | ![奶油多巴胺](docs/screenshots/theme-cream.png) |
+
+## v2.1.2 更新内容
+
+- **图标视觉刷新：陶瓷白 · 金线**：v2.1.1 的满版亮金黄 + 白线哑铃改成陶瓷釉白底 + 一整枚古金 / 香槟金线哑铃；金色亮度降低、无大面积黄底，白色成为主角。
+- **统一品牌图标**：Android 5 个 density 的 legacy / round / adaptive foreground PNG、adaptive icon 背景渐变、网页 favicon、应用内顶栏 Logo 全部切换；启动 Splash 仍保留品牌橙色。
+- **功能不变**：设置页、8 套主题、原生/预测性返回、计划永久删除、记录编辑/删除、自动 PR 重算等均与 v2.1.1 一致；state 仍为版本 6，数据库不变。
+- `versionCode 10 / versionName 2.1.2`；可直接从 v2.1.1 覆盖升级。
 
 ## v2.1.1 更新内容
 
@@ -91,13 +98,13 @@
 
 ## 下载安装
 
-1. 打开 [Releases](https://github.com/LBY666-hub/personal-fitness-management/releases)，下载最新 Android 版 APK（`keli-v2.1.1-release.apk`）。
+1. 打开 [Releases](https://github.com/LBY666-hub/personal-fitness-management/releases)，下载最新 Android 版 APK（`keli-v2.1.2-release.apk`）。
 2. 在手机上允许「安装未知来源应用」后安装。要求 Android 8.0+。
 3. 如果之前装过旧的 **debug** 测试包：debug 与 release 签名不同，不能直接覆盖。请先在旧版「数据与备份 → 导出全部数据」，卸载旧版，再安装新版本并「导入备份」。
-4. 已经装过 release v1.1.0、v1.2.0、v1.2.1 或 v1.2.2 的，可以直接覆盖升级到 v2.1.1，原有自定义计划、训练历史、身体记录、1RM/PR、草稿和主题设置保留；未改动的旧示例资料/默认伤病会按迁移规则清理。
+4. 已经装过 release v1.1.0、v1.2.0、v1.2.1、v1.2.2 或 v2.1.1 的，可以直接覆盖升级到 v2.1.2，原有自定义计划、训练历史、身体记录、1RM/PR、草稿和主题设置保留；未改动的旧示例资料/默认伤病会按迁移规则清理。
 5. 升级前仍建议先导出一份 JSON 备份。
 
-APK 的 SHA-256 与版本说明分别见 [docs/SHA256SUMS.txt](docs/SHA256SUMS.txt) 和 [docs/release-notes-v2.1.1.md](docs/release-notes-v2.1.1.md)。
+APK 的 SHA-256 与版本说明分别见 [docs/SHA256SUMS.txt](docs/SHA256SUMS.txt) 和 [docs/release-notes-v2.1.2.md](docs/release-notes-v2.1.2.md)。
 
 **在线网页版**：<https://lby666-hub.github.io/personal-fitness-management/>  
 网页版与 Android 版的数据彼此独立（浏览器存储与手机 App 存储不互通）；跨端／换手机请使用 JSON 备份。网页版使用 `moyuan-fitness` 本地数据库，同样会把未改动的旧示例资料迁移为空。
@@ -193,7 +200,8 @@ android/keystore.properties.example
 
 | 版本 | 平台 | 主要变化 |
 |---|---|---|
-| **v2.1.1** | Android / 网页 | 设置页与 8 套主题；固定白金色 App 图标与原生 launcher 图标；原生/预测性返回统一；计划永久删除；训练历史编辑/删除与自动 PR 重算；打卡/痛感删除、1RM清除；state v6 |
+| **v2.1.2** | Android / 网页 | 图标视觉刷新：陶瓷白 + 金线哑铃；统一 launcher / adaptive / favicon / 应用内 Logo；功能与 v2.1.1 一致 |
+| v2.1.1 | Android / 网页 | 设置页与 8 套主题；固定白金色 App 图标与原生 launcher 图标；原生/预测性返回统一；计划永久删除；训练历史编辑/删除与自动 PR 重算；打卡/痛感删除、1RM清除；state v6 |
 | v1.2.2 | Android / 网页 | 总览/计划分工；训练统计支持周/月和历史周期；首页训练统计、最近 PR、身体趋势迷你曲线；身体趋势衍生指标与范围统计；备份弹窗显示身体记录数 |
 | v1.2.1 | Android / 网页 | 删除工程/提示词式说明文案；新增 HIIT 类别、16 个 HIIT 动作、HIIT 指南页；动作库 216 个 |
 | **v1.2.0** | Android / 网页 | 导航与首页重构；15 个带 %1RM 的推荐计划；推荐训练 = 逐组可编辑记录与真实容量；1RM/PR 卡片与指南；动作库 200 个；指南按臀/腿、肱二头/肱三头/小臂拆分并扩充；9 部位解剖索引；默认资料 0/空与安全迁移 |

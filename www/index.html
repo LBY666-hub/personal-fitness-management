@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ff5a1f">
   <meta name="color-scheme" content="light">
-  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22%23FFD400%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fffdf0%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M22%2032h20%22%2F%3E%3Cpath%20d%3D%22M19%2023v18M45%2023v18%22%2F%3E%3Cpath%20d%3D%22M13%2019v26M51%2019v26%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffffff%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%23fbf9f4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ece5d8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22g%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2215%22%20y1%3D%2215%22%20x2%3D%2250%22%20y2%3D%2252%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23caa45c%22%2F%3E%3Cstop%20offset%3D%220.5%22%20stop-color%3D%22%23a87e37%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23805d25%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22url(%23c)%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230.2%22%20fill%3D%22none%22%20stroke%3D%22%23e7dfd1%22%20stroke-width%3D%221.4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M20%2032h24%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M18.2%2023.6v16.8M45.8%2023.6v16.8%22%20stroke-width%3D%223.6%22%2F%3E%3Cpath%20d%3D%22M13.2%2019.2v25.6M50.8%2019.2v25.6%22%20stroke-width%3D%224.3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <script>(function(){try{var t=localStorage.getItem('keli-theme');if(!t||!['orange','obsidian','navy','morandi-blue','morandi-bean','morandi-sage','influencer-cream','influencer-neon'].includes(t))t='orange';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='orange';}})();</script>
   <meta name="description" content="可练：自定义训练计划、固定器械与自由重量动作库、sRPE 负荷记录、伤病痛感追踪、分类型饮食方案。">
   <title>可练</title>
@@ -1974,9 +1974,9 @@ html[data-theme] .top-action { color: var(--topbar-ink); border-color: var(--top
 html[data-theme] .top-action:hover { background: var(--topbar-chip-hover); color: var(--topbar-ink); }
 html[data-theme] .top-nav-btn { color: var(--topbar-muted); }
 html[data-theme] .top-nav-btn:hover { color: var(--topbar-ink); background: var(--topbar-chip); }
-/* Fixed high-saturation white-gold app mark, independent of theme */
-.seal { background: linear-gradient(145deg,#fff8d6 0%,#ffd400 48%,#ffb300 100%) !important; color: #fffdf0 !important; box-shadow: 0 6px 18px rgba(255,190,0,.38), inset 0 0 0 1px rgba(255,255,255,.58) !important; }
-.seal svg { filter: drop-shadow(0 1px 1px rgba(90,52,0,.45)); }
+/* Fixed ceramic-white gold-line app mark, independent of theme */
+.seal { background: radial-gradient(circle at 28% 18%, rgba(255,255,255,.96) 0%, rgba(255,255,255,.18) 40%, transparent 58%), linear-gradient(145deg,#ffffff 0%,#fbf9f4 46%,#f0e9dd 100%) !important; color: #a57d38 !important; box-shadow: 0 6px 16px rgba(80,58,26,.2), inset 0 1px 0 rgba(255,255,255,.96), inset 0 0 0 1px rgba(214,201,178,.92) !important; }
+.seal svg { filter: drop-shadow(0 1px 1px rgba(90,60,20,.12)); }
 /* settings page */
 .settings-view { max-width: 980px; margin: 0 auto; }
 .settings-head h1 { margin: 5px 0 4px; }
@@ -2123,7 +2123,7 @@ html[data-theme]:not([data-theme="orange"]) .storage-note { background: var(--pa
         </div>
         <div>
           <div class="brand-title">可练</div>
-          <div class="brand-sub">v2.1.1</div>
+          <div class="brand-sub">v2.1.2</div>
         </div>
       </div>
       <nav class="top-nav" id="topNav" aria-label="主导航"></nav>
@@ -3818,7 +3818,7 @@ window.KB_IMAGES = {"abs":"data:image/webp;base64,UklGRlj/AABXRUJQVlA4IEz/AADQyA
       '<div class="page-head settings-head"><button class="back-link" type="button" data-go-back data-fallback="overview">← 返回</button><span class="eyebrow">Settings</span><h1>设置</h1><p>外观、数据与备份</p></div>' +
       '<section class="settings-card"><div class="settings-card-head"><div><span class="eyebrow">Appearance</span><h2>外观主题</h2></div><span class="settings-hint">选择即应用并保存</span></div>' + cards + '</section>' +
       '<section class="settings-card" id="settings-data"><div class="settings-card-head"><div><span class="eyebrow">Data</span><h2>数据与备份</h2></div></div><div class="settings-data-panel">' + dataPanelHtml() + '</div></section>' +
-      '<section class="settings-card settings-about"><div class="settings-card-head"><div><span class="eyebrow">About</span><h2>关于</h2></div></div><p>可练 · v2.1.1 原型</p><p>本地优先 · 离线可用 · 数据不上传</p><p class="settings-about-note">主题与设置自动保存；训练、身体、计划、打卡、伤病与 1RM 都在同一份备份里。</p></section>' +
+      '<section class="settings-card settings-about"><div class="settings-card-head"><div><span class="eyebrow">About</span><h2>关于</h2></div></div><p>可练 · v2.1.2 原型</p><p>本地优先 · 离线可用 · 数据不上传</p><p class="settings-about-note">主题与设置自动保存；训练、身体、计划、打卡、伤病与 1RM 都在同一份备份里。</p></section>' +
       '</section>';
   }
 
